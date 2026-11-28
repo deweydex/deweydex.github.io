@@ -26,13 +26,21 @@ These workshops are for teachers and parents. I wanted to dispel myths and misin
 
 [dewnote](https://deweydex.github.io/dewnote) is a simple editor in the cloud for dewlab. I was frustrated with Word and found ordinary text editors too clunky. Nothing needs to be downloaded to a computer. It is still being built. ([Code on GitHub](https://github.com/deweydex/dewnote))
 
+### dewmark
+
+[dewmark](https://deweydex.github.io/dewmark) runs exams in a web browser. It began inside dewlab. A teacher writes an exam as one plain-text file, students sit it on an ordinary computer with no server, and the teacher marks the answers on their own machine and exports graded papers and a marks spreadsheet. Nothing a student writes is sent anywhere. ([Code on GitHub](https://github.com/deweydex/dewmark))
+
+### E2E
+
+[E2E](https://deweydex.github.io/E2E) shows how a click in a browser reaches a database and comes back. I made it for my Level 5 and 6 web classes. Students build the same small vending machine in Python and in TypeScript, and a workbench lets them step through a request and watch it travel. ([Code on GitHub](https://github.com/deweydex/E2E))
+
 ### Tutorials for the web and databases
 
 These smaller sites supplement dewlab in my classes. They let students explore HTML, CSS and SQL in a browser and give them a friendly place to start. They are also a good way in for teachers who want to use some of my material. [See each one, with links to the live sites](web-and-database-tutorials/).
 
 ### Also
 
-[Maths worksheets](maths-worksheets/), a [retirement planner](https://deweydex.github.io/planningtools), a [session on coding with an AI assistant](https://deweydex.github.io/2plus1Coding), [media and critical literacy](media-and-critical-literacy/), and [project guides and reflections](project-guides-and-reflections/).
+[Maths worksheets](maths-worksheets/), [everlearning](https://github.com/deweydex/everlearning), where my teaching material is sorted before it finds a home, a [retirement planner](https://deweydex.github.io/planningtools), a [session on coding with an AI assistant](https://deweydex.github.io/2plus1Coding), [media and critical literacy](media-and-critical-literacy/), and [project guides and reflections](project-guides-and-reflections/).
 
 ## About
 
@@ -53,6 +61,8 @@ Most of my earlier teaching materials belong to the organisations I made them fo
 ::link{title="Email me" url="mailto:jsaaron@jsaaron.com" note="jsaaron@jsaaron.com"}
 
 ::link{title="Write to me through a form" url="https://tally.so/r/Z9jMYa" note="Opens a short form that reaches me by email"}
+
+::link{title="See my code on GitHub" url="https://github.com/deweydex" note="github.com/deweydex"}
 
 If you are asking about a project, please include a rough timeline and budget as well as whatever description you feel comfortable sharing. If you represent a public school or a nonprofit and worry about cost, please write anyway. I am confident that we can find an arrangement that suits your context.
 
