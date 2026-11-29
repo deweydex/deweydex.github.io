@@ -8,7 +8,10 @@ const REPO = new URL("../../", import.meta.url).pathname;
 const files = new Map<string, Buffer>();
 (function walk(d: string) { for (const n of readdirSync(join(REPO, d))) { const p = d + "/" + n; statSync(join(REPO, p)).isDirectory() ? walk(p) : files.set(p, readFileSync(join(REPO, p))); } })("content");
 const commits: any[] = [];
-const server = Bun.serve({ port: 0, fetch: (r) => { let u = decodeURIComponent(new URL(r.url).pathname); if (u.endsWith("/")) u += "index.html"; const f = join(REPO, "public", u); return existsSync(f) && statSync(f).isFile() ? new Response(Bun.file(f)) : new Response("", { status: 404 }); } });
+// These tests drive the GitLab side of the editor, so they serve a GitLab edit.json
+// whatever the repository's own edit.json says (the GitHub copy of the site has a GitHub one).
+const GITLAB_CFG = { gitlab: "https://gitlab.com", projectId: 88038632, branch: "main", clientId: "dffbc96b2f720c7580cf9a45392db5af9efea6123e393ed7e1c103b6b813316a", roots: ["content"], contentRoot: "content", siteBase: "https://deweydex.gitlab.io/jsaaron/" };
+const server = Bun.serve({ port: 0, fetch: (r) => { if (new URL(r.url).pathname.endsWith("edit.json")) return Response.json(GITLAB_CFG); let u = decodeURIComponent(new URL(r.url).pathname); if (u.endsWith("/")) u += "index.html"; const f = join(REPO, "public", u); return existsSync(f) && statSync(f).isFile() ? new Response(Bun.file(f)) : new Response("", { status: 404 }); } });
 const browser = await chromium.launch({ executablePath: "/opt/pw-browsers/chromium-1243/chrome-linux64/chrome" });
 const ctx = await browser.newContext({ viewport: { width: 390, height: 800 } });
 await ctx.addInitScript(() => { if (!localStorage.getItem("skip")) localStorage.setItem("access_token", "fake"); });
@@ -46,11 +49,12 @@ await page.locator(".modal").getByRole("button", { name: "Save" }).click();
 await page.getByText("Saved as commit").waitFor();
 ok(commits.at(-1).actions[0].file_path === "content/pages/ai-literacy.md" && commits.at(-1).actions[0].content.includes("X"), "saving commits the page's file");
 
-// a section of the front page
+// the front page is one file, and ?edit#about opens it whole
 await page.goto(base + "?edit#about");
 await page.locator(".inplace-editor .ProseMirror").waitFor();
-ok((await page.locator(".inplace-bar strong").innerText()).includes("sections/20-about.md"), "?edit#about opens the About section");
-ok((await page.locator("section#top").locator("h1").isVisible()), "the rest of the front page stays as published");
+ok((await page.locator(".inplace-bar strong").innerText()).includes("index.md"), "the front page opens as one file");
+ok((await page.locator(".inplace-editor .ProseMirror").innerText()).includes("Contact"), "About and Contact are in the same editor");
+ok((await page.locator("header.top").isVisible()), "the site's own header stays");
 
 // not signed in goes to the editor screen to sign in, then comes back
 await page.evaluate(() => { localStorage.setItem("skip", "1"); localStorage.removeItem("access_token"); });

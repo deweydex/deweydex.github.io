@@ -9,7 +9,10 @@ const files = new Map<string, Buffer>();
 (function walk(d: string) { for (const n of readdirSync(join(REPO, d))) { const p = d + "/" + n; statSync(join(REPO, p)).isDirectory() ? walk(p) : files.set(p, readFileSync(join(REPO, p))); } })("content");
 const commits: any[] = [];
 
-const server = Bun.serve({ port: 0, fetch: (r) => { const u = new URL(r.url).pathname; const f = Bun.file(REPO + "public/edit" + (u === "/" || u.endsWith("/edit/") ? "/index.html" : u.replace(/^\/jsaaron\/edit/, ""))); return f.size ? new Response(f) : new Response("", { status: 404 }); } });
+// These tests drive the GitLab side of the editor, so they serve a GitLab edit.json
+// whatever the repository's own edit.json says (the GitHub copy of the site has a GitHub one).
+const GITLAB_CFG = { gitlab: "https://gitlab.com", projectId: 88038632, branch: "main", clientId: "dffbc96b2f720c7580cf9a45392db5af9efea6123e393ed7e1c103b6b813316a", roots: ["content"], contentRoot: "content", siteBase: "https://deweydex.gitlab.io/jsaaron/" };
+const server = Bun.serve({ port: 0, fetch: (r) => { if (new URL(r.url).pathname.endsWith("edit.json")) return Response.json(GITLAB_CFG); const u = new URL(r.url).pathname; const f = Bun.file(REPO + "public/edit" + (u === "/" || u.endsWith("/edit/") ? "/index.html" : u.replace(/^\/jsaaron\/edit/, ""))); return f.size ? new Response(f) : new Response("", { status: 404 }); } });
 const browser = await chromium.launch({ executablePath: "/opt/pw-browsers/chromium-1243/chrome-linux64/chrome" });
 const ctx = await browser.newContext({ viewport: { width: 390, height: 800 } });
 await ctx.addInitScript(() => { localStorage.setItem("access_token", "fake"); });
@@ -82,20 +85,20 @@ await page.screenshot({ path: "/tmp/rt/after-save.png" });
 
 // edit on the computer: download, edit, return
 await page.goto(base);
-await page.fill(".search", "contact");
-await page.locator(".frow", { hasText: "30-contact.md" }).click();
+await page.fill(".search", "web-and");
+await page.locator(".frow", { hasText: "web-and-database-tutorials.md" }).click();
 await page.getByRole("button", { name: "Edit on this computer" }).click();
 const [dl] = await Promise.all([page.waitForEvent("download"), page.getByRole("button", { name: /^Download/ }).click()]);
-ok(dl.suggestedFilename() === "30-contact.md", "download keeps the file name");
-const orig = files.get("content/sections/30-contact.md")!.toString();
-await page.setInputFiles(".drop ~ input[type=file], input.hidden", { name: "30-contact.md", mimeType: "text/markdown", buffer: Buffer.from(orig.replace("Email me", "Email Josh")) });
+ok(dl.suggestedFilename() === "web-and-database-tutorials.md", "download keeps the file name");
+const orig = files.get("content/pages/web-and-database-tutorials.md")!.toString();
+await page.setInputFiles(".drop ~ input[type=file], input.hidden", { name: "web-and-database-tutorials.md", mimeType: "text/markdown", buffer: Buffer.from(orig.replace("Open the lessons", "Open Josh lessons")) });
 await page.getByText("1 lines added").waitFor();
 ok(true, "diff shown before saving");
 await page.getByRole("button", { name: "Save this version" }).click();
 await page.locator(".modal input").fill("computer edit");
 await page.getByRole("button", { name: "Save", exact: true }).last().click();
 await page.getByText("Saved as commit").waitFor();
-ok(files.get("content/sections/30-contact.md")!.toString().includes("Email Josh"), "returned file is committed");
+ok(files.get("content/pages/web-and-database-tutorials.md")!.toString().includes("Open Josh lessons"), "returned file is committed");
 
 // new page
 await page.goto(base);

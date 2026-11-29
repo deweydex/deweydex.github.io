@@ -13,8 +13,8 @@ import { extendListItemSchemaForTask } from "@milkdown/kit/preset/gfm";
 import { $nodeSchema, $remark, insert } from "@milkdown/kit/utils";
 import { commandsCtx, editorViewCtx, remarkStringifyOptionsCtx } from "@milkdown/kit/core";
 import { clearTextInCurrentBlockCommand } from "@milkdown/kit/preset/commonmark";
-import remarkFrontmatter from "remark-frontmatter";
 import { canonicaliseDisplayMath, unmathPlainDollars } from "./maths.ts";
+import { frontMatterRemark, frontMatterSchema, frontMatterView } from "./frontmatter.ts";
 import { CALLOUT_TYPES, insertBlock, siteBlocks } from "./directives.ts";
 
 const codeBlockWithMeta = codeBlockSchema.extendSchema((prev) => (ctx) => {
@@ -79,28 +79,6 @@ function keepMarkers(ctx: { update: Function }): void {
   ctx.update(remarkStringifyOptionsCtx, (o: any) => ({ ...o, bullet: "-", rule: "-" }));
 }
 
-const frontMatterSchema = $nodeSchema("front_matter", () => ({
-  content: "text*",
-  group: "block",
-  marks: "",
-  defining: true,
-  code: true,
-  parseDOM: [{ tag: "div[data-front-matter]", preserveWhitespace: "full" as const }],
-  toDOM: () => ["div", { "data-front-matter": "true", class: "jb-front" }, 0] as const,
-  parseMarkdown: {
-    match: ({ type }: { type: string }) => type === "yaml",
-    runner: (state: any, node: any, type: any) => {
-      state.openNode(type);
-      if (node.value) state.addText(node.value);
-      state.closeNode();
-    },
-  },
-  toMarkdown: {
-    match: (node: any) => node.type.name === "front_matter",
-    runner: (state: any, node: any) => state.addNode("yaml", undefined, node.content.firstChild?.text || ""),
-  },
-}));
-const frontMatterRemark = $remark("frontMatter", () => remarkFrontmatter, ["yaml"]);
 const plainDollars = $remark("plainDollars", () => unmathPlainDollars);
 
 /** The text a file has when the editor writes it. Opening a page and
@@ -179,7 +157,7 @@ export async function mountCore(root: HTMLElement, options: CoreOptions): Promis
     },
   });
 
-  crepe.editor.config(keepMarkers).use(codeBlockWithMeta).use(frontMatterRemark).use(frontMatterSchema).use(plainDollars).use(tightBulletLists).use(tightListItems).use(siteBlocks);
+  crepe.editor.config(keepMarkers).use(codeBlockWithMeta).use(frontMatterRemark).use(frontMatterSchema).use(frontMatterView).use(plainDollars).use(tightBulletLists).use(tightListItems).use(siteBlocks);
   await crepe.editor.remove(remarkPreserveEmptyLinePlugin);
 
   let hydrated = false;

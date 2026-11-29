@@ -27,7 +27,7 @@ export interface SessionOptions {
 export function pageUrl(path: string): string | null {
   const m = /^content\/pages\/(.+)\.md$/.exec(path);
   if (m) return S.cfg.siteBase + m[1] + "/";
-  if (path === "content/index.md" || /^content\/sections\//.test(path)) return S.cfg.siteBase;
+  if (path === "content/index.md") return S.cfg.siteBase;
   return null;
 }
 
