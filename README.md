@@ -23,6 +23,12 @@ The first time, the editor asks for a GitHub token. GitHub has no sign-in that w
 
 Editing a file on github.com, or cloning the repository and pushing, works as well. All three paths end in a commit on `main`.
 
+### Class pages
+
+Each class has a page under `content/pages/teaching/`, with the newest week at the top. To add a week, open the class page with `?edit` (for example `https://deweydex.github.io/teaching/web-development-l6/?edit`), type the new week above the last one under a `## Tuesday 1 December` style heading, and save. Files for that week go in through the editor's image and file buttons, which put them in a folder of `content/downloads/` named after the page.
+
+A page inside another page (a brief, a template, a cover plan) has a file inside a folder named after its parent, such as `content/pages/teaching/web-development-l6/brief-wordpress.md`, and `up: teaching/web-development-l6` in its front matter. The parent page then lists it under its summary. In the editor, "New page" with an address like `teaching/web-development-l6/new-brief` does this for you.
+
 ## The GitLab copy
 
 The site began at https://gitlab.com/deweydex/jsaaron (https://deweydex.gitlab.io/jsaaron/). On 29 November 2026 this repository was brought level with it: the front-page edit made there on 25 October and the editor's source both came across. Nothing copies changes between the two, so an edit made in one does not appear in the other.
