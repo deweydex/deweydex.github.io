@@ -58,6 +58,21 @@ ok(last.paths.length === 1 && last.paths[0] === "content/pages/ai-literacy.md", 
 ok(files.get("content/pages/ai-literacy.md")!.toString().includes("X"), "the change is in the repository");
 ok(last.message === "in place on GitHub", "the commit carries the message");
 
+// a class page sits inside teaching/, and saving it must write that file and no other
+if (existsSync(join(REPO, "public/teaching/web-development-l6/index.html"))) {
+  await page.goto(base + "teaching/web-development-l6/?edit");
+  await page.locator(".inplace-editor .ProseMirror").waitFor();
+  ok((await page.locator(".inplace-bar strong").innerText()).includes("web-development-l6.md"), "a page inside teaching/ opens its own file");
+  await page.locator(".inplace-editor .ProseMirror h2").first().click();
+  await page.keyboard.type(" (updated)");
+  await page.getByRole("button", { name: "Save", exact: true }).first().click();
+  await page.locator(".modal input").fill("this week");
+  await page.locator(".modal").getByRole("button", { name: "Save" }).click();
+  await page.getByText("Saved as commit").waitFor();
+  ok(commits.at(-1)!.paths.join() === "content/pages/teaching/web-development-l6.md", "saving a class page commits its file: " + commits.at(-1)!.paths.join());
+  ok(files.get("content/pages/teaching/web-development-l6.md")!.toString().includes("(updated)"), "the class page change is in the repository");
+}
+
 await page.goto(base + "?edit#about");
 await page.locator(".inplace-editor .ProseMirror").waitFor();
 ok((await page.locator(".inplace-bar strong").innerText()).includes("index.md"), "the front page opens as one file");

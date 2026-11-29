@@ -22,7 +22,7 @@ await page.route("https://gitlab.com/api/v4/**", async (route) => {
   const req = route.request(); const url = new URL(req.url()); const path = decodeURIComponent(url.pathname.replace("/api/v4/projects/88038632", ""));
   const json = (b: any, status = 200) => route.fulfill({ status, contentType: "application/json", body: JSON.stringify(b) });
   if (url.pathname.endsWith("/user")) return json({ username: "deweydex" });
-  if (path.startsWith("/repository/tree")) return json([...files.keys()].map((p) => ({ type: "blob", path: p })));
+  if (path.startsWith("/repository/tree")) { const n = +(url.searchParams.get("page") ?? 1); return json([...files.keys()].map((p) => ({ type: "blob", path: p })).slice((n - 1) * 100, n * 100)); }
   if (path.startsWith("/repository/files/")) { const b = files.get(path.replace("/repository/files/", "")); return b ? json({ content: b.toString("base64"), last_commit_id: "abc" }) : json({}, 404); }
   if (path.startsWith("/repository/commits") && req.method() === "POST") { const body = JSON.parse(req.postData()!); commits.push(body); for (const a of body.actions) files.set(a.file_path, Buffer.from(a.content, a.encoding === "base64" ? "base64" : "utf8")); return json({ short_id: "c0ffee", web_url: "https://gitlab.com/x" }, 201); }
   return json({}, 404);

@@ -140,15 +140,17 @@ function newPage() {
   const summary = el("input", { type: "text", class: "search", placeholder: "One sentence under the title" });
   const msg = el("div", {});
   const go = button("Start the page", () => {
-    const s = slug.value.trim().toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+    // "teaching/new-class" makes a page inside teaching/; each part of the address is tidied separately
+    const s = slug.value.trim().toLowerCase().split("/").map((part) => part.replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "")).filter(Boolean).join("/");
     if (!s || !title.value.trim()) { msg.replaceChildren(note("Give the page an address and a title.", "bad")); return; }
     const path = `${S.cfg.contentRoot}/pages/${s}.md`;
     if (S.files.includes(path)) { msg.replaceChildren(note("A page with that address exists already.", "bad")); return; }
-    const fm = `---\nslug: ${s}\ntitle: ${title.value.trim()}\nsummary: ${summary.value.trim()}\nparent: projects\ndraft: true\n---\n`;
+    const up = s.includes("/") ? `up: ${s.slice(0, s.lastIndexOf("/"))}\n` : "parent: top\nparent_title: Home\n";
+    const fm = `---\nslug: ${s}\ntitle: ${title.value.trim()}\nsummary: ${summary.value.trim()}\n${up}draft: true\n---\n`;
     void editOnline(path, fm + "\nWrite the page here.\n");
   }, "primary");
   show(el("p", { class: "crumb" }, el("a", { href: "#", onclick: (e: Event) => { e.preventDefault(); void indexScreen(); } }, "← All files")), el("h1", {}, "New page"),
-    el("p", {}, "A new page starts as a draft, so the site does not show it until you remove the draft line from its front matter."), el("label", {}, "Address", slug), el("label", {}, "Title", title), el("label", {}, "Summary", summary), go, msg);
+    el("p", {}, "A new page starts as a draft, so the site does not show it until you remove the draft line from its front matter. To put it inside another page, start the address with that page's address, as in teaching/new-class."), el("label", {}, "Address", slug), el("label", {}, "Title", title), el("label", {}, "Summary", summary), go, msg);
 }
 
 function uploadScreen() {
