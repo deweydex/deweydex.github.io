@@ -18,7 +18,7 @@ These sessions need no programming. They give a teacher the vocabulary and the h
 
 ### Workshops with code
 
-These sessions build machine learning from the bottom, for teachers who want to see inside the machine. Each uses Python notebooks that run in a browser.
+These sessions build machine learning from the bottom, for teachers who want to see inside the machine. Each uses Python notebooks that run in a browser. The schedule and the notebooks are in the [FromMLtoAI repository](https://github.com/deweydex/FromMLtoAI).
 
 - [Day 1: learning a line and artificial neurons](old/Teaching/prior-teaching/2025-26/ai-workshops-for-teachers/technical-ai-workshops-for-teachers/day-1-intro-learning-a-line-and-artificial-neurons/) starts with fitting a straight line to data and moves to a single artificial neuron.
 - [Day 2 and 3: from lines to neurons to networks](old/Teaching/prior-teaching/2025-26/ai-workshops-for-teachers/technical-ai-workshops-for-teachers/day-2-3-from-lines-to-neurons-to-networks/) joins neurons into small networks.
