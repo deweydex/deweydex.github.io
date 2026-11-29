@@ -4,7 +4,7 @@ summary: I am an insatiable learner based in Ireland, though I come from lots of
 ---
 I teach computer science, mathematics, critical literacy, and the foundations of machine learning and AI at further education level in Dublin. I also run AI literacy workshops for teachers and parents. Most of what I make starts as something I needed for a class, and then it grows into something that I hope proves useful for other teachers and learners.
 
-Students can find this year's class pages at the top right under “Current classes and workshops”.
+Students can find this year's class pages under [Teaching](teaching/), and longer series to work through alone under [Projects](projects/).
 
 ## What I am working on
 

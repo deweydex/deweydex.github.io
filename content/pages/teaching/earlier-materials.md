@@ -1,0 +1,26 @@
+---
+slug: teaching/earlier-materials
+title: Earlier teaching materials
+summary: Lessons, workshops and an exam from my earlier teaching, with the story behind each.
+up: teaching
+listed: false
+---
+## **Teaching Materials: Click on the Titles!**
+
+My teaching and content (and management) styles are informed by progressive education movements in both a European and American context, though are also influenced heavily by some truly amazing pedagogs: I owe a great debt to the praxis-oriented methods of Paulo Freire, ideas around learner independence and self determination as described by Maria Montessori and John Dewey, along with more modern educational giants such as the creators of Big Picture School (Dennis Littky and Elliot Washor), the late but great Dr. Ken Robinson, and a few others who I will include in the resources and recommendations section. Below are a few examples of my work from my time teaching, unfortunately, the vast majority of the work I produced for organisations such as Nelson and Paper remains their property and I am not able to share them here. Here are a few exercises, learning material and workshops I have produced along with some context surrounding their creation or delivery. Since some of them are several years old now, they are not exactly a depiction of my current pedagogical preferences, but they offer a way to see how I used to teach, which certainly informs my current practice.
+
+## **[Measuring the World: an Introduction to Modeling and Scientific Notation (8-10th Grade)](https://drive.google.com/drive/folders/1dibQOpgwlpSpJU7l-uR6bGy7D0wUMHWe?usp=sharing)**
+
+This series was delivered to a fantastic 8th-grade bilingual Math class under the mentorship of David Brown. It served as part of teacher-practicum evaluation while at Nelson Mandela School during the Computer Science and Mathematics Education Masters Program at the Freie Universitaet zu Berlin. These kids had a blast, and while my evaluator initially thought there was no way to have 8th graders learn the material this way, by the end the students showed that often the biggest barriers are those placed in front of learners by teachers, without them the sky is the limit… or perhaps the stars?
+
+## **[Fun With Functions (11th-12th Grade)](https://drive.google.com/drive/folders/16Bz6coMwbUoDRcGf0YDKx-LD3TGtUxeT?usp=sharing)**
+
+This multipart-series served as an Introduction through the lens of Information and Coding Theory administered to an 11th-grade and 12th-grade class as an experiment in norm-setting and reflection and how those might inform my teaching practice. Dr. Sainza Fernandez was an amazing mentor supporting my focus on what are often considered ancillary, less content-focused goals. I had previously not produced material relating to the practice of writing reflections and giving guidance to learners about how to actively play with the types of problems posed (more open-ended, exploratory questions). The results were mixed, it turns out a few months of me talking at them and getting discussions going did not undo the years of conditioning of the German school system toward closed problems and "right/wrong" binaries. There were just too many changes all at once, though some students did really latch on to these differences in approach. While the results were positive and learners produced some truly inspired coding schemes and seemed to digest the concepts well, these days I would treat the material quite differently: fewer words, more hands on experience and student-led and defined problems.
+
+## **[Comics on Exam Performance: Link to Exam](https://drive.google.com/file/d/1i0CFLTwQjzXxcDtNhcS9xcjyuB5SinQK/view?usp=share_link)**
+
+Interspersed with far-side comics, (here provided without those to avoid a copyright issue), this exam serviced as part of the masters research project while studying at the Freie Universitaet zu Berlin administered at the Nelson Mandela School to two (lucky?) 10th-grade math classes. Research results were inconclusive as they were based upon too small a sample size, but the project was fun, and it was the first time most kids had ever chuckled during a math test. Creating a fun and challenging standardized test was a blast, though of course timing and differences to their normal exam structure surely influenced results. Caveats aside, I think multiple choice gets a bad reputation because most are not particularly fun, funny or challenging, fixing those three things yields significant benefits for the learner (and the teacher)!
+
+## **[Socio-Emotional Learning in STEM Contexts: Link to Workshops](https://jsaaron.carrd.co/#)**
+
+(Pending) These handouts were produced as part of a series of workshops given to STEM and Humanities tutors while working at Paper.co under a great manager and informed by a great head of teaching and learning. I learned a great deal giving these workshops: that often we, as teachers, are informed and shaped by our own educational experiences in ways that are difficult to notice, assess, and (should we find them unhelpful) change. As I now often work in adult learning contexts, I find focusing on this very aspect, what habits and expectations an adult learner brings with them from their schooling, is often more important than access to quality teachers or content.
