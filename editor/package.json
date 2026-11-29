@@ -6,7 +6,7 @@
     "test": "bun test ./src",
     "build": "bun build ./src/main.ts ./src/inplace.ts --outdir ../public/edit --minify --entry-naming '[name].[ext]' && bun ./scripts/page.ts",
     "roundtrip": "bun ./scripts/roundtrip.ts",
-    "e2e": "bun scripts/e2e.ts && bun scripts/e2e-inplace.ts && bun scripts/e2e-github.ts"
+    "e2e": "bun scripts/e2e.ts && bun scripts/e2e-inplace.ts && bun scripts/e2e-phone.ts && bun scripts/e2e-github.ts && bun scripts/e2e-inplace-github.ts"
   },
   "dependencies": {
     "@codemirror/commands": "^6.11.0",

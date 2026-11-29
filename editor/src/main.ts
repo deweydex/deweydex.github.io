@@ -12,6 +12,8 @@ import { base, dedupe, el, ext, isText, lineDiff, slugOf } from "./util.ts";
 
 const app = document.getElementById("app")!;
 let current: Session | null = null;
+/** The name of the place the files live, for messages that appear on either host. */
+const host = () => (S.store.kind === "github" ? "GitHub" : "GitLab");
 function show(...kids: (Node | string)[]) { current?.destroy(); current = null; app.replaceChildren(...kids.map((k) => (typeof k === "string" ? document.createTextNode(k) : k))); window.scrollTo(0, 0); }
 // ---------- sign in ----------
 function signInScreen(message = "") {
@@ -43,7 +45,7 @@ async function indexScreen(flash = "") {
   const draw = () => {
     const q = search.value.trim().toLowerCase();
     const shown = S.files.filter((f) => !q || f.toLowerCase().includes(q));
-    const pages = shown.filter((f) => /^content\/(pages|sections)\/.+\.md$|^content\/index\.md$/.test(f));
+    const pages = shown.filter((f) => /^content\/pages\/.+\.md$|^content\/index\.md$/.test(f));
     const others = shown.filter((f) => !pages.includes(f));
     list.replaceChildren(
       el("h2", {}, `Pages (${pages.length})`), ...pages.map(row),
@@ -97,25 +99,25 @@ function computerScreen(path: string) {
   drop.ondrop = (e) => { e.preventDefault(); drop.classList.remove("over"); const f = e.dataTransfer?.files[0]; if (f) void received(f); };
 
   async function received(file: File) {
-    result.replaceChildren(note("Comparing with the file on GitLab…"));
+    result.replaceChildren(note(`Comparing with the file on ${host()}…`));
     let remote: { bytes: Uint8Array; lastCommitId: string };
     try { remote = await S.store.read(path); } catch (e) { result.replaceChildren(note(String((e as Error).message), "bad")); return; }
     const bytes = new Uint8Array(await file.arrayBuffer());
     const parts: Node[] = [];
-    if (file.name !== base(path)) parts.push(note(`The file is called ${file.name}, and the one on GitLab is called ${base(path)}. It will be saved under the GitLab name.`, "warn"));
+    if (file.name !== base(path)) parts.push(note(`The file is called ${file.name}, and the one on ${host()} is called ${base(path)}. It will be saved under the ${host()} name.`, "warn"));
     if (isText(path)) {
       const before = new TextDecoder().decode(remote.bytes), after = new TextDecoder().decode(bytes);
-      if (before === after) { result.replaceChildren(note("This copy is identical to the file on GitLab. Nothing to save.")); return; }
+      if (before === after) { result.replaceChildren(note(`This copy is identical to the file on ${host()}. Nothing to save.`)); return; }
       const diff = lineDiff(before, after).slice(0, 400);
       const added = diff.filter((l) => l.kind === "+").length, removed = diff.filter((l) => l.kind === "-").length;
       parts.push(note(`${added} lines added, ${removed} lines removed.`), el("pre", { class: "diff" }, ...diff.map((l) => el("div", { class: "d" + (l.kind === "+" ? " add" : l.kind === "-" ? " del" : "") }, l.kind + " " + l.text))));
-    } else parts.push(note(`Replaces the ${base(path)} on GitLab (${remote.bytes.length} bytes) with this copy (${bytes.length} bytes).`));
+    } else parts.push(note(`Replaces the ${base(path)} on ${host()} (${remote.bytes.length} bytes) with this copy (${bytes.length} bytes).`));
     const go = button("Save this version", async () => {
       const message = await askText("Describe this change", `Edit ${rel(path)} on the computer`); if (message === null) return;
       go.disabled = true;
       try {
         const done = await S.store.commit(message, [{ action: "update", path, ...(isText(path) ? { text: new TextDecoder().decode(bytes) } : { base64: bytesToBase64(bytes) }), lastCommitId: remote.lastCommitId }]);
-        result.replaceChildren(note(`Saved as commit ${done.id}. The site updates in about a minute.`, "good"), el("p", {}, el("a", { href: done.url, target: "_blank", rel: "noopener" }, "See the change on GitLab")));
+        result.replaceChildren(note(`Saved as commit ${done.id}. The site updates in about a minute.`, "good"), el("p", {}, el("a", { href: done.url, target: "_blank", rel: "noopener" }, `See the change on ${host()}`)));
       } catch (e) { result.replaceChildren(note(String((e as Error).message), "bad")); }
     }, "primary");
     result.replaceChildren(...parts, go);
@@ -138,15 +140,17 @@ function newPage() {
   const summary = el("input", { type: "text", class: "search", placeholder: "One sentence under the title" });
   const msg = el("div", {});
   const go = button("Start the page", () => {
-    const s = slug.value.trim().toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+    // "teaching/new-class" makes a page inside teaching/; each part of the address is tidied separately
+    const s = slug.value.trim().toLowerCase().split("/").map((part) => part.replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "")).filter(Boolean).join("/");
     if (!s || !title.value.trim()) { msg.replaceChildren(note("Give the page an address and a title.", "bad")); return; }
     const path = `${S.cfg.contentRoot}/pages/${s}.md`;
     if (S.files.includes(path)) { msg.replaceChildren(note("A page with that address exists already.", "bad")); return; }
-    const fm = `---\nslug: ${s}\ntitle: ${title.value.trim()}\nsummary: ${summary.value.trim()}\nparent: projects\ndraft: true\n---\n`;
+    const up = s.includes("/") ? `up: ${s.slice(0, s.lastIndexOf("/"))}\n` : "parent: top\nparent_title: Home\n";
+    const fm = `---\nslug: ${s}\ntitle: ${title.value.trim()}\nsummary: ${summary.value.trim()}\n${up}draft: true\n---\n`;
     void editOnline(path, fm + "\nWrite the page here.\n");
   }, "primary");
   show(el("p", { class: "crumb" }, el("a", { href: "#", onclick: (e: Event) => { e.preventDefault(); void indexScreen(); } }, "← All files")), el("h1", {}, "New page"),
-    el("p", {}, "A new page starts as a draft, so the site does not show it until you remove the draft line from its front matter."), el("label", {}, "Address", slug), el("label", {}, "Title", title), el("label", {}, "Summary", summary), go, msg);
+    el("p", {}, "A new page starts as a draft, so the site does not show it until you remove the draft line from its front matter. To put it inside another page, start the address with that page's address, as in teaching/new-class."), el("label", {}, "Address", slug), el("label", {}, "Title", title), el("label", {}, "Summary", summary), go, msg);
 }
 
 function uploadScreen() {

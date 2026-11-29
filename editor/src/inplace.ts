@@ -10,13 +10,13 @@ import { startSession } from "./session.ts";
 import { loadConfig, makeStore } from "./store.ts";
 import { el, ext } from "./util.ts";
 
-interface Hint { src: string; secmap?: Record<string, string>; shell: string }
+interface Hint { src: string; shell: string }
 
 async function run() {
   if (document.readyState === "loading") await new Promise((r) => document.addEventListener("DOMContentLoaded", r, { once: true }));
   const hint = (window as any).__edit as Hint;
   const here = new URL(".", import.meta.url).href;
-  const sourcePath = (hint.secmap && hint.secmap[location.hash.slice(1)]) || hint.src;
+  const sourcePath = hint.src;
   const leave = () => { const u = new URL(location.href); u.searchParams.delete("edit"); location.href = u.toString(); };
   const toShell = () => { location.replace(`${hint.shell}?src=${encodeURIComponent(sourcePath)}&return=${encodeURIComponent(location.href)}`); };
 

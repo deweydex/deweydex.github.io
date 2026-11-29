@@ -40,3 +40,14 @@
 .milkdown .site-details-bar{display:grid;gap:.2rem;margin-bottom:.4rem}
 .milkdown .site-kind{font:600 .72rem system-ui;letter-spacing:.08em;text-transform:uppercase;color:var(--muted,#5f6b7a)}
 .milkdown .jb-front,.milkdown [data-front-matter]{white-space:pre-wrap;font:.85rem ui-monospace,Menlo,monospace;background:var(--card,#f3f1ea);border-radius:6px;padding:.6rem .8rem;margin-bottom:1rem;color:var(--ink,#1B2A4A)}
+
+/* front matter as the page's own title and opening line */
+.milkdown .fm{margin:0 0 1rem}
+.milkdown .fm-fields textarea{display:block;width:100%;border:0;border-bottom:1px dashed var(--line,#e5e2da);background:transparent;color:inherit;resize:none;overflow:hidden;padding:.1rem 0;margin:0;font-family:Georgia,"Times New Roman",serif;outline:none}
+.milkdown .fm-fields textarea:focus{border-bottom-color:var(--accent,#C25A1E)}
+.milkdown .fm-title{font-size:2.2rem;line-height:1.2;font-weight:normal;margin:1.2rem 0 .4rem !important}
+.milkdown .fm-title.section{font-size:1.7rem}
+.milkdown .fm-summary{font-size:1.15rem;line-height:1.5;color:var(--muted,#5f6b7a) !important}
+.milkdown .fm-toggle{font:600 .75rem system-ui;color:var(--muted,#5f6b7a);background:none;border:0;padding:.5rem 0;cursor:pointer;text-decoration:underline}
+.milkdown .fm-raw{white-space:pre-wrap;font:.85rem ui-monospace,Menlo,monospace;background:var(--card,#f3f1ea);border-radius:6px;padding:.6rem .8rem;margin:.3rem 0 0;color:var(--ink,#1B2A4A)}
+.milkdown .fm-raw[hidden]{display:none}

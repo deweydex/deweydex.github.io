@@ -116,6 +116,7 @@ CSS = """
 body{margin:0;background:var(--paper);color:var(--ink);font:1.08rem/1.65 Georgia,"Times New Roman",serif}
 a{color:var(--accent)}
 header.top{position:sticky;top:0;z-index:10;background:var(--paper);border-bottom:1px solid var(--line)}
+@media(max-width:34rem){header.top{position:static}section{scroll-margin-top:1rem}}
 .wrap{max-width:46rem;margin:0 auto;padding:0 1rem}
 header.top .wrap{display:flex;flex-wrap:wrap;gap:.2rem 1.2rem;align-items:baseline;padding:.7rem 1rem}
 .brand{font-size:1.15rem;color:var(--ink);text-decoration:none;margin-right:auto}
@@ -140,6 +141,7 @@ details{background:var(--card);border:1px solid var(--line);border-radius:8px;pa
 .pdf iframe{width:100%;height:32rem;border:1px solid var(--line);border-radius:6px;background:#fff}
 table{border-collapse:collapse;width:100%;display:block;overflow-x:auto}td,th{border:1px solid var(--line);padding:.4rem .7rem;text-align:left}
 pre{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:.8rem;overflow:auto;font-size:.88rem}img{max-width:100%;height:auto}
+.kids{list-style:none;padding:0;margin:1rem 0 1.6rem;display:grid;gap:.5rem}.kids li{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:6px;padding:.55rem .9rem}.kids a{font-weight:600}.kids .n{display:block;color:var(--muted);font-size:.93rem}
 .sheet{border-top:1px solid var(--line);padding:.2rem 0 .6rem}.sheet h4{margin:1rem 0 .2rem}.sheet p{margin:.2rem 0}.crumb{margin:1.4rem 0 0;font-size:.95rem}
 .file{display:grid;grid-template-columns:auto 1fr;gap:.2rem .8rem;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:.7rem .9rem;margin:.6rem 0}
 .file.compact{padding:.45rem .7rem;margin:.35rem 0}
@@ -171,7 +173,8 @@ def prefixed(html_text, prefix):
     return re.sub(r"(href|src)=(['\"])(?!https?:|mailto:|#|/)([^'\"]*)\2", lambda m: f"{m.group(1)}={m.group(2)}{prefix}{m.group(3)}{m.group(2)}", html_text)
 
 def shell(title, summary, inner, prefix, src=""):
-    nav = "".join(f"<a href='{prefix or ''}#{n['id']}'>{esc(n['title'])}</a>" for n in SITE["nav"])
+    # a nav entry is either a section of the front page (id) or a page of the site (href, from the site root)
+    nav = "".join(f"<a href='{prefix}{esc(n['href'])}'>{esc(n['title'])}</a>" if "href" in n else f"<a href='{prefix or ''}#{n['id']}'>{esc(n['title'])}</a>" for n in SITE["nav"])
     nav += "".join(f"<a href='{esc(x['href'])}' rel='noopener'>{esc(x['title'])} &#8599;</a>" for x in SITE.get("external", []))
     robots = "<meta name='robots' content='noindex'>" if SITE.get("noindex") else ""
     js = JS if not prefix else ""
@@ -202,6 +205,7 @@ secs = []
 for title, text in zip(parts[1::2], parts[2::2]):
     secs.append(f"<section id='{slugify(title)}'><h2>{esc(title)}</h2>{render(text)}</section>")
 for n in SITE["nav"]:
+    if "href" in n: continue
     if n["id"] not in {slugify(t) for t in parts[1::2]}: fail(f"The navigation links to #{n['id']}, but index.md has no ## heading that becomes it.")
 home = f"<div data-src='content/index.md'><section id='top'><h1>{esc(meta['title'])}</h1><p class='lede'>{esc(meta.get('summary',''))}</p>{home_intro}</section>{''.join(secs)}</div>"
 
@@ -210,15 +214,58 @@ for child in PUBLIC.iterdir():
     shutil.rmtree(child) if child.is_dir() else child.unlink()
 (PUBLIC / "index.html").write_text(shell(SITE['name'], meta.get('summary',''), home, "", "content/index.md"), encoding="utf-8")
 
-pages = 0
-for f in sorted((CONTENT / "pages").glob("*.md")):
+# Pages can sit inside folders: content/pages/teaching/web-development-l6.md is the page at
+# teaching/web-development-l6/, and its address (slug) must match where the file is, because the
+# editor works out a page's address from its file. A page with `up: teaching` gets a crumb back to
+# that page, and the page it points up to lists it under its summary, unless it says `listed: false`.
+ALL = {}
+for f in sorted((CONTENT / "pages").rglob("*.md")):
     m, b = parse(f)
+    rel = f.relative_to(CONTENT / "pages").as_posix()
+    CURRENT[0] = f"content/pages/{rel}"
+    slug = m.get("slug") or rel[:-3]
+    if slug != rel[:-3]:
+        fail(f"{CURRENT[0]} has the address {slug}, but its file says {rel[:-3]}. Make them match.")
     if m.get("draft"): continue
-    CURRENT[0] = f"content/pages/{f.name}"
-    inner = (f"<section id='top' data-src='content/pages/{f.name}'><p class='crumb'><a href='../#{esc(m.get('parent','what-i-am-working-on'))}'>&larr; {esc(m.get('parent_title','Current Stuff'))}</a></p>"
-             f"<h1>{esc(m['title'])}</h1><p class='lede'>{esc(m.get('summary',''))}</p>{prefixed(render(b), '../')}</section>")
-    d = PUBLIC / m["slug"]; d.mkdir(parents=True, exist_ok=True)
-    (d / "index.html").write_text(shell(m["title"] + " | " + SITE['name'], m.get('summary',''), inner, "../", f"content/pages/{f.name}"), encoding="utf-8")
+    ALL[slug] = (f, rel, m, b)
+
+def local_links_ok(html_text, where):
+    for href in re.findall(r"(?:href|src)=['\"]([^'\"#?]+)", html_text):
+        if href.startswith(("http:", "https:", "mailto:", "javascript:", "/", "#")): continue
+        path = href.replace("../", "").lstrip("./")
+        if not path or path.startswith("#"): continue
+        if path.startswith("downloads/") and not (CONTENT / path).exists():
+            fail(f"{where} links to {path}, which is not in content/.")
+        if path.startswith("old/") and not ((PUBLIC / path).exists() or (PUBLIC / path / "index.html").exists()):
+            fail(f"{where} links to {path}, which is not in the archive.")
+        if path.rstrip("/") in ALL or path.startswith(("downloads/", "old/", "assets/", "view/")) or "." in path.split("/")[-1]:
+            continue
+        if path.rstrip("/") and path.rstrip("/").split("#")[0] not in ALL:
+            fail(f"{where} links to {path}, but no page has that address.")
+
+def children_of(slug):
+    kids = [(m.get("order", 99), m["title"], s, m) for s, (_, _, m, _) in ALL.items() if m.get("up") == slug and m.get("listed", True)]
+    return [k[2:] for k in sorted(kids, key=lambda k: (k[0], k[1]))]
+
+pages = 0
+for slug, (f, rel, m, b) in ALL.items():
+    CURRENT[0] = f"content/pages/{rel}"
+    prefix = "../" * len(slug.split("/"))
+    up = m.get("up")
+    if up:
+        if up not in ALL: fail(f"{CURRENT[0]} points up to {up}, but no page has that address.")
+        crumb = f"<a href='{prefix}{esc(up)}/'>&larr; {esc(ALL[up][2]['title'])}</a>"
+    else:
+        crumb = f"<a href='{prefix}#{esc(m.get('parent','what-i-am-working-on'))}'>&larr; {esc(m.get('parent_title','Current Stuff'))}</a>"
+    kids = children_of(slug)
+    kids_html = ("<ul class='kids'>" + "".join(f"<li><a href='{prefix}{esc(s)}/'>{esc(km['title'])}</a>"
+                 + (f"<span class='n'>{esc(km.get('summary',''))}</span>" if km.get("summary") else "") + "</li>" for s, km in kids) + "</ul>") if kids else ""
+    body_html = render(b)
+    local_links_ok(body_html, CURRENT[0])
+    inner = (f"<section id='top' data-src='content/pages/{rel}'><p class='crumb'>{crumb}</p>"
+             f"<h1>{esc(m['title'])}</h1><p class='lede'>{esc(m.get('summary',''))}</p>{kids_html}{prefixed(body_html, prefix)}</section>")
+    d = PUBLIC / slug; d.mkdir(parents=True, exist_ok=True)
+    (d / "index.html").write_text(shell(m["title"] + " | " + SITE['name'], m.get('summary',''), inner, prefix, f"content/pages/{rel}"), encoding="utf-8")
     pages += 1
 if (CONTENT / "downloads").exists():
     shutil.copytree(CONTENT / "downloads", PUBLIC / "downloads")
@@ -241,4 +288,5 @@ for href in sorted(FILES):
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(shell(name + " | " + SITE['name'], "", inner, prefix, "content/" + href), encoding="utf-8")
     viewers += 1
+local_links_ok(home, "content/index.md")
 print(len(secs), "sections,", pages, "pages,", viewers, "viewers built")
