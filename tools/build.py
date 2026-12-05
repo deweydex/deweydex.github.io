@@ -289,4 +289,10 @@ for href in sorted(FILES):
     out.write_text(shell(name + " | " + SITE['name'], "", inner, prefix, "content/" + href), encoding="utf-8")
     viewers += 1
 local_links_ok(home, "content/index.md")
+# GitHub Pages shows 404.html for any address it does not know, at any depth, so its links start at the site root.
+missing = ("<section id='top'><h1>This page is not here</h1>"
+           "<p class='lede'>It may have moved when the site did.</p>"
+           "<p>If you followed a link to one of my class pages, this year's classes are under <a href='/teaching/'>Teaching</a>. "
+           "Longer series to work through on your own are under <a href='/projects/'>Projects</a>, and everything else starts on the <a href='/'>front page</a>.</p></section>")
+(PUBLIC / "404.html").write_text(shell("Page not found | " + SITE['name'], "", missing, "/"), encoding="utf-8")
 print(len(secs), "sections,", pages, "pages,", viewers, "viewers built")

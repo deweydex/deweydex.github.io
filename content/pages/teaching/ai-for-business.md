@@ -7,7 +7,7 @@ order: 6
 ---
 ## Week 1 & 2
 
-### My Email: [joshuaaaron@dcfe.ie](joshuaaaron@dcfe.ie)
+### My Email: [joshuaaaron@dcfe.ie](mailto:joshuaaaron@dcfe.ie)
 
 ### Introduction
 
@@ -91,6 +91,15 @@ The text discusses how AI and ML are used in everyday apps, urging users to expl
 - Optional account creation on platforms for professional goals
 
 #### Tool 4: Convert to Table
+
+| Summary of key points |
+| --- |
+| Explore different tools together before diving into AI and ML |
+| Everyday apps may have hidden AI and ML features |
+| Three lenses to consider when looking at an application: right context, potential difficulties, safe engagement |
+| Questions to ponder: what the tool claims to do, data collection methods, data usage |
+| Tools use AI/ML in various ways to assist in task completion |
+| Optional account creation on platforms for professional goals |
 
 #### Tool 5: Simpler Language (with some emotional difficulties)
 

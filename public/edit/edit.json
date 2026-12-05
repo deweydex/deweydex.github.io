@@ -5,7 +5,9 @@
   "gitlab": "",
   "projectId": 0,
   "clientId": "",
-  "roots": ["content"],
+  "roots": [
+    "content"
+  ],
   "contentRoot": "content",
-  "siteBase": "https://deweydex.github.io/"
+  "siteBase": "/"
 }

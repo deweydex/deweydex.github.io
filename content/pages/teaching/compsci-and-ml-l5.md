@@ -5,6 +5,16 @@ summary: Maths and web done differently. The newest week is at the top.
 up: teaching
 order: 3
 ---
+## Monday November 30th:
+
+Skills Demo in maths and programming from Monday through Wednesday! Please go to Terry’s Moodle to download and upload your assignment Each day!
+
+NOTE: We DO have class on Friday! Next week we will ALSO have class Tuesday Morning at 9am in Room 18!
+
+Friday’s Class we will discuss the beginnings of statistics and how we move from thinking about “events” to “distributions” … We will go through things like average, median, and mode, and how those don’t really capture how a distribution looks. A few other key ideas are things like Long Tails, uniform vs. normal (Gaussian) distributions, and other notions of what it means to be random.
+
+As part of this we will discuss grading for your assessments and how we DO NOT grade on a curve and why (and why maybe you will indeed see that in university).
+
 ## Monday 23 November With Killian:
 
 Some Exercises: [Experiments and Exercises — dewlab](https://deweydex.github.io/dewlab/experiments-and-exercises.html)
@@ -179,7 +189,7 @@ This is the programming that we discussed over the past weekish as Terry has bee
 
 [The Dewey Track — dewlab](https://deweydex.github.io/dewlab/dewey-track.html)
 
-For maths in general there are a few different routes on dewlab, but also the worksheets that we have discussed in class can be found here:
+For maths in general there are a few different routes on dewlab, but also the worksheets that we have discussed in class can be found here: [Maths worksheets](maths-worksheets/)
 
 ## Wednesday October 7th
 

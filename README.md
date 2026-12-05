@@ -29,6 +29,10 @@ Each class has a page under `content/pages/teaching/`, with the newest week at t
 
 A page inside another page (a brief, a template, a cover plan) has a file inside a folder named after its parent, such as `content/pages/teaching/web-development-l6/brief-wordpress.md`, and `up: teaching/web-development-l6` in its front matter. The parent page then lists it under its summary. In the editor, "New page" with an address like `teaching/web-development-l6/new-brief` does this for you.
 
+## The address
+
+The site is at https://deweydex.github.io/ and is ready to move to jsaaron.com, which still shows the Superhuman doc. The steps, the exact DNS records and how to undo the move are in `docs/domain.md`. Any address the site does not know shows `404.html`, which points to Teaching.
+
 ## The GitLab copy
 
 The site began at https://gitlab.com/deweydex/jsaaron (https://deweydex.gitlab.io/jsaaron/). On 29 November 2026 this repository was brought level with it: the front-page edit made there on 25 October and the editor's source both came across. Nothing copies changes between the two, so an edit made in one does not appear in the other.
