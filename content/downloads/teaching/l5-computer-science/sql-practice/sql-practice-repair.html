@@ -1,0 +1,1016 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title id="ptitle">SQL Practice</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/sql.js/1.8.0/sql-wasm.js"></script>
+<style>
+  :root {
+    --ink: #1f2933; --muted: #5b6770; --line: #d9dee2; --bg: #f1f2ee; --card: #ffffff; --code-bg: #f1f4f2;
+    --accent: #2f6f4f; --warn: #a15c00; --warn-soft: #fff3e0; --bad: #a12626; --bad-soft: #fdeaea;
+    --accent-soft: color-mix(in srgb, var(--accent) 14%, var(--card));
+    --font-body: "Segoe UI", system-ui, -apple-system, sans-serif;
+    --font-code: "Cascadia Code", Consolas, Menlo, monospace;
+    --code-lh: 1.5; --pane-l: 380px; --pane-r: 320px;
+  }
+  :root[data-theme="dark"] {
+    --ink: #e6e9ec; --muted: #a3adb5; --line: #3a434b; --bg: #14181b; --card: #1d2327; --code-bg: #12171a;
+    --accent: var(--accent-dark, #6fc29a); --warn: #f0b45a; --warn-soft: #3a2d14; --bad: #f08a8a; --bad-soft: #3b1d1d;
+  }
+  :root[data-contrast="high"] { --ink: #000; --muted: #222; --line: #000; --bg: #fff; --card: #fff; --code-bg: #fff; --warn: #6b3b00; --bad: #8a0000; }
+  :root[data-contrast="high"][data-theme="dark"] { --ink: #fff; --muted: #ddd; --line: #fff; --bg: #000; --card: #000; --code-bg: #000; --warn: #ffd27a; --bad: #ff9e9e; }
+  :root[data-contrast="high"] .pane, :root[data-contrast="high"] textarea, :root[data-contrast="high"] button, :root[data-contrast="high"] input[type=text] { border-width: 2px; }
+  :root[data-motion="reduce"] * { transition: none !important; animation: none !important; scroll-behavior: auto !important; }
+  * { box-sizing: border-box; }
+  html { font-size: calc(16px * var(--size, 1)); }
+  body { margin: 0; font-family: var(--font-body); color: var(--ink); background: var(--bg); line-height: 1.6; height: 100vh; display: flex; flex-direction: column; overflow: hidden; }
+  .topbar { display: flex; align-items: center; gap: 12px; background: var(--accent); color: #fff; padding: 8px 16px; flex: 0 0 auto; position: relative; }
+  :root[data-theme="dark"] .topbar { color: #0b1210; }
+  .topbar h1 { margin: 0; font-size: 1.15rem; flex: 1; }
+  .topbar .lvl { font-size: 0.8rem; padding: 2px 10px; border: 1px solid currentColor; border-radius: 99px; }
+  .topbar button { background: transparent; color: inherit; border: 1px solid currentColor; border-radius: 6px; padding: 4px 12px; font: inherit; cursor: pointer; }
+  .topbar button:focus-visible, .pane button:focus-visible, .pane summary:focus-visible, .sep:focus-visible, textarea:focus-visible, input:focus-visible, select:focus-visible { outline: 3px solid #f2a900; outline-offset: 2px; }
+
+  .layout { flex: 1 1 auto; min-height: 0; display: grid; grid-template-columns: var(--pane-l) 8px minmax(240px, 1fr) 8px var(--pane-r); padding: 10px; gap: 0; }
+  .pane { background: var(--card); border: 1px solid var(--line); border-radius: 10px; overflow-y: auto; min-width: 0; min-height: 0; padding: 14px 16px; }
+  #pane-mid { display: flex; flex-direction: column; overflow: hidden; }
+  #edwrap { flex: 0 0 50%; min-height: 120px; overflow-y: auto; overflow-x: hidden; border-radius: 8px; border: 1px solid var(--line); background: var(--code-bg); }
+  #edwrap.manual { flex: 0 0 auto; }
+  #runbar { flex: 0 0 auto; margin: 0 0 6px; }
+  #results { flex: 1 1 0; min-height: 80px; overflow-y: auto; }
+  .sep.h { flex: 0 0 10px; cursor: row-resize; position: relative; touch-action: none; }
+  .sep.h::after { left: 50%; top: 4px; width: 48px; height: 2px; margin: 0 0 0 -24px; }
+  .sep { cursor: col-resize; position: relative; touch-action: none; }
+  .sep::after { content: ""; position: absolute; left: 3px; top: 50%; width: 2px; height: 48px; margin-top: -24px; background: var(--line); border-radius: 2px; }
+  .sep:hover::after, .sep.drag::after { background: var(--accent); }
+  @media (max-width: 900px) {
+    body { height: auto; overflow: auto; }
+    .layout { display: block; }
+    .pane { margin-bottom: 12px; overflow: visible; }
+    .sep { display: none; }
+    #pane-mid { display: block; }
+    #edwrap, #edwrap.manual { max-height: none; height: auto !important; overflow: visible; }
+    #results { overflow: visible; }
+  }
+
+  h2 { margin: 0 0 8px; font-size: 1.15rem; color: var(--accent); }
+  h3 { margin: 16px 0 6px; font-size: 1rem; }
+  p { margin: 0 0 10px; }
+  .muted { color: var(--muted); }
+  .tabs { display: flex; gap: 4px; position: sticky; top: -14px; background: var(--card); padding: 14px 0 8px; margin-top: -14px; z-index: 2; border-bottom: 1px solid var(--line); margin-bottom: 10px; }
+  .tabs button { flex: 1; padding: 6px 8px; border: 1px solid var(--line); background: var(--card); color: var(--ink); border-radius: 6px; font: inherit; font-size: 0.9rem; cursor: pointer; }
+  .tabs button[aria-selected="true"] { background: var(--accent); border-color: var(--accent); color: #fff; font-weight: 600; }
+  :root[data-theme="dark"] .tabs button[aria-selected="true"] { color: #0b1210; }
+  [hidden] { display: none !important; }
+
+  table.data { border-collapse: collapse; margin: 4px 0 12px; font-size: 0.88rem; width: 100%; }
+  table.data th, table.data td { border: 1px solid var(--line); padding: 3px 8px; text-align: left; }
+  table.data th { background: var(--accent-soft); }
+  .tables { width: 100%; } .tables figure { margin: 0 0 6px; width: 100%; overflow-x: auto; }
+  .result .scroll { width: 100%; }
+  .bar input[type=text] { flex: 1 1 140px; min-width: 0; }
+  .pane > *, .pane pre, .pane details { max-width: 100%; }
+  figcaption { font-weight: 600; font-size: 0.9rem; }
+  .q { border-top: 1px solid var(--line); padding: 10px 0; }
+  .opts { display: flex; flex-direction: column; gap: 6px; margin-top: 6px; }
+  .opts button { text-align: left; padding: 7px 11px; border: 1px solid var(--line); background: var(--card); color: var(--ink); border-radius: 6px; cursor: pointer; font: inherit; }
+  .opts button:hover:not(:disabled) { border-color: var(--accent); }
+  .opts button.right { background: var(--accent-soft); border-color: var(--accent); }
+  .opts button.wrong { background: var(--bad-soft); border-color: var(--bad); }
+  .why { margin-top: 8px; padding: 8px 12px; background: var(--code-bg); border-radius: 6px; font-size: 0.92rem; }
+  ol.tasks { padding-left: 0; list-style: none; margin: 10px 0 14px; }
+  ol.tasks li { display: grid; grid-template-columns: 28px 1fr; gap: 8px; padding: 8px 10px; border: 1px solid var(--line); border-radius: 6px; margin-bottom: 6px; background: var(--card); }
+  ol.tasks li .mark { font-weight: 700; color: var(--muted); text-align: center; }
+  ol.tasks li.pass { background: var(--accent-soft); border-color: var(--accent); }
+  ol.tasks li.pass .mark { color: var(--accent); }
+  ol.tasks li.fail { background: var(--warn-soft); border-color: var(--warn); }
+  ol.tasks li.fail .mark { color: var(--warn); }
+  .why-fail { grid-column: 2; font-size: 0.88rem; color: var(--warn); }
+
+  .editor { display: flex; min-height: 100%; width: 100%; }
+  #gutter { display: none; margin: 0; padding: 12px 8px 12px 10px; text-align: right; color: var(--muted); font-family: var(--font-code); font-size: calc(0.93rem * var(--code-size, 1)); line-height: var(--code-lh); overflow: hidden; user-select: none; border-right: 1px solid var(--line); white-space: pre; }
+  .editor.nums #gutter { display: block; }
+  textarea#code { flex: 1; width: 100%; resize: none; border: none; background: transparent; color: var(--ink); font-family: var(--font-code); font-size: calc(0.93rem * var(--code-size, 1)); line-height: var(--code-lh); padding: 12px; white-space: pre; overflow-x: auto; overflow-y: hidden; tab-size: 2; min-width: 0; display: block; }
+  .bar { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin: 10px 0; }
+  button.primary { background: var(--accent); color: #fff; border: none; padding: 8px 18px; border-radius: 6px; font: inherit; font-weight: 600; cursor: pointer; }
+  :root[data-theme="dark"] button.primary { color: #0b1210; }
+  button.primary:disabled { opacity: 0.55; cursor: wait; }
+  button.secondary { background: var(--card); color: var(--accent); border: 1px solid var(--accent); padding: 7px 14px; border-radius: 6px; font: inherit; cursor: pointer; }
+  input[type=text] { padding: 7px 10px; border: 1px solid var(--line); border-radius: 6px; font: inherit; background: var(--card); color: var(--ink); max-width: 100%; }
+  .banner { padding: 9px 13px; border-radius: 6px; margin: 10px 0; }
+  .banner.err { background: var(--bad-soft); border: 1px solid var(--bad); }
+  .banner.ok { background: var(--accent-soft); border: 1px solid var(--accent); }
+  .banner.note { background: var(--warn-soft); border: 1px solid var(--warn); }
+  .result { margin: 12px 0; }
+  .result code { display: block; background: var(--code-bg); padding: 6px 10px; border-radius: 6px; white-space: pre-wrap; font-family: var(--font-code); font-size: 0.82rem; margin-bottom: 4px; }
+  .result .scroll { overflow-x: auto; }
+  pre { background: var(--code-bg); padding: 8px 10px; border-radius: 6px; overflow-x: auto; font-family: var(--font-code); font-size: 0.82rem; margin: 6px 0 10px; }
+  code { font-family: var(--font-code); }
+  details { border-top: 1px solid var(--line); padding: 8px 0; }
+  #reference details:first-of-type { border-top: none; }
+  summary { cursor: pointer; font-weight: 600; }
+  dl { margin: 6px 0; } dt { font-weight: 600; margin-top: 8px; } dd { margin: 0; }
+
+  #settings { position: absolute; right: 12px; top: 100%; width: min(360px, calc(100vw - 24px)); max-height: calc(100vh - 70px); overflow-y: auto; background: var(--card); color: var(--ink); border: 1px solid var(--line); border-radius: 10px; padding: 14px 16px; box-shadow: 0 10px 30px rgba(0,0,0,0.25); z-index: 20; }
+  #settings h2 { margin-bottom: 6px; }
+  #settings fieldset { border: none; padding: 0; margin: 0 0 10px; }
+  #settings legend { font-weight: 600; font-size: 0.9rem; padding: 0; margin-bottom: 4px; }
+  #settings .row { display: flex; flex-wrap: wrap; gap: 4px 14px; align-items: center; }
+  #settings label { font-size: 0.92rem; display: inline-flex; gap: 5px; align-items: center; }
+  #settings input[type=range] { width: 100%; }
+  #settings .grp { font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.05em; color: var(--muted); margin: 12px 0 4px; }
+</style>
+</head>
+<body>
+<div class="topbar">
+  <h1 id="h1">SQL Practice</h1>
+  <span class="lvl" id="lvl"></span>
+  <button type="button" id="settingsBtn" aria-expanded="false" aria-controls="settings">Settings</button>
+
+  <div id="settings" hidden role="region" aria-label="Settings">
+    <h2>Settings</h2>
+    <div class="grp">Reading</div>
+    <fieldset><legend>Theme</legend><div class="row" data-setting="theme">
+      <label><input type="radio" name="theme" value="auto"> Auto</label>
+      <label><input type="radio" name="theme" value="light"> Light</label>
+      <label><input type="radio" name="theme" value="dark"> Dark</label></div></fieldset>
+    <fieldset><legend>Font</legend><div class="row" data-setting="font">
+      <label><input type="radio" name="font" value="sans"> Sans</label>
+      <label><input type="radio" name="font" value="serif"> Serif</label>
+      <label><input type="radio" name="font" value="mono"> Mono</label>
+      <label><input type="radio" name="font" value="lexend"> Lexend</label>
+      <label><input type="radio" name="font" value="dyslexic"> OpenDyslexic</label></div>
+      <p class="muted" id="fontnote" style="font-size:0.82rem;margin:4px 0 0"></p></fieldset>
+    <fieldset><legend>Text size: <span id="sizeVal"></span></legend>
+      <input type="range" id="size" min="80" max="170" step="5" aria-label="Text size percent"></fieldset>
+    <div class="grp">Code</div>
+    <fieldset><legend>Code size: <span id="csizeVal"></span></legend>
+      <input type="range" id="csize" min="80" max="200" step="5" aria-label="Code size percent"></fieldset>
+    <fieldset><legend>Code line height: <span id="lhVal"></span></legend>
+      <input type="range" id="lh" min="12" max="24" step="1" aria-label="Code line height"></fieldset>
+    <fieldset><legend>Code indent</legend><div class="row" data-setting="indent">
+      <label><input type="radio" name="indent" value="2"> 2 spaces</label>
+      <label><input type="radio" name="indent" value="4"> 4 spaces</label></div></fieldset>
+    <fieldset><label><input type="checkbox" id="nums"> Line numbers</label></fieldset>
+    <div class="grp">Accessibility</div>
+    <fieldset>
+      <label><input type="checkbox" id="contrast"> High contrast</label><br>
+      <label><input type="checkbox" id="motion"> Reduce motion</label></fieldset>
+    <div class="bar"><button type="button" class="secondary" id="resetSettings">Reset to defaults</button>
+      <button type="button" class="secondary" id="resetPanes">Reset pane widths</button></div>
+    <p class="muted" style="font-size:0.82rem">Drag the bars between the panes, and the bar under the editor, to resize them. With a bar selected, the left and right arrow keys move it.</p>
+  </div>
+</div>
+
+<div class="layout" id="layout">
+  <section class="pane" id="pane-left" aria-label="Problems">
+    <div class="tabs" role="tablist">
+      <button type="button" role="tab" id="tabA" aria-selected="true" aria-controls="panelA">Part A: Questions</button>
+      <button type="button" role="tab" id="tabB" aria-selected="false" aria-controls="panelB">Part B: Tasks</button>
+    </div>
+    <div id="panelA" role="tabpanel" aria-labelledby="tabA">
+      <p class="muted" id="hdr"></p>
+      <h2 id="pa-title"></h2>
+      <p id="pa-intro"></p>
+      <div class="tables" id="picturesA"></div>
+      <div id="questions"></div>
+      <p class="muted" id="scoreline"></p>
+    </div>
+    <div id="panelB" role="tabpanel" aria-labelledby="tabB" hidden>
+      <h2 id="pb-title"></h2>
+      <p id="pb-intro"></p>
+      <div class="tables" id="picturesB"></div>
+      <ol class="tasks" id="tasklist"></ol>
+    </div>
+  </section>
+
+  <div class="sep" id="sepL" role="separator" aria-orientation="vertical" aria-label="Resize the problems pane" tabindex="0"></div>
+
+  <section class="pane" id="pane-mid" aria-label="Your SQL">
+    <h2>Your SQL</h2>
+    <div id="edwrap">
+      <div class="editor" id="editor">
+        <pre id="gutter" aria-hidden="true"></pre>
+        <textarea id="code" spellcheck="false" wrap="off" aria-label="SQL editor"></textarea>
+      </div>
+    </div>
+    <div class="sep h" id="sepH" role="separator" aria-orientation="horizontal" aria-label="Resize the editor" tabindex="0"></div>
+    <div class="bar" id="runbar">
+      <button class="primary" id="run" disabled>Loading SQL engine...</button>
+      <span class="muted">Ctrl+Enter (Cmd+Enter on a Mac) also runs your code.</span>
+    </div>
+    <div id="results">
+      <div id="status"></div>
+      <div id="output"></div>
+
+      <h3>Save Your Work</h3>
+      <p>Write your name and student number, then download your code as a file.</p>
+      <div class="bar">
+        <input type="text" id="sname" placeholder="Your name" aria-label="Your name">
+        <input type="text" id="sid" placeholder="Student number" aria-label="Student number">
+        <button class="secondary" id="download">Download my code</button>
+      </div>
+      <div id="dlmsg"></div>
+    </div>
+  </section>
+
+  <div class="sep" id="sepR" role="separator" aria-orientation="vertical" aria-label="Resize the reference pane" tabindex="0"></div>
+
+  <aside class="pane" id="reference" aria-label="SQL reference">
+    <h2>SQL Reference</h2>
+    <p class="muted">Every example uses a library, so the practice answers stay for you to write.</p>
+
+    <details open>
+      <summary>Words to Know</summary>
+      <dl>
+        <dt>Table</dt><dd>A grid that holds one kind of thing, such as books.</dd>
+        <dt>Row</dt><dd>One record in a table, drawn as one horizontal line. One book is one row.</dd>
+        <dt>Column</dt><dd>One kind of value, drawn as a vertical line. The title of every book sits in the title column.</dd>
+        <dt>Primary key</dt><dd>A column whose value is different in every row, so the value names exactly one row.</dd>
+        <dt>Foreign key</dt><dd>A column that holds the primary key value of a row in another table. A foreign key connects two tables.</dd>
+      </dl>
+    </details>
+
+    <details>
+      <summary>Create a Table</summary>
+<pre>CREATE TABLE books (
+  book_id INTEGER PRIMARY KEY,
+  title TEXT NOT NULL,
+  year_published INTEGER
+);</pre>
+      <p>Column types: <code>INTEGER</code> for whole numbers, <code>TEXT</code> for words and dates, <code>REAL</code> for decimals. Put a comma after every column except the last one. End the statement with a semicolon.</p>
+    </details>
+
+    <details>
+      <summary>Create a Foreign Key</summary>
+<pre>CREATE TABLE loans (
+  loan_id INTEGER PRIMARY KEY,
+  book_id INTEGER NOT NULL,
+  borrowed_on TEXT,
+  FOREIGN KEY (book_id) REFERENCES books(book_id)
+);</pre>
+      <p>The <code>FOREIGN KEY</code> line names the column in this table, then the table and column it points to. Create the table that is pointed to first.</p>
+    </details>
+
+    <details>
+      <summary>Insert Rows</summary>
+<pre>INSERT INTO books (book_id, title, year_published)
+VALUES (1, 'Dune', 1965);
+
+INSERT INTO books (book_id, title, year_published)
+VALUES
+  (2, 'Persepolis', 2000),
+  (3, 'Kindred', 1979);</pre>
+      <p>Text goes inside single quotes. Numbers do not. Insert into the table that is pointed to before you insert into the table that points to it.</p>
+    </details>
+
+    <details>
+      <summary>Select Rows</summary>
+<pre>SELECT * FROM books;
+
+SELECT title, year_published FROM books;
+
+SELECT title FROM books
+WHERE year_published &lt; 1990;
+
+SELECT title FROM books
+WHERE title LIKE 'K%';</pre>
+      <p><code>*</code> means every column. <code>WHERE</code> keeps only the rows that match. <code>LIKE 'K%'</code> matches any text that starts with K. Comparisons use <code>=</code>, <code>&lt;</code>, <code>&gt;</code>, <code>&lt;=</code> and <code>&gt;=</code>.</p>
+    </details>
+
+    <details>
+      <summary>Join Tables</summary>
+<pre>SELECT books.title, loans.borrowed_on
+FROM loans
+JOIN books ON loans.book_id = books.book_id;</pre>
+      <p>The <code>ON</code> line matches the foreign key to the primary key it points to. To join a third table, add a second <code>JOIN ... ON ...</code> line.</p>
+    </details>
+
+    <details>
+      <summary>Delete and Update</summary>
+<pre>DELETE FROM loans
+WHERE loan_id = 2;
+
+UPDATE books
+SET year_published = 1966
+WHERE book_id = 1;</pre>
+      <p>Always write a <code>WHERE</code>. Without one, the statement changes every row.</p>
+    </details>
+
+    <div id="refextra"></div>
+
+    <details>
+      <summary>Common Mistakes</summary>
+      <ul>
+        <li>A missing semicolon at the end of a statement.</li>
+        <li>A missing comma between two columns, or an extra comma after the last one.</li>
+        <li>Double quotes where single quotes belong.</li>
+        <li>A misspelt table or column name.</li>
+        <li>A row inserted before the row it points to.</li>
+      </ul>
+      <p>Comments start with <code>--</code> and SQL ignores them.</p>
+    </details>
+  </aside>
+</div>
+
+<script>
+(function (root) {
+  "use strict";
+
+  function q(name) { return '"' + String(name).replace(/"/g, '""') + '"'; }
+
+  function readSchema(db) {
+    var out = {};
+    var t = db.exec("SELECT name FROM sqlite_master WHERE type='table' AND name NOT LIKE 'sqlite_%'");
+    var names = t.length ? t[0].values.map(function (r) { return r[0]; }) : [];
+    names.forEach(function (n) {
+      var info = db.exec("PRAGMA table_info(" + q(n) + ")")[0].values.map(function (r) {
+        return { name: String(r[1]).toLowerCase(), type: String(r[2]).toUpperCase(), notnull: r[3] === 1, pk: r[5] > 0 };
+      });
+      var fkRes = db.exec("PRAGMA foreign_key_list(" + q(n) + ")");
+      var fks = fkRes.length ? fkRes[0].values.map(function (r) {
+        return { table: String(r[2]).toLowerCase(), from: String(r[3]).toLowerCase() };
+      }) : [];
+      var count = db.exec("SELECT COUNT(*) FROM " + q(n))[0].values[0][0];
+      var uniques = [];
+      var ix = db.exec("PRAGMA index_list(" + q(n) + ")");
+      if (ix.length) {
+        ix[0].values.forEach(function (r) {
+          if (r[2] === 1 && r[3] === "u") {
+            var ii = db.exec("PRAGMA index_info(" + q(r[1]) + ")");
+            if (ii.length && ii[0].values.length === 1) uniques.push(String(ii[0].values[0][2]).toLowerCase());
+          }
+        });
+      }
+      var ddl = db.exec("SELECT sql FROM sqlite_master WHERE type='table' AND name=" + "'" + String(n).replace(/'/g, "''") + "'")[0].values[0][0] || "";
+      out[n.toLowerCase()] = { columns: info, fks: fks, count: count, uniques: uniques, sql: String(ddl).toLowerCase() };
+    });
+    return out;
+  }
+
+  function friendlyError(msg, over) {
+    var m = String(msg);
+    over = over || {};
+    function pick(key, dflt) { return over[key] || dflt; }
+    if (/FOREIGN KEY constraint failed/i.test(m)) {
+      return pick("fk", "A row points to a row in another table that does not exist yet. Insert the rows that are pointed to before the rows that point to them.");
+    }
+    if (/UNIQUE constraint failed/i.test(m)) {
+      return pick("unique", "Two rows use the same value in a column that must be different in every row.");
+    }
+    if (/NOT NULL constraint failed/i.test(m)) {
+      return pick("notnull", "A row has no value in a column that must have one.");
+    }
+    if (/CHECK constraint failed/i.test(m)) {
+      return pick("check", "A value breaks a CHECK rule that the table sets on its column.");
+    }
+    if (/no such table/i.test(m)) {
+      return pick("notable", "SQL cannot find a table with that name. Check the spelling, and check that the CREATE TABLE statement comes earlier in your code.");
+    }
+    if (/no such column/i.test(m)) {
+      return pick("nocolumn", "SQL cannot find a column with that name. Check the spelling against the table.");
+    }
+    if (/already exists/i.test(m)) {
+      return pick("exists", "A table with that name already exists. Each CREATE TABLE statement should appear once.");
+    }
+    if (/syntax error/i.test(m)) {
+      return pick("syntax", "SQL cannot read this statement. Look for a missing comma, a missing bracket, a missing quote or a missing semicolon near the place named below.");
+    }
+    return "";
+  }
+
+  function runScript(SQL, code, opts) {
+    opts = opts || {};
+    var db = new SQL.Database();
+    db.run("PRAGMA foreign_keys = ON;");
+    if (opts.seed) db.exec(opts.seed);
+    var log = [];
+    var error = null;
+    try {
+      var it = db.iterateStatements(code);
+      var step = it.next();
+      while (!step.done) {
+        var stmt = step.value;
+        var text = stmt.getSQL().trim();
+        var cols = stmt.getColumnNames();
+        var rows = [];
+        var failed = null;
+        try {
+          while (stmt.step()) { rows.push(stmt.get()); }
+        } catch (e2) {
+          if (!opts.continueOnError) throw e2;
+          failed = String(e2.message || e2);
+        }
+        if (failed) {
+          log.push({ sql: text, isSelect: false, columns: [], rows: [], modified: 0, failed: failed, hint: friendlyError(failed, opts.friendly) });
+        } else {
+          log.push({
+            sql: text,
+            isSelect: cols.length > 0,
+            columns: cols,
+            rows: rows,
+            modified: cols.length > 0 ? 0 : db.getRowsModified()
+          });
+        }
+        step = it.next();
+      }
+    } catch (e) {
+      error = { message: String(e.message || e), after: log.length, hint: friendlyError(e.message || e, opts.friendly) };
+    }
+    var schema = readSchema(db);
+    db.close();
+    return { log: log, error: error, schema: schema };
+  }
+
+  function has(s, table, cols) {
+    var t = s[table];
+    if (!t) return { ok: false, why: "There is no table named " + table + " yet." };
+    var have = t.columns.map(function (c) { return c.name; });
+    var missing = cols.filter(function (c) { return have.indexOf(c) < 0; });
+    if (missing.length) return { ok: false, why: "The table " + table + " is missing the column " + missing.join(", ") + "." };
+    return { ok: true };
+  }
+
+  function isPk(s, table, col) {
+    return s[table].columns.some(function (c) { return c.name === col && c.pk; });
+  }
+
+  function selectsWhere(log, pattern, extra) {
+    return log.filter(function (l) { return l.isSelect && pattern.test(l.sql) && (!extra || extra(l)); });
+  }
+
+  function evaluate(result, cfg) {
+    var out = [];
+    function add(id, title, ok, why) { out.push({ id: id, title: title, pass: !!ok, why: ok ? "" : why }); }
+    cfg.checks(result, { has: has, isPk: isPk, selectsWhere: selectsWhere, add: add });
+    return out;
+  }
+
+  var api = { runScript: runScript, evaluate: evaluate, friendlyError: friendlyError };
+  if (typeof module !== "undefined" && module.exports) module.exports = api;
+  root.PracticeCore = api;
+})(typeof window !== "undefined" ? window : globalThis);
+
+</script>
+<script>
+var PAGE = {
+  level: "Medium",
+  title: "SQL Practice: The Robot Repair Shop",
+  header: "This page is a practice run for the in-class SQL assessment. Part A checks that you can read three tables and name their parts. Part B gives you a database that already exists and asks you to add to it and to question it. The reference on the right shows the SQL syntax you need, and you can open it at any time.",
+  partATitle: "Part A: Reading a Database",
+  partAIntro: "A <strong>database</strong> stores information in <strong>tables</strong>. Each table is a grid. A robot repair shop keeps three tables, shown below. The same three tables already exist in the database you use in Part B. Look at them first, then answer the questions. Each question explains its answer after you choose.",
+  partBTitle: "Part B: Questioning the Repair Shop Database",
+  partBIntro: "The owners, robots and repairs tables from Part A already exist in the database, with the rows shown above. Do not create them again. You create one new table called parts, then you write queries that answer questions about the shop. When you press <strong>Run</strong>, the page rebuilds the database, runs your code from the top, and checks each task. A fresh database each time means that you can edit any line and press Run again without any leftovers from the last run.",
+  accent: "#2f5f8f",
+  accentDark: "#7fb0e0",
+  key: "sql-practice-repair-code",
+  tableOrder: ["owners", "robots", "repairs"],
+  tables: {
+    owners: { cols: ["owner_id", "owner_name"], rows: [[1, "Dr Okonkwo"], [2, "Maya Chen"], [3, "Sam Ortega"]] },
+    robots: { cols: ["robot_id", "robot_name", "owner_id"], rows: [[1, "Bolt", 1], [2, "Clank", 1], [3, "Pixel", 2], [4, "Rusty", 3]] },
+    repairs: { cols: ["repair_id", "robot_id", "fault", "repair_date", "cost"], rows: [
+      [1, 1, "Loose arm", "2026-01-10", 40], [2, 1, "Dead battery", "2026-02-02", 85], [3, 2, "Squeaky wheel", "2026-02-05", 15],
+      [4, 3, "Cracked screen", "2026-02-20", 120], [5, 1, "Loose arm", "2026-03-01", 40], [6, 4, "Dead battery", "2026-03-04", 85],
+      [7, 3, "Software glitch", "2026-03-10", 60] ] }
+  },
+  core: {
+    seed: [
+      "CREATE TABLE owners (owner_id INTEGER PRIMARY KEY, owner_name TEXT NOT NULL);",
+      "CREATE TABLE robots (robot_id INTEGER PRIMARY KEY, robot_name TEXT NOT NULL, owner_id INTEGER NOT NULL, FOREIGN KEY (owner_id) REFERENCES owners(owner_id));",
+      "CREATE TABLE repairs (repair_id INTEGER PRIMARY KEY, robot_id INTEGER NOT NULL, fault TEXT, repair_date TEXT, cost REAL, FOREIGN KEY (robot_id) REFERENCES robots(robot_id));",
+      "INSERT INTO owners VALUES (1,'Dr Okonkwo'),(2,'Maya Chen'),(3,'Sam Ortega');",
+      "INSERT INTO robots VALUES (1,'Bolt',1),(2,'Clank',1),(3,'Pixel',2),(4,'Rusty',3);",
+      "INSERT INTO repairs VALUES (1,1,'Loose arm','2026-01-10',40),(2,1,'Dead battery','2026-02-02',85),(3,2,'Squeaky wheel','2026-02-05',15),(4,3,'Cracked screen','2026-02-20',120),(5,1,'Loose arm','2026-03-01',40),(6,4,'Dead battery','2026-03-04',85),(7,3,'Software glitch','2026-03-10',60);"
+    ].join("\n"),
+    friendly: { exists: "The owners, robots and repairs tables already exist in this practice. Create only the parts table." }
+  },
+  questions: [
+    { q: "How many rows does the repairs table hold?", opts: ["5", "7", "4", "3"], a: 1,
+      why: "A row is one record, drawn as one horizontal line of values. The repairs table has seven lines below its header." },
+    { q: "How many columns does the repairs table have?", opts: ["4", "6", "5", "7"], a: 2,
+      why: "A column holds one kind of value for every row. The repairs table has five: repair_id, robot_id, fault, repair_date and cost." },
+    { q: "Which column is the primary key of the repairs table?", opts: ["robot_id", "repair_id", "cost", "fault"], a: 1,
+      why: "A primary key is a column whose value is different in every row. The fault Loose arm appears twice and the cost 85 appears twice, but each repair_id appears once." },
+    { q: "In the repairs table, robot_id is a foreign key. Which table does it point to?", opts: ["owners", "repairs", "robots", "parts"], a: 2,
+      why: "A foreign key holds the primary key value of a row in another table. A robot_id in repairs names a row in robots." },
+    { q: "Repair 4 has robot_id 3. Which robot was repaired?", opts: ["Bolt", "Clank", "Pixel", "Rusty"], a: 2,
+      why: "Robot 3 is Pixel. You follow the foreign key from repairs to robots to find the name." },
+    { q: "The value 1 appears three times in repairs.robot_id but only once in robots.robot_id. Why is that allowed?", opts: ["A foreign key value can repeat, because one robot can have many repairs", "The database made a mistake", "A primary key value can repeat too", "Only the first row counts"], a: 0,
+      why: "A primary key must be different in every row. A foreign key only has to match some row in the other table, so many repairs can point to the same robot." },
+    { q: "Which table holds owner_id as a foreign key?", opts: ["owners", "robots", "repairs", "none of them"], a: 1,
+      why: "The robots table stores the owner_id of each robot's owner. The owners table holds owner_id as its primary key." }
+  ],
+  tasks: [
+    "Create a new table called parts with the columns part_id (the primary key), repair_id, part_name and price. Make repair_id a foreign key that points to the repairs table.",
+    "Insert at least 4 parts. Each part must belong to a repair that already exists.",
+    "Write a SELECT that shows only the repairs that cost more than 50. Use WHERE on cost. The result should not show every repair.",
+    "Write a SELECT that shows every repair, with the most expensive repair first. Use ORDER BY cost DESC.",
+    "Write one SELECT that joins owners, robots and repairs. Show the owner name, the robot name and the fault.",
+    "Count the repairs for each robot. Use COUNT(*) and GROUP BY robot_id.",
+    "Update the cost of one repair, or of a group of repairs, with UPDATE and WHERE. Do not change every row.",
+    "Delete one part. Use WHERE so that only that row is removed."
+  ],
+  starter: [
+    "-- Task 1: create the parts table", "", "",
+    "-- Task 2: insert your parts", "", "",
+    "-- Task 3: repairs that cost more than 50", "", "",
+    "-- Task 4: every repair, most expensive first", "", "",
+    "-- Task 5: join owners, robots and repairs", "", "",
+    "-- Task 6: repairs per robot", "", "",
+    "-- Task 7: update a cost", "", "",
+    "-- Task 8: delete one part", ""
+  ].join("\n"),
+  refExtra: "<details><summary>Count and Group Rows</summary>" +
+    "<pre>SELECT COUNT(*) FROM books;\n\nSELECT year_published, COUNT(*)\nFROM books\nGROUP BY year_published;</pre>" +
+    "<p><code>COUNT(*)</code> counts rows. <code>GROUP BY</code> puts rows with the same value in one group, and the count then runs once for each group. Write the grouping column in the SELECT line too.</p></details>" +
+    "<details><summary>Sort Rows</summary>" +
+    "<pre>SELECT title, year_published\nFROM books\nORDER BY year_published DESC;</pre>" +
+    "<p><code>ORDER BY</code> sorts the result. Add <code>DESC</code> to put the largest value first. Without it, the smallest value comes first.</p></details>",
+  checks: function (res, H) {
+    var s = res.schema, log = res.log, add = H.add;
+    var r = H.has(s, "parts", ["part_id", "repair_id", "part_name", "price"]);
+    var ok1 = false, why1 = r.why;
+    if (r.ok) {
+      var fk = s.parts.fks.some(function (x) { return x.from === "repair_id" && x.table === "repairs"; });
+      ok1 = H.isPk(s, "parts", "part_id") && fk;
+      why1 = !H.isPk(s, "parts", "part_id") ? "Make part_id the PRIMARY KEY of parts." : "Add a FOREIGN KEY line that points repair_id to repairs.";
+    }
+    add(1, "Create the parts table with a primary key and a foreign key", ok1, why1);
+
+    var cp = s.parts ? s.parts.count : 0;
+    add(2, "Insert at least 4 parts (before any delete)", cp >= 3,
+      "After your code runs, the parts table holds " + cp + " rows. Insert at least 4 parts. The table counts rows left after your delete, so keep at least 3.");
+
+    var cr = s.repairs ? s.repairs.count : 0;
+    var f1 = H.selectsWhere(log, /\bfrom\s+"?repairs"?/i, function (l) {
+      return /\bwhere\b/i.test(l.sql) && /\bcost\b/i.test(l.sql) && !/\bjoin\b/i.test(l.sql) && !/\bgroup\s+by\b/i.test(l.sql) && l.rows.length > 0 && l.rows.length < cr;
+    });
+    add(3, "Filter the repairs with WHERE on cost", f1.length > 0,
+      "Write SELECT * FROM repairs WHERE cost > 50; The result should show some repairs but not all of them.");
+
+    var f2 = H.selectsWhere(log, /\bfrom\s+"?repairs"?/i, function (l) {
+      return /\border\s+by\s+("?repairs"?\.)?"?cost"?\s+desc\b/i.test(l.sql) && l.rows.length === cr;
+    });
+    add(4, "Sort every repair with ORDER BY cost DESC", f2.length > 0,
+      "Write SELECT * FROM repairs ORDER BY cost DESC; Do not add a WHERE, so that every repair appears.");
+
+    var j = H.selectsWhere(log, /\bjoin\b/i, function (l) {
+      var t = l.sql.toLowerCase();
+      return /\bowners\b/.test(t) && /\brobots\b/.test(t) && /\brepairs\b/.test(t) && l.columns.length >= 3 && l.rows.length > 0;
+    });
+    add(5, "Join owners, robots and repairs", j.length > 0,
+      "Write one SELECT that joins owners, robots and repairs with two JOIN ... ON ... lines, and shows owner_name, robot_name and fault.");
+
+    var g = H.selectsWhere(log, /\bgroup\s+by\b/i, function (l) {
+      return /\bcount\s*\(/i.test(l.sql) && /\brepairs\b/i.test(l.sql) && l.rows.length >= 2;
+    });
+    add(6, "Count the repairs for each robot with GROUP BY", g.length > 0,
+      "Write SELECT robot_id, COUNT(*) FROM repairs GROUP BY robot_id; The result should have one row for each robot.");
+
+    var u = log.filter(function (l) {
+      return /^\s*update\s+"?repairs"?/i.test(l.sql) && /\bwhere\b/i.test(l.sql) && l.modified >= 1 && l.modified < cr;
+    });
+    add(7, "Update some repairs, but not all of them", u.length > 0,
+      "Write UPDATE repairs SET cost = ... WHERE ...; The statement must change at least one row and leave at least one row alone.");
+
+    var d = log.filter(function (l) {
+      return /^\s*delete\s+from\s+"?parts"?/i.test(l.sql) && /\bwhere\b/i.test(l.sql) && l.modified >= 1;
+    });
+    add(8, "Delete one part with a WHERE", d.length > 0 && cp >= 1,
+      "Write DELETE FROM parts WHERE part_id = ...; The statement must remove at least one row.");
+  }
+};
+
+</script>
+
+<script>
+(function () {
+  "use strict";
+
+  function el(tag, attrs, text) {
+    var e = document.createElement(tag);
+    if (attrs) Object.keys(attrs).forEach(function (k) { e.setAttribute(k, attrs[k]); });
+    if (text !== undefined) e.textContent = text;
+    return e;
+  }
+  function $(id) { return document.getElementById(id); }
+
+  /* ---------- Page text ---------- */
+  document.title = PAGE.title;
+  $("h1").textContent = PAGE.title;
+  $("lvl").textContent = PAGE.level;
+  $("hdr").textContent = PAGE.header;
+  $("pa-title").textContent = PAGE.partATitle;
+  $("pa-intro").innerHTML = PAGE.partAIntro;
+  $("pb-title").textContent = PAGE.partBTitle;
+  $("pb-intro").innerHTML = PAGE.partBIntro;
+  $("refextra").innerHTML = PAGE.refExtra;
+  if (PAGE.accent) {
+    document.documentElement.style.setProperty("--accent", PAGE.accent);
+    document.documentElement.style.setProperty("--accent-dark", PAGE.accentDark || PAGE.accent);
+  }
+
+  /* ---------- Settings ---------- */
+  var SKEY = "sql-practice-settings";
+  var DEFAULTS = { theme: "auto", font: "sans", size: 100, csize: 100, lh: 15, indent: "2", nums: false, contrast: false, motion: false, wl: 380, wr: 320, eh: null };
+  var S = {};
+  function loadSettings() {
+    var saved = {};
+    try { saved = JSON.parse(localStorage.getItem(SKEY) || "{}") || {}; } catch (e) { saved = {}; }
+    S = {};
+    Object.keys(DEFAULTS).forEach(function (k) { S[k] = saved.hasOwnProperty(k) ? saved[k] : DEFAULTS[k]; });
+  }
+  function saveSettings() { try { localStorage.setItem(SKEY, JSON.stringify(S)); } catch (e) { /* storage unavailable */ } }
+
+  var FONTS = {
+    sans: '"Segoe UI", system-ui, -apple-system, sans-serif',
+    serif: 'Georgia, "Times New Roman", serif',
+    mono: '"Cascadia Code", Consolas, Menlo, monospace',
+    lexend: '"Lexend", "Segoe UI", system-ui, sans-serif',
+    dyslexic: '"OpenDyslexic", "Comic Sans MS", "Segoe UI", sans-serif'
+  };
+  var FONT_URLS = {
+    lexend: "https://fonts.googleapis.com/css2?family=Lexend:wght@400;600&display=swap",
+    dyslexic: "https://cdn.jsdelivr.net/npm/@fontsource/opendyslexic@5/index.css"
+  };
+  var fontLoaded = {};
+  function loadFont(name) {
+    if (!FONT_URLS[name] || fontLoaded[name]) return;
+    fontLoaded[name] = true;
+    var l = document.createElement("link");
+    l.rel = "stylesheet"; l.href = FONT_URLS[name];
+    l.onerror = function () { $("fontnote").textContent = "This font could not load. The page shows a standard font instead."; };
+    document.head.appendChild(l);
+  }
+
+  var root = document.documentElement;
+  var mq = window.matchMedia ? window.matchMedia("(prefers-color-scheme: dark)") : null;
+  function applyTheme() {
+    var t = S.theme === "auto" ? ((mq && mq.matches) ? "dark" : "light") : S.theme;
+    root.setAttribute("data-theme", t);
+  }
+  if (mq && mq.addEventListener) mq.addEventListener("change", applyTheme);
+
+  function applySettings() {
+    applyTheme();
+    root.setAttribute("data-contrast", S.contrast ? "high" : "normal");
+    root.setAttribute("data-motion", S.motion ? "reduce" : "normal");
+    loadFont(S.font);
+    root.style.setProperty("--font-body", FONTS[S.font] || FONTS.sans);
+    root.style.setProperty("--size", String(S.size / 100));
+    root.style.setProperty("--code-size", String(S.csize / 100));
+    root.style.setProperty("--code-lh", String(S.lh / 10));
+    root.style.setProperty("--pane-l", S.wl + "px");
+    root.style.setProperty("--pane-r", S.wr + "px");
+    $("editor").className = "editor" + (S.nums ? " nums" : "");
+    var ew = $("edwrap");
+    if (S.eh) { ew.className = "manual"; ew.style.height = S.eh + "px"; }
+    else { ew.className = ""; ew.style.height = ""; }
+    autoGrow();
+    $("sizeVal").textContent = S.size + "%";
+    $("csizeVal").textContent = S.csize + "%";
+    $("lhVal").textContent = (S.lh / 10).toFixed(1);
+    syncGutter();
+  }
+  function syncControls() {
+    ["theme", "font", "indent"].forEach(function (k) {
+      [].forEach.call(document.querySelectorAll('input[name="' + k + '"]'), function (r) { r.checked = String(S[k]) === r.value; });
+    });
+    $("size").value = S.size; $("csize").value = S.csize; $("lh").value = S.lh;
+    $("nums").checked = !!S.nums; $("contrast").checked = !!S.contrast; $("motion").checked = !!S.motion;
+  }
+  loadSettings(); applySettings(); syncControls();
+
+  ["theme", "font", "indent"].forEach(function (k) {
+    [].forEach.call(document.querySelectorAll('input[name="' + k + '"]'), function (r) {
+      r.addEventListener("change", function () { if (r.checked) { S[k] = r.value; saveSettings(); applySettings(); } });
+    });
+  });
+  [["size", "size"], ["csize", "csize"], ["lh", "lh"]].forEach(function (p) {
+    $(p[0]).addEventListener("input", function () { S[p[1]] = Number($(p[0]).value); saveSettings(); applySettings(); });
+  });
+  [["nums", "nums"], ["contrast", "contrast"], ["motion", "motion"]].forEach(function (p) {
+    $(p[0]).addEventListener("change", function () { S[p[1]] = $(p[0]).checked; saveSettings(); applySettings(); });
+  });
+  $("resetSettings").addEventListener("click", function () {
+    var wl = S.wl, wr = S.wr, eh = S.eh;
+    S = {}; Object.keys(DEFAULTS).forEach(function (k) { S[k] = DEFAULTS[k]; });
+    S.wl = wl; S.wr = wr; S.eh = eh;
+    saveSettings(); applySettings(); syncControls();
+  });
+  $("resetPanes").addEventListener("click", function () { S.wl = DEFAULTS.wl; S.wr = DEFAULTS.wr; S.eh = null; saveSettings(); applySettings(); });
+
+  var sbtn = $("settingsBtn"), spanel = $("settings");
+  function toggleSettings(open) {
+    spanel.hidden = !open;
+    sbtn.setAttribute("aria-expanded", open ? "true" : "false");
+  }
+  sbtn.addEventListener("click", function () { toggleSettings(spanel.hidden); });
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape" && !spanel.hidden) { toggleSettings(false); sbtn.focus(); } });
+  document.addEventListener("click", function (e) { if (!spanel.hidden && !spanel.contains(e.target) && e.target !== sbtn) toggleSettings(false); });
+
+  /* ---------- Resizing panes ---------- */
+  function clampPanes(dragged) {
+    if (window.innerWidth <= 900) return;
+    var total = $("layout").clientWidth - 36;
+    var minMid = 280, minSide = 200;
+    S.wl = Math.max(minSide, S.wl); S.wr = Math.max(minSide, S.wr);
+    var excess = S.wl + S.wr - (total - minMid);
+    if (excess <= 0) return;
+    var order = dragged ? [dragged, dragged === "wl" ? "wr" : "wl"] : (S.wl >= S.wr ? ["wl", "wr"] : ["wr", "wl"]);
+    order.forEach(function (k) {
+      var cut = Math.min(excess, S[k] - minSide);
+      if (cut > 0) { S[k] -= cut; excess -= cut; }
+    });
+  }
+  function setupSep(sep, key, dir) {
+    var startX = 0, startW = 0;
+    function move(ev) {
+      var dx = ev.clientX - startX;
+      S[key] = Math.round(startW + dir * dx);
+      clampPanes(key); applySettings();
+    }
+    function up() {
+      sep.classList.remove("drag");
+      window.removeEventListener("pointermove", move);
+      window.removeEventListener("pointerup", up);
+      saveSettings();
+    }
+    sep.addEventListener("pointerdown", function (ev) {
+      ev.preventDefault();
+      startX = ev.clientX; startW = S[key];
+      sep.classList.add("drag");
+      window.addEventListener("pointermove", move);
+      window.addEventListener("pointerup", up);
+    });
+    sep.addEventListener("keydown", function (ev) {
+      var step = ev.shiftKey ? 80 : 24;
+      if (ev.key === "ArrowLeft") { S[key] += -dir * step; }
+      else if (ev.key === "ArrowRight") { S[key] += dir * step; }
+      else return;
+      ev.preventDefault();
+      clampPanes(key); applySettings(); saveSettings();
+    });
+    sep.addEventListener("dblclick", function () { S[key] = DEFAULTS[key]; clampPanes(); applySettings(); saveSettings(); });
+  }
+  (function () {
+    var sep = $("sepH"), startY = 0, startH = 0;
+    function limits() { return { min: 100, max: Math.max(160, $("pane-mid").clientHeight - 200) }; }
+    function set(h) { var l = limits(); S.eh = Math.round(Math.min(l.max, Math.max(l.min, h))); applySettings(); }
+    function move(ev) { set(startH + (ev.clientY - startY)); }
+    function up() { sep.classList.remove("drag"); window.removeEventListener("pointermove", move); window.removeEventListener("pointerup", up); saveSettings(); }
+    sep.addEventListener("pointerdown", function (ev) {
+      ev.preventDefault(); startY = ev.clientY; startH = $("edwrap").offsetHeight;
+      sep.classList.add("drag"); window.addEventListener("pointermove", move); window.addEventListener("pointerup", up);
+    });
+    sep.addEventListener("keydown", function (ev) {
+      var step = ev.shiftKey ? 80 : 24, h = $("edwrap").offsetHeight;
+      if (ev.key === "ArrowUp") set(h - step); else if (ev.key === "ArrowDown") set(h + step); else return;
+      ev.preventDefault(); saveSettings();
+    });
+    sep.addEventListener("dblclick", function () { S.eh = null; applySettings(); saveSettings(); });
+  })();
+  setupSep($("sepL"), "wl", 1);
+  setupSep($("sepR"), "wr", -1);
+  window.addEventListener("resize", function () { clampPanes(); applySettings(); });
+  clampPanes(); applySettings();
+
+  /* ---------- Tabs ---------- */
+  function showTab(which) {
+    var a = which === "A";
+    var changed = ($("panelA").hidden === a);
+    $("panelA").hidden = !a; $("panelB").hidden = a;
+    $("tabA").setAttribute("aria-selected", a ? "true" : "false");
+    $("tabB").setAttribute("aria-selected", a ? "false" : "true");
+    if (changed) $("pane-left").scrollTop = 0;
+  }
+  $("tabA").addEventListener("click", function () { showTab("A"); });
+  $("tabB").addEventListener("click", function () { showTab("B"); });
+
+  /* ---------- Part A ---------- */
+  var TABLES = PAGE.tables;
+  var QUESTIONS = PAGE.questions;
+
+  function renderTable(name, t) {
+    var fig = el("figure");
+    fig.appendChild(el("figcaption", null, name));
+    var tb = el("table", { "class": "data" });
+    var hr = el("tr");
+    t.cols.forEach(function (c) { hr.appendChild(el("th", null, c)); });
+    tb.appendChild(hr);
+    t.rows.forEach(function (r) {
+      var tr = el("tr");
+      r.forEach(function (v) { tr.appendChild(el("td", null, String(v))); });
+      tb.appendChild(tr);
+    });
+    fig.appendChild(tb);
+    return fig;
+  }
+  ["picturesA", "picturesB"].forEach(function (id) {
+    PAGE.tableOrder.forEach(function (n) { $(id).appendChild(renderTable(n, TABLES[n])); });
+  });
+
+  var score = 0, answered = 0;
+  var qbox = $("questions");
+  QUESTIONS.forEach(function (item, i) {
+    var wrap = el("div", { "class": "q" });
+    wrap.appendChild(el("strong", null, (i + 1) + ". " + item.q));
+    var opts = el("div", { "class": "opts" });
+    var buttons = [];
+    item.opts.forEach(function (text, j) {
+      var b = el("button", { type: "button" }, text);
+      b.addEventListener("click", function () {
+        buttons.forEach(function (x, k) {
+          x.disabled = true;
+          if (k === item.a) x.className = "right";
+        });
+        if (j !== item.a) b.className = "wrong";
+        else score++;
+        answered++;
+        wrap.appendChild(el("div", { "class": "why" }, (j === item.a ? "Correct. " : "Not quite. ") + item.why));
+        $("scoreline").textContent = answered === QUESTIONS.length
+          ? "You answered " + score + " of " + QUESTIONS.length + " correctly. Read the explanations for the ones you missed, then move to Part B."
+          : answered + " of " + QUESTIONS.length + " answered.";
+      });
+      buttons.push(b);
+      opts.appendChild(b);
+    });
+    wrap.appendChild(opts);
+    qbox.appendChild(wrap);
+  });
+
+  /* ---------- Part B ---------- */
+  var TASKS = PAGE.tasks;
+  var list = $("tasklist");
+  var items = TASKS.map(function (t, i) {
+    var li = el("li");
+    li.appendChild(el("span", { "class": "mark" }, String(i + 1)));
+    li.appendChild(el("span", null, t));
+    list.appendChild(li);
+    return li;
+  });
+
+  var KEY = PAGE.key;
+  var starter = PAGE.starter;
+  var ta = $("code"), gutter = $("gutter");
+  try { ta.value = localStorage.getItem(KEY) || starter; } catch (e) { ta.value = starter; }
+
+  function autoGrow() {
+    if (!ta) return;
+    /* Measure from the line count instead of collapsing the box, so the pane never jumps. */
+    var cs = getComputedStyle(ta);
+    var lh = parseFloat(cs.lineHeight);
+    if (!lh) lh = parseFloat(cs.fontSize) * 1.5;
+    var pad = parseFloat(cs.paddingTop) + parseFloat(cs.paddingBottom);
+    var bar = ta.offsetHeight - ta.clientHeight;
+    var lines = ta.value.split("\n").length;
+    var h = Math.ceil(lines * lh + pad + bar + lh);
+    var ew = $("edwrap");
+    if (ew && ew.clientHeight - 2 > h) h = ew.clientHeight - 2;
+    if (Math.abs(h - ta.offsetHeight) > 1) ta.style.height = h + "px";
+    if (ta.scrollTop) ta.scrollTop = 0;
+  }
+  function syncGutter() {
+    autoGrow();
+    if (!S.nums || !gutter) return;
+    var n = ta.value.split("\n").length, out = [];
+    for (var i = 1; i <= n; i++) out.push(i);
+    gutter.textContent = out.join("\n");
+    gutter.scrollTop = ta.scrollTop;
+  }
+  ta.addEventListener("scroll", function () { gutter.scrollTop = ta.scrollTop; });
+  window.addEventListener("resize", autoGrow);
+  ta.addEventListener("input", function () {
+    syncGutter();
+    try { localStorage.setItem(KEY, ta.value); } catch (e) { /* storage unavailable */ }
+  });
+  ta.addEventListener("keydown", function (ev) {
+    if (ev.key === "Tab") {
+      ev.preventDefault();
+      var pad = new Array(Number(S.indent) + 1).join(" ");
+      var s = ta.selectionStart, e = ta.selectionEnd;
+      ta.value = ta.value.slice(0, s) + pad + ta.value.slice(e);
+      ta.selectionStart = ta.selectionEnd = s + pad.length;
+      ta.dispatchEvent(new Event("input"));
+    } else if (ev.key === "Enter" && (ev.ctrlKey || ev.metaKey)) {
+      ev.preventDefault();
+      runCode();
+    }
+  });
+  syncGutter();
+
+  var SQLlib = null;
+  var runBtn = $("run");
+
+  function renderResult(entry, index) {
+    var box = el("div", { "class": "result" });
+    box.appendChild(el("code", null, "Statement " + (index + 1) + ": " + entry.sql));
+    if (entry.failed) {
+      var eb = el("div", { "class": "banner err" });
+      eb.appendChild(el("strong", null, "The database refused this statement. "));
+      eb.appendChild(document.createTextNode(entry.failed + "."));
+      if (entry.hint) eb.appendChild(el("p", null, entry.hint));
+      box.appendChild(eb);
+      return box;
+    }
+    if (entry.isSelect) {
+      if (!entry.rows.length) { box.appendChild(el("p", { "class": "muted" }, "No rows matched.")); return box; }
+      var sc = el("div", { "class": "scroll" });
+      var tb = el("table", { "class": "data" });
+      var hr = el("tr");
+      entry.columns.forEach(function (c) { hr.appendChild(el("th", null, c)); });
+      tb.appendChild(hr);
+      entry.rows.forEach(function (r) {
+        var tr = el("tr");
+        r.forEach(function (v) { tr.appendChild(el("td", null, v === null ? "NULL" : String(v))); });
+        tb.appendChild(tr);
+      });
+      sc.appendChild(tb);
+      box.appendChild(sc);
+    } else if (/^\s*(insert|update|delete)/i.test(entry.sql)) {
+      box.appendChild(el("p", { "class": "muted" }, entry.modified + (entry.modified === 1 ? " row changed." : " rows changed.")));
+    } else {
+      box.appendChild(el("p", { "class": "muted" }, "Done."));
+    }
+    return box;
+  }
+
+  function runCode() {
+    if (!SQLlib) return;
+    var res = PracticeCore.runScript(SQLlib, ta.value, PAGE.core || {});
+    var checks = PracticeCore.evaluate(res, PAGE);
+
+    var status = $("status");
+    status.textContent = "";
+    var out = $("output");
+    out.textContent = "";
+
+    if (res.error) {
+      var b = el("div", { "class": "banner err" });
+      b.appendChild(el("strong", null, "Your code stopped at statement " + (res.error.after + 1) + ". "));
+      b.appendChild(document.createTextNode(res.error.message + "."));
+      if (res.error.hint) b.appendChild(el("p", null, res.error.hint));
+      b.appendChild(el("p", { "class": "muted" }, "The task list reflects only the statements that ran before the error."));
+      status.appendChild(b);
+    }
+
+    var passed = 0;
+    checks.forEach(function (c, i) {
+      var li = items[i];
+      li.className = c.pass ? "pass" : "fail";
+      li.firstChild.textContent = c.pass ? "✓" : "!";
+      var old = li.querySelector(".why-fail");
+      if (old) old.remove();
+      if (!c.pass) li.appendChild(el("div", { "class": "why-fail" }, c.why));
+      if (c.pass) passed++;
+    });
+
+    if (!res.error) {
+      var s = el("div", { "class": passed === checks.length ? "banner ok" : "banner note" });
+      s.textContent = passed === checks.length
+        ? "Every task passes. Read through your code once more, then download it."
+        : passed + " of " + checks.length + " tasks pass. Read the notes next to each task that needs work, then press Run again.";
+      status.appendChild(s);
+    }
+
+    res.log.forEach(function (entry, i) {
+      if (entry.isSelect || entry.failed || /^\s*(insert|update|delete)/i.test(entry.sql)) out.appendChild(renderResult(entry, i));
+    });
+    $("results").scrollTop = 0;
+    showTab("B");
+  }
+
+  runBtn.addEventListener("click", runCode);
+
+  $("download").addEventListener("click", function () {
+    var name = $("sname").value.trim();
+    var id = $("sid").value.trim();
+    var msg = $("dlmsg");
+    msg.textContent = "";
+    if (!name || !id) {
+      msg.appendChild(el("div", { "class": "banner note" }, "Write your name and student number first, then download."));
+      return;
+    }
+    var header = "-- Name: " + name + "\n-- Student number: " + id + "\n-- Downloaded: " + new Date().toISOString() + "\n\n";
+    var blob = new Blob([header + ta.value], { type: "text/plain" });
+    var a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = "sql-practice-" + PAGE.level.toLowerCase() + "-" + id.replace(/[^A-Za-z0-9_-]/g, "") + ".sql";
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    msg.appendChild(el("div", { "class": "banner ok" }, "Your file has been downloaded."));
+  });
+
+  if (typeof initSqlJs === "function") {
+    initSqlJs({ locateFile: function (f) { return "https://cdnjs.cloudflare.com/ajax/libs/sql.js/1.8.0/" + f; } })
+      .then(function (SQL) { SQLlib = SQL; runBtn.disabled = false; runBtn.textContent = "Run"; })
+      .catch(function () { runBtn.textContent = "SQL engine failed to load"; });
+  } else {
+    runBtn.textContent = "SQL engine failed to load. Check your internet connection and reload.";
+  }
+})();
+</script>
+</body>
+</html>

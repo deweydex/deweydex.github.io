@@ -5,6 +5,18 @@ summary: Maths and programming done differently. The newest week is at the top.
 up: teaching
 order: 4
 ---
+## November 30th:
+
+Thinking through functions: using functions in math and python: drawing things with functions…
+
+[A canvas of numbers: painting points and lines — dewlab](https://deweydex.github.io/dewlab/tutorials/a-canvas-of-numbers.html)
+
+Homework: Please review loops and lists by Thursday!
+
+[Experiments with lists: poke, prod and break — dewlab](https://deweydex.github.io/dewlab/tutorials/experiments-with-lists.html)
+
+[Experiments with loops: round and round — dewlab](https://deweydex.github.io/dewlab/tutorials/experiments-with-loops.html)
+
 ## November 26th:
 
 [Experiments with a command line: planning a small system of our own — dewlab](https://deweydex.github.io/dewlab/tutorials/experiments-with-a-command-line.html)

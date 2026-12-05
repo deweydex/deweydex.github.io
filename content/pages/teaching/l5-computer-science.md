@@ -5,6 +5,35 @@ summary: Our page for Database Methods and Web Authoring. The newest week is at 
 up: teaching
 order: 1
 ---
+## December 2
+
+Today we practise SQL for the in-class assessment on December 9. The following file holds three practice pages at three levels. Each page opens in your browser:
+
+::file{title="Beginner: The Mars Café" path="downloads/teaching/l5-computer-science/sql-practice/sql-practice-cafe.html"}
+
+::file{title="Medium: The Robot Repair Shop" path="downloads/teaching/l5-computer-science/sql-practice/sql-practice-repair.html"}
+
+::file{title="Advanced: The Time-Travel Agency" path="downloads/teaching/l5-computer-science/sql-practice/sql-practice-travel.html"}
+
+::file{title="All three pages in one zip file" path="downloads/teaching/l5-computer-science/sql-practice-pages-v5.zip"}
+
+Each page has two parts:
+
+- Part A asks you to read some tables and name their parts: row, column, primary key and foreign key.
+- Part B asks you to write SQL, and the page checks each task when you press Run.
+
+The three levels:
+
+1. Beginner: The Mars Café. You build three tables from nothing, insert rows, filter, join and delete.
+2. Medium: The Robot Repair Shop. The tables already exist. You add one table, then sort, join, count with GROUP BY, and update.
+3. Advanced: The Time-Travel Agency. You build tables with rules (NOT NULL, UNIQUE and CHECK), break a rule on purpose, and then count with GROUP BY and HAVING.
+
+Start with the page that feels slightly hard. If it goes smoothly, move up a level. If it does not, move down a level and come back. Unzip the file, then open any page in your browser. The pages need an internet connection to load, and nothing you write is sent anywhere. The Download button saves your code as a file.
+
+The SQL Reference on the right of each page shows the syntax you need.
+
+We will also review the Web Authoring assessment today. This is the basic portfolio site, worth 30% of the module, and the brief is [WA_Assignment_Portfolio_2627.docx](downloads/teaching/l5-computer-science/wa_assignment_portfolio_2627.docx). It is due December 22nd at 11:59pm. Your starting point is the [portfolio_wad](https://github.com/deweydex/portfolio_wad) repository. Next week please bring questions about the brief, about your planning.md and about your repository.
+
 ## November 25
 
 Today we will spend some time going through a new combined brief of the two projects for Web Authoring and Database Methods after going back and doing a bit of a review of SQL.
@@ -20,6 +49,10 @@ Today we will do the following:
 3. Walking through a proposal for an Integrated Web Authoring and Database Project.
 4. Discussing an SQL in class assessment to see how we are doing (potentially for the 9th of December? But we can chat about that…)
 5. We will walk through a bit of how this might look and connect the two pieces.
+
+Here is a draft of our integrated assessment for the latter half of the year:
+
+::file{title="Integrated Project Brief DRAFT" path="downloads/teaching/l5-computer-science/integrated_project_brief_draft.docx"}
 
 ## November 18
 
