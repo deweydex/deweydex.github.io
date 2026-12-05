@@ -189,7 +189,7 @@ This is the programming that we discussed over the past weekish as Terry has bee
 
 [The Dewey Track — dewlab](https://deweydex.github.io/dewlab/dewey-track.html)
 
-For maths in general there are a few different routes on dewlab, but also the worksheets that we have discussed in class can be found here:
+For maths in general there are a few different routes on dewlab, but also the worksheets that we have discussed in class can be found here: [Maths worksheets](maths-worksheets/)
 
 ## Wednesday October 7th
 
