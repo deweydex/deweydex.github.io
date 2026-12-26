@@ -5,6 +5,38 @@ summary: Maths and programming done differently. The newest week is at the top.
 up: teaching
 order: 4
 ---
+## December 7th:
+
+Warm-up for the first 45 minutes of today:
+
+1. Create two variables that are named `first_number` and `second_number` .
+2. Check if your two numbers add up to more than 20
+    1. If so, add your two numbers up and then convert the answer to a string and store that string in a new, appropriately named, variable.
+    2. If not add them up and add another 10 and then convert the answer to a string and store that string in a new, appropriately named, variable.
+3. Print all the even numbers between 0 and the sum of your two numbers.
+4. Print out the sum in reverse, so “24” becomes “42” (Note, you may assume the number has only two characters to start… can you figure out a way to reverse any number?)
+5. Once you have all that, can you decrease your two numbers by 1 and add a loop that continues until one of the two numbers drops below 0?
+
+Today we discussed functions and how they connect with computing. We also looked at how lists and functions sometimes go together, with two versions of the same function. NOTE: On Thursday we will have a practice skills demo where we try out a problem of the same scope as our skills demo that will come in January.
+
+::file{title="Warm-up and functions, 7 December (notebook)" path="downloads/teaching/computer-networks/warm-up-and-functions-2026-12-07.ipynb"}
+
+## December 2nd:
+
+Here we set up our github profiles, all became collaborators on a github repository where we decided on file naming conventions and discussed how we are going to start planning our various applications.
+
+## November 30th:
+
+Thinking through functions: using functions in math and python: drawing things with functions…
+
+[A canvas of numbers: painting points and lines — dewlab](https://deweydex.github.io/dewlab/tutorials/a-canvas-of-numbers.html)
+
+Homework: Please review loops and lists by Thursday!
+
+[Experiments with lists: poke, prod and break — dewlab](https://deweydex.github.io/dewlab/tutorials/experiments-with-lists.html)
+
+[Experiments with loops: round and round — dewlab](https://deweydex.github.io/dewlab/tutorials/experiments-with-loops.html)
+
 ## November 26th:
 
 [Experiments with a command line: planning a small system of our own — dewlab](https://deweydex.github.io/dewlab/tutorials/experiments-with-a-command-line.html)
@@ -46,9 +78,9 @@ Asks the user for a password:
 
 1. if the password is shorter than a certain number of characters, tell the user the password is too short
 2. Below are three lists of functions that do things to strings: how might they help you to check whether the password is good or not?
-1. [a first list of functions](https://www.geeksforgeeks.org/python/python-string-methods/)
-2. [a second list of functions](https://www.w3schools.com/python/python_ref_string.asp)
-3. [a third list of functions](https://www.openpython.org/articles/python-string-methods-complete-guide)
+    1. [a first list of functions](https://www.geeksforgeeks.org/python/python-string-methods/)
+    2. [a second list of functions](https://www.w3schools.com/python/python_ref_string.asp)
+    3. [a third list of functions](https://www.openpython.org/articles/python-string-methods-complete-guide)
 
 Today I would like for us to think about what we did last Monday, where we saw how high we can count just using our hands, we will think through how we write numbers (by convention) and how computers write numbers (and why). This will lead us to Binary Numbers as well as numbers in any base…
 
@@ -115,9 +147,9 @@ Let’s start with a couple little programs:
 1. Asks the user for a password:
 2. if the password is shorter than a certain number of characters, tell the user the password is too short
 3. Below are three lists of functions that do things to strings: how might they help you to check whether the password is good or not?
-1. [a first list of functions](https://www.geeksforgeeks.org/python/python-string-methods/)
-2. [a second list of functions](https://www.w3schools.com/python/python_ref_string.asp)
-3. [a third list of functions](https://www.openpython.org/articles/python-string-methods-complete-guide)
+    1. [a first list of functions](https://www.geeksforgeeks.org/python/python-string-methods/)
+    2. [a second list of functions](https://www.w3schools.com/python/python_ref_string.asp)
+    3. [a third list of functions](https://www.openpython.org/articles/python-string-methods-complete-guide)
 
 ## November 2nd
 
@@ -201,14 +233,14 @@ let’s go here and see how we get on making our first program: [Notebook — de
 ## September 21 - A Different Type of Maths Class
 
 1. Introduce topics we will cover, Assessments
-1. An Experiment for this year: [deweydex.github.io/dewlab](https://deweydex.github.io/dewlab)
-2. Why we will do math a bit differently
+    1. An Experiment for this year: [deweydex.github.io/dewlab](https://deweydex.github.io/dewlab)
+    2. Why we will do math a bit differently
 2. How to Learn Anything
 3. Diagnostic: Figuring out where we are starting from
 4. Check-in and Homework By Thursday:
-1.  if you haven’t already
-2. Have a look through  specifically the Integrated Maths and Programming track and write a few sentences about what you see, what you feel, and of course any bugs you find! (some helpful scaffolding questions follow):
-3.  (I swear there will be no more forms from me until December!) Note, this exercise is not graded: the goal is to see how you respond to a reflective task in a context where normally you might not be invited to reflect, and might try to “give me the right answer”
+    1.  if you haven’t already
+    2. Have a look through  specifically the Integrated Maths and Programming track and write a few sentences about what you see, what you feel, and of course any bugs you find! (some helpful scaffolding questions follow):
+    3.  (I swear there will be no more forms from me until December!) Note, this exercise is not graded: the goal is to see how you respond to a reflective task in a context where normally you might not be invited to reflect, and might try to “give me the right answer”
 
 ## September 17 - First Day of Class!
 
@@ -218,7 +250,7 @@ No Moodle for a while (will likely come mid October)
 
 No big things to remember or keep track of (we will discuss more details on Monday)
 
-This is where stuff will live for a bit ( [jsaaron.com](https://jsaaron.com) > Current Teaching > Computer Networks 2+2), feel free to bookmark
+This is where stuff will live for a bit ( [jsaaron.com](https://jsaaron.com) &gt; Current Teaching &gt; Computer Networks 2+2), feel free to bookmark
 
 ### Plan for Today:
 

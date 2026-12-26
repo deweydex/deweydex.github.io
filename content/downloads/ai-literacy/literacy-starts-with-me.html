@@ -1,0 +1,1076 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style><title>Literacy Starts With Me</title></head><body>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gelasio:ital,wght@0,400;0,600;0,700;1,400&family=Public+Sans:wght@400;500;600&display=swap">
+<style>
+/* Layout: one long page per part, made of coloured bands (quick pass, write, look back, ask), with a progress rail that names each band. */
+:root{
+  --bg:#F3F1EC; --paper:#FFFFFF; --fg:#1B2A4A; --muted:#505D78; --rule:#D9DDE6; --rule-soft:#E8EBF1;
+  --write:#1B2A4A; --look:#8A5F0F; --ask:#17676A; --rust:#A83E27; --blue:#33559B;
+  --write-bg:#E7EBF3; --look-bg:#F6EDD9; --ask-bg:#DFEEEE; --on-solid:#FFFFFF;
+  --serif:"Gelasio",Georgia,"Times New Roman",serif; --sans:"Public Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#0D1422; --paper:#152038; --fg:#E8EDF6; --muted:#A5B1C8; --rule:#2E3B59; --rule-soft:#23304B;
+  --write:#B9C6E6; --look:#E3B65E; --ask:#5FC0C0; --rust:#EE8D70; --blue:#92ADEB;
+  --write-bg:#1D2A47; --look-bg:#2E2816; --ask-bg:#15303A; --on-solid:#0D1422; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0D1422; --paper:#152038; --fg:#E8EDF6; --muted:#A5B1C8; --rule:#2E3B59; --rule-soft:#23304B;
+  --write:#B9C6E6; --look:#E3B65E; --ask:#5FC0C0; --rust:#EE8D70; --blue:#92ADEB;
+  --write-bg:#1D2A47; --look-bg:#2E2816; --ask-bg:#15303A; --on-solid:#0D1422; color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--fg);font-family:var(--serif);font-size:1.125rem;line-height:1.6;
+  padding-block:0;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:40rem;margin:0 auto}
+h1,h2,h3,h4{font-family:var(--serif);margin:0;line-height:1.2;text-wrap:balance}
+h1{font-size:clamp(2.2rem,8vw,3.2rem);font-weight:700;letter-spacing:-.015em}
+h2{font-size:clamp(1.65rem,5.4vw,2.15rem);font-weight:700;letter-spacing:-.01em}
+h3{font-size:1.2rem;font-weight:600}
+p{margin:0 0 1rem;max-width:65ch}
+a{color:var(--ask);text-underline-offset:3px}
+button,select,input,textarea{font-family:inherit}
+:focus-visible{outline:3px solid var(--ask);outline-offset:2px}
+.sans{font-family:var(--sans)}
+.muted{color:var(--muted)}
+.note{font-family:var(--sans);font-size:.9375rem;color:var(--muted);line-height:1.5}
+/* header */
+.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:10;background:var(--bg);border-bottom:1px solid var(--rule);
+  margin-inline:calc(-1 * max(16px,env(safe-area-inset-left,0px)));padding:.55rem max(16px,env(safe-area-inset-left,0px))}
+.top-in{max-width:40rem;margin:0 auto;display:flex;align-items:center;gap:.6rem;flex-wrap:wrap}.top-in>nav{order:5}
+.lefttxt{font-family:var(--sans);font-weight:600;font-size:.9375rem;color:var(--fg);flex:1 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pill{font-family:var(--sans);font-size:.9375rem;font-weight:500;min-height:2.5rem;padding:.3rem .8rem;border-radius:999px;border:1px solid var(--rule);background:var(--paper);color:var(--fg);cursor:pointer}
+.pill[aria-pressed="true"],.pill[aria-expanded="true"]{background:var(--fg);color:var(--bg);border-color:var(--fg)}
+.where{flex-basis:100%;display:flex;gap:.7rem;align-items:center;flex-wrap:wrap}.where:empty{display:none}
+.beats{display:flex;gap:.35rem}
+.beat{font-family:var(--sans);font-size:.9375rem;font-weight:600;padding:.15rem .6rem;border-radius:999px;border:2px solid var(--rule);color:var(--muted)}
+.beat.now.write{border-color:var(--write);color:var(--write);background:var(--write-bg)}
+.beat.now.look{border-color:var(--look);color:var(--look);background:var(--look-bg)}
+.beat.now.ask{border-color:var(--ask);color:var(--ask);background:var(--ask-bg)}
+.beat.done{border-color:var(--rule);color:var(--fg)}
+#menu{background:var(--paper);border:1px solid var(--rule);border-radius:8px;margin:.5rem 0 0;padding:.4rem}
+#menu ul{list-style:none;margin:0;padding:0}
+#menu button{width:100%;text-align:left;font-family:var(--sans);font-size:1rem;padding:.7rem .8rem;min-height:2.75rem;border:0;border-radius:6px;background:transparent;color:var(--fg);cursor:pointer;display:flex;gap:.6rem;align-items:baseline;justify-content:space-between}
+#menu button:hover{background:var(--rule-soft)}
+#menu .mark{font-size:.9375rem;color:var(--muted)}
+/* screen */
+main{padding-block:2rem 1rem;display:flex;flex-direction:column;gap:1.4rem}
+.kicker{font-family:var(--sans);font-size:.9375rem;font-weight:600;display:flex;gap:.6rem;align-items:center}
+.kicker .sw{width:.9rem;height:.9rem;border-radius:50%;background:var(--c)}
+.k-write{--c:var(--write);color:var(--write)}.k-look{--c:var(--look);color:var(--look)}.k-ask{--c:var(--ask);color:var(--ask)}
+.lede{font-size:1.1875rem}
+.circle-line{font-family:var(--sans);font-size:.9375rem;color:var(--muted);border-top:1px solid var(--rule);padding-top:.7rem;margin:0}
+.circle-line b{color:var(--fg);font-weight:600}
+/* writing paper */
+.paper{width:100%;display:block;font-family:var(--serif);font-size:1.1875rem;line-height:2rem;color:var(--fg);
+  padding:0 1rem;min-height:12rem;border:1px solid var(--rule);border-radius:6px;resize:vertical;
+  background-color:var(--paper);background-image:linear-gradient(to bottom,transparent calc(2rem - 1px),var(--rule-soft) calc(2rem - 1px));
+  background-size:100% 2rem;background-attachment:local;border-left:4px solid var(--c,var(--write))}
+.paper.short{min-height:6rem}
+label.q{display:block;font-weight:600;font-size:1.1875rem;margin-bottom:.6rem}
+.field{display:flex;flex-direction:column;gap:.35rem}
+.count{font-family:var(--sans);font-size:.9375rem;color:var(--muted)}
+.chips{display:flex;flex-wrap:wrap;gap:.5rem}
+.chip{font-family:var(--sans);font-size:1rem;min-height:2.75rem;padding:.5rem .95rem;border-radius:999px;border:1.5px solid var(--rule);background:var(--paper);color:var(--fg);cursor:pointer;text-align:left;line-height:1.3}
+.chip[aria-pressed="true"]{background:var(--fg);color:var(--bg);border-color:var(--fg)}
+.chip.start{border-style:dashed;color:var(--muted)}
+.chip.start:hover{color:var(--fg);border-style:solid}
+.chip .gd{display:inline-block;width:.65rem;height:.65rem;border-radius:2px;margin-right:.5rem;background:var(--c)}
+.group{display:flex;flex-direction:column;gap:.6rem}
+.group h3{font-family:var(--sans);font-size:1rem;font-weight:600;color:var(--muted)}
+/* sentence labelling */
+.sent{display:grid;grid-template-columns:1fr;gap:.45rem;padding:.9rem 1rem;background:var(--paper);border:1px solid var(--rule);border-left:4px solid var(--look);border-radius:6px}
+.sent p{margin:0;font-size:1.125rem}
+select{font-size:1rem;min-height:2.75rem;padding:.4rem .6rem;border:1.5px solid var(--rule);border-radius:6px;background:var(--bg);color:var(--fg);max-width:100%;font-family:var(--sans)}
+.stack{display:flex;flex-direction:column;gap:.7rem}
+.panel{background:var(--look-bg);border-left:4px solid var(--look);padding:1rem 1.1rem;border-radius:0 6px 6px 0;display:flex;flex-direction:column;gap:.7rem}
+.panel.ask{background:var(--ask-bg);border-color:var(--ask)}
+.panel h3{font-size:1.1875rem}
+.panel p,.panel ul{margin:0}
+.panel ul{padding-left:1.2rem;display:flex;flex-direction:column;gap:.6rem}
+.quote{margin:0;padding:.2rem 0 .2rem 1rem;border-left:4px solid var(--rule);font-style:italic;overflow-wrap:anywhere;white-space:pre-wrap}
+.tick{display:flex;gap:.75rem;align-items:flex-start;font-size:1.125rem;line-height:1.45;cursor:pointer;padding:.35rem 0}
+.tick input{margin-top:.25rem;width:1.3rem;height:1.3rem;flex:none;accent-color:var(--ask)}
+/* examples */
+details.ex{background:var(--paper);border:1px solid var(--rule);border-radius:8px;padding:.2rem 1rem}
+details.ex summary{font-family:var(--sans);font-weight:600;font-size:1rem;cursor:pointer;min-height:2.75rem;display:flex;align-items:center}
+details.ex .eg{padding:.2rem 0 1rem;display:flex;flex-direction:column;gap:.5rem;border-top:1px solid var(--rule-soft)}
+details.ex .eg+.eg{border-top:1px solid var(--rule)}
+.eg .by{font-family:var(--sans);font-size:.9375rem;color:var(--muted)}
+.eg .does{font-family:var(--sans);font-size:.9375rem;color:var(--fg);background:var(--rule-soft);border-radius:6px;padding:.55rem .75rem}
+/* tools */
+.tool{background:var(--paper);border:1px solid var(--rule);border-top:5px solid var(--c);border-radius:6px;padding:1rem 1.1rem;display:flex;flex-direction:column;gap:.9rem}
+.tool h3{font-size:1.2rem}
+.tool .ex{font-family:var(--sans);font-size:.9375rem;color:var(--muted);margin:.15rem 0 0}
+.tool .row{display:flex;flex-direction:column;gap:.4rem}
+.tool .row>span{font-family:var(--sans);font-size:.9375rem;font-weight:600}
+/* facilitator */
+.fac{border:2px solid var(--blue);border-radius:8px;padding:.9rem 1.1rem;background:var(--paper);display:flex;flex-direction:column;gap:.5rem}
+.fac h3{font-family:var(--sans);font-size:1rem;color:var(--blue);display:flex;justify-content:space-between;gap:1rem}
+.fac dl{margin:0;display:grid;grid-template-columns:1fr;gap:.6rem}
+.fac dt{font-family:var(--sans);font-size:.9375rem;font-weight:600}
+.fac dd{margin:0;font-size:1rem}
+.fac .note{margin:0}
+/* circle */
+.sessions{border-left:3px solid var(--rule);margin-left:.5rem;display:flex;flex-direction:column}
+.sess{padding:0 0 1.3rem 1.2rem;position:relative}
+.sess::before{content:"";position:absolute;left:-.62rem;top:.5rem;width:.9rem;height:.9rem;border-radius:50%;background:var(--c)}
+.sess .t{font-family:var(--sans);font-size:.9375rem;font-weight:600;color:var(--c)}
+.sess h3{margin:.1rem 0 .3rem}
+.sess p{margin:0}
+.steps{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:.9rem}
+.steps li{display:grid;grid-template-columns:2.2rem 1fr;gap:.7rem}
+.steps li b.n{font-family:var(--sans);width:2.2rem;height:2.2rem;border-radius:50%;background:var(--fg);color:var(--bg);display:grid;place-items:center;font-size:1rem}
+.steps li div{min-width:0}
+.run{width:100%;border-collapse:collapse;font-family:var(--sans);font-size:1rem}
+.run td{padding:.55rem .5rem;border-top:1px solid var(--rule);vertical-align:top}
+.run td:first-child{white-space:nowrap;font-variant-numeric:tabular-nums;color:var(--muted);width:1%}
+.tablewrap{overflow-x:auto}
+.linkrow{display:flex;flex-wrap:wrap;gap:.5rem}
+.linkrow a{font-family:var(--sans);font-size:.9375rem;border:1px solid var(--rule);border-radius:999px;padding:.55rem .9rem;text-decoration:none;background:var(--paper);min-height:2.5rem;display:inline-flex;align-items:center}
+.mine h3{margin-top:.4rem}
+.mine pre,.copybox{white-space:pre-wrap;overflow-wrap:anywhere;font-family:var(--sans);font-size:1rem;background:var(--paper);border:1px solid var(--rule);border-radius:6px;padding:1rem;margin:0}
+/* nav bar */
+.bar{position:sticky;bottom:0;z-index:9;background:var(--bg);border-top:1px solid var(--rule);
+  margin-inline:calc(-1 * max(16px,env(safe-area-inset-left,0px)));padding:.7rem max(16px,env(safe-area-inset-left,0px)) calc(.7rem + env(safe-area-inset-bottom,0px))}
+.bar-in{max-width:40rem;margin:0 auto;display:flex;gap:.6rem;justify-content:space-between}
+.btn{font-family:var(--sans);font-size:1.0625rem;font-weight:600;min-height:3rem;padding:.6rem 1.3rem;border-radius:8px;border:2px solid var(--fg);background:var(--fg);color:var(--bg);cursor:pointer}
+.btn.ghost{background:transparent;color:var(--fg)}
+.btn.beat-write{background:var(--write);border-color:var(--write);color:var(--on-solid)}
+.btn.beat-look{background:var(--look);border-color:var(--look);color:var(--on-solid)}
+.btn.beat-ask{background:var(--ask);border-color:var(--ask);color:var(--on-solid)}
+:root[data-theme="dark"] .btn.beat-write{color:#0D1422}
+.btn.small{min-height:2.5rem;font-size:1rem;padding:.35rem .9rem}
+.btn[disabled]{opacity:.5;cursor:default}
+.hidden{display:none!important}
+footer{padding-block:2rem 3rem;font-family:var(--sans);font-size:.9375rem;color:var(--muted)}
+@media (prefers-reduced-motion:no-preference){main{animation:in .2s ease-out}@keyframes in{from{opacity:.5}to{opacity:1}}}
+@media (min-width:40rem){.sent{grid-template-columns:1fr 14rem;align-items:center}.fac dl{grid-template-columns:8rem 1fr}.fac dt{padding-top:.1rem}}
+</style>
+<style>
+input.line{width:100%;font-size:1.125rem;min-height:3rem;padding:.4rem .8rem;border:1px solid var(--rule);border-radius:6px;background:var(--paper);color:var(--fg);font-family:var(--serif)}
+.who{display:flex;flex-direction:column;gap:.4rem;border-top:1px solid var(--rule);padding-top:1rem}
+.who label{font-weight:600;font-size:1.125rem}
+.statline{font-family:var(--sans);font-size:.9375rem;color:var(--muted)}
+.lbl{font-family:var(--sans);font-size:.9375rem;font-weight:600;color:var(--muted)}
+.rolegrid{display:flex;flex-direction:column;gap:1.6rem}
+.rolegrid .qblock{display:flex;flex-direction:column;gap:.7rem}
+</style>
+<style>
+/* bands */
+.band{--c:var(--blue);display:flex;flex-direction:column;gap:1.4rem;padding-top:1.5rem;border-top:5px solid var(--c);scroll-margin-top:8.5rem}
+.band.b-write{--c:var(--write)}.band.b-look{--c:var(--look)}.band.b-ask{--c:var(--ask)}.band.b-quick{--c:var(--blue)}
+.band+.band{margin-top:2.4rem}
+.blabel{font-family:var(--sans);font-size:.9375rem;font-weight:600;color:var(--c)}
+.bhead{display:flex;flex-direction:column;gap:.4rem}
+.pagehead{display:flex;flex-direction:column;gap:.9rem;padding-bottom:.6rem}
+/* progress rail */
+.railbar{order:4;flex-basis:100%;display:flex;gap:.6rem;align-items:center;justify-content:space-between;font-family:var(--sans);font-size:.9375rem;border-top:1px solid var(--rule-soft);padding-top:.3rem}
+.railbar:empty{display:none}
+.railbar .now{min-width:0;flex:1;line-height:1.3}
+.railbar .now b{display:block;color:var(--fg)}
+.railbar .now span{color:var(--muted)}
+.dots{display:flex;gap:0}
+.rdot{width:2.6rem;height:2.6rem;border-radius:50%;border:0;background:transparent;display:grid;place-items:center;cursor:pointer;padding:0}
+.rdot i{width:.85rem;height:.85rem;border-radius:50%;background:var(--c);border:2px solid var(--c);display:block}
+.rdot.req i{background:transparent;border-style:dashed}
+.rdot.cur i{box-shadow:0 0 0 4px var(--rule)}
+.rail{display:none}
+@media (min-width:70rem){
+  .railbar{display:none}
+  .rail{display:flex;position:fixed;top:5.2rem;left:max(16px,calc(50% - 20rem - 15rem));width:13.5rem;flex-direction:column;gap:.25rem;font-family:var(--sans);z-index:5}
+  .rail .rt{font-size:.9375rem;font-weight:600;color:var(--muted);padding:0 .8rem .4rem}
+  .rail button{text-align:left;background:transparent;border:0;border-left:5px solid var(--c);padding:.55rem .8rem;cursor:pointer;color:var(--fg);font-size:1rem;font-weight:600;line-height:1.3;border-radius:0 6px 6px 0}
+  .rail button small{display:block;font-weight:400;color:var(--muted);font-size:.9375rem}
+  .rail button.cur{background:var(--paper)}
+  .rail button.req{border-left-style:dashed}
+}
+/* multiple choice */
+.mcq{border:0;padding:0;margin:0;display:flex;flex-direction:column;gap:.7rem;min-width:0}
+.mcq legend{padding:0;margin:0 0 .6rem;font-weight:600;font-size:1.1875rem;line-height:1.35}
+.kindtag{display:block;font-family:var(--sans);font-size:.9375rem;font-weight:600;color:var(--blue);margin-bottom:.3rem}
+.opt{display:grid;grid-template-columns:1.5rem 1fr;gap:.75rem;align-items:start;padding:.8rem 1rem;background:var(--paper);border:1.5px solid var(--rule);border-radius:8px;cursor:pointer;font-size:1.0625rem;line-height:1.45}
+.opt input{margin:.25rem 0 0;width:1.2rem;height:1.2rem;accent-color:var(--blue)}
+.opt.on{border-color:var(--blue);background:var(--write-bg)}
+.opt.right{border-color:var(--ask)}
+.implies{background:var(--write-bg);border-left:4px solid var(--blue);padding:.9rem 1.1rem;border-radius:0 6px 6px 0;display:flex;flex-direction:column;gap:.5rem}
+.implies p{margin:0}
+.implies .verdict{font-family:var(--sans);font-weight:600;font-size:1rem}
+.implies .verdict.good{color:var(--ask)}.implies .verdict.miss{color:var(--look)}
+details.all{font-family:var(--sans);font-size:1rem}
+details.all summary{cursor:pointer;min-height:2.5rem;display:flex;align-items:center;font-weight:600}
+details.all ul{margin:.2rem 0 0;padding-left:1.1rem;display:flex;flex-direction:column;gap:.5rem}
+.deepcta{display:flex;flex-direction:column;gap:.7rem;background:var(--paper);border:1px solid var(--rule);border-radius:8px;padding:1.1rem 1.2rem}
+.deepcta p{margin:0}
+.btnrow{display:flex;flex-wrap:wrap;gap:.6rem}
+.partnav{display:flex;gap:.6rem;justify-content:space-between;flex-wrap:wrap;margin-top:2.6rem;padding-top:1.4rem;border-top:1px solid var(--rule)}
+.btn.beat-quick{background:var(--blue);border-color:var(--blue);color:var(--on-solid)}
+</style>
+<div class="wrap">
+<header class="top"><div class="top-in">
+  <span class="lefttxt" id="lefttxt"></span>
+  <button type="button" class="pill" id="teacher-btn" aria-pressed="false">Teacher view</button>
+  <button type="button" class="pill" id="menu-btn" aria-expanded="false" aria-controls="menu">Parts</button>
+  <nav id="menu" hidden aria-label="Parts" style="width:100%"></nav>
+  <div class="railbar" id="railbar" aria-label="Bands in this part"></div>
+</div></header>
+<aside class="rail" id="rail" aria-label="Bands in this part"></aside>
+<main id="screen"></main>
+<footer>Literacy Starts With Me, by Joshua Aaron. Questions, comments, complaints or concerns? teaching@jsaaron.com or jsaaron.com. &copy; 2026 Joshua Aaron. All rights reserved.<br>Everything you write or choose stays in this browser. Nothing is sent anywhere.</footer>
+</div>
+<script>
+(function(){
+"use strict";
+var KEY="lsm-v2";
+/* Resources you have checked yourself go here. Each entry: {tool:"chat", title:"...", url:"https://...", note:"why it helps"}.
+   Leave tool empty to show an entry on every tool. Entries appear under "Checked by the facilitator". */
+var VETTED=[];
+var ROLES=[
+ {id:"parent",t:"A parent or carer",child:"your child",Child:"Your child"},
+ {id:"tkids",t:"A teacher of children",child:"a pupil you teach",Child:"A pupil you teach"},
+ {id:"tadults",t:"A teacher or facilitator of adults",child:"a learner you work with",Child:"A learner you work with"},
+ {id:"self",t:"An adult working on my own literacy",child:"a young person you know",Child:"A young person you know"}
+];
+var WANTS=[
+ {id:"self",t:"To understand where I stand"},
+ {id:"child",t:"To prepare for a conversation with a young person"},
+ {id:"group",t:"To run this with a group"},
+ {id:"see",t:"To see what the process feels like"}
+];
+var KNOW=[{id:"new",t:"I am new to this"},{id:"some",t:"I know some of it"},{id:"lot",t:"I know a lot of it"}];
+var PARTS={
+ notice:{t:"Subject identities",steps:["write","look","ask"]},
+ map:{t:"The map of tools",steps:["pick","rate","look"]},
+ ask:{t:"Ask about one tool",steps:["write","look","ask"]},
+ talk:{t:"The conversation",steps:["write","look","ask"]},
+ concerns:{t:"What concerns you",steps:["pick","write"]},
+ circle:{t:"What a circle feels like",steps:["page"]},
+ mine:{t:"My page",steps:["page"]}
+};
+var BEATLABEL={write:"Write",look:"Look back",ask:"Ask",pick:"Choose",rate:"Rate",page:""};
+var BEATCLASS={write:"write",look:"look",ask:"ask",pick:"write",rate:"write",page:"write"};
+var GROUPS=[
+ {id:"read",t:"Reading, listening and watching",c:"var(--ask)"},
+ {id:"work",t:"Work, communication and search",c:"var(--look)"},
+ {id:"phones",t:"Phones, apps and feeds",c:"var(--rust)"},
+ {id:"ai",t:"AI tools",c:"var(--blue)"}
+];
+var TOOLS=[
+ {id:"news",g:"read",t:"News, blogs and websites",ex:"RTÉ, BBC, The Irish Times, Substack, Wikipedia",open:"Everything online says it is true. How do I know which parts to believe?",q:"how to check if a news website is trustworthy"},
+ {id:"radio",g:"read",t:"Radio and music streaming",ex:"RTÉ Radio, Spotify, YouTube Music, Bandcamp",open:"Why does the app keep playing songs I did not pick?",q:"how music streaming recommendations work"},
+ {id:"tv",g:"read",t:"Television and streaming",ex:"RTÉ Player, Netflix, Disney+, Prime Video",open:"Can I watch one more? It starts the next one by itself.",q:"autoplay and streaming design explained"},
+ {id:"work",g:"work",t:"Work software and office",ex:"Windows, Mac, Microsoft Office, Google Docs, LibreOffice",open:"Why does my homework look different on your computer?",q:"default settings in word processors explained"},
+ {id:"msg",g:"work",t:"Email and messaging",ex:"Gmail, Outlook, WhatsApp, Signal",open:"Everyone in my class is in a group chat and I am not. What do I do?",q:"group chats and children advice for parents"},
+ {id:"search",g:"work",t:"Search engines",ex:"Google, Bing, DuckDuckGo, Kagi",open:"I typed my question and the first result was an advert. Is it still true?",q:"how search engine adverts are labelled"},
+ {id:"phone",g:"phones",t:"Phones, apps and games",ex:"Apple, Samsung, Roblox, Minecraft, Fortnite",open:"Why can I not keep my phone at the table? You have yours.",q:"family phone rules at home"},
+ {id:"social",g:"phones",t:"Social networks and feeds",ex:"Facebook, Instagram, X, LinkedIn, Bluesky",open:"Why is my feed so different from yours?",q:"how social media feeds choose what you see"},
+ {id:"video",g:"phones",t:"Video feeds",ex:"TikTok, YouTube, Instagram Reels, Snapchat",open:"Everyone in my class saw this video. Why did you not?",q:"how short video recommendation works"},
+ {id:"chat",g:"ai",t:"AI chatbots and assistants",ex:"ChatGPT, Claude, Gemini, Copilot, Meta AI",open:"I asked the chatbot why it said that, and it gave me a reason. Is that the real reason?",q:"how large language models work for beginners"},
+ {id:"media",g:"ai",t:"AI images, video and voices",ex:"Midjourney, Sora, Google Veo, ElevenLabs",open:"This video looks real. How can I tell if it is?",q:"how to spot AI generated images and video"},
+ {id:"inside",g:"ai",t:"AI inside tools I already use",ex:"Apple Intelligence, Copilot in Word, Gemini in Gmail",open:"My phone rewrote my message without asking. Can it do that?",q:"AI features on your phone and what is switched on"}
+];
+var USE=["Rarely","Weekly","Daily","Many times a day"];
+var SURE=["Unsure","Mixed","Sure"];
+var EXPL=["Not yet","With help","Yes"];
+var QS=[
+ {id:"what",t:"What is it?",open:"Write one sentence that says what it does, with no brand names in it.",look:"the help or about page of the tool itself"},
+ {id:"who",t:"Who made it?",open:"Name the company or group, and one thing you know about how it earns money.",look:"the company's own about page, then a news search for its name and its owner"},
+ {id:"limits",t:"What are its limits?",open:"Write one thing it does well and one thing it does badly.",look:"the tool's own documentation, then reviews by people who disagree with each other"},
+ {id:"benefit",t:"Who benefits when I use it?",open:"Say who gains something each time you use it, and what they gain.",look:"the terms of service, the privacy page, and the way adverts appear in the tool"},
+ {id:"inputs",t:"What happens to what I put in?",open:"Say where your words, photos or clicks go after you send them.",look:"the privacy settings page, and your right under the GDPR to see or delete your data"},
+ {id:"fails",t:"How does it fail?",open:"Describe one way it could get something wrong and how you would notice.",look:"a search for the tool's name with the word mistakes, and fact-check sites such as TheJournal.ie FactCheck"}
+];
+var CONCERNS=[
+ {id:"tax",t:"Corporate taxes",q:"Where do the company's profits and taxes go?"},
+ {id:"attn",t:"Attention and time",q:"What do these tools ask of my attention?"},
+ {id:"priv",t:"Privacy and security",q:"Who can see what I share, and could it be used to scam or hack us?"},
+ {id:"power",t:"Concentration of power",q:"Who holds power and controls the platforms?"},
+ {id:"bias",t:"Bias and fairness",q:"Who is left out or misrepresented?"},
+ {id:"kids",t:"Impact on children",q:"What might these tools do to a child's day, friendships, learning or self-image?"},
+ {id:"env",t:"Environmental costs",q:"What energy, materials, infrastructure and water do they use?"},
+ {id:"acc",t:"Accuracy and misinformation",q:"How would I know if a tool were wrong, or meant to mislead?"},
+ {id:"ads",t:"Advertising",q:"Who is trying to sell me something, and how?"},
+ {id:"labour",t:"Labour practices and jobs",q:"Who does the work behind these tools, and what happens to jobs?"},
+ {id:"edu",t:"Education and training",q:"How might these tools change how a young person learns and is taught?"},
+ {id:"social",t:"Social impacts",q:"How do these tools change the way we treat each other?"}
+];
+var SCOPES=["A tool","A company","A rule or law","I am not sure yet"];
+var TAGS=["","Who I am","What happened","Who was there","How it feels","Where and when"];
+var STARTERS={
+ "notice.text":["I decided I was not a ___ person when ___.","A teacher once told me ___.","I still avoid ___ because ___."],
+ "ask.text":["I think it is ___.","It was made by ___.","I do not know who benefits."],
+ "talk.text":["First I would ask ___.","I would say ___.","I do not know, but we could ___."]
+};
+var EX_NOTICE=[
+ {by:"Invented example, short",text:"I was bad at art. I stopped drawing.",does:"This names a subject and a result. It leaves out who was there and when, so the questions on this screen have little to hold. A reader might ask for one scene."},
+ {by:"Invented example, with a scene",text:"In second class my teacher held up my drawing of a horse and said it looked like a dog. Everyone laughed. I stopped drawing and told myself I was not an art person.",does:"This has a moment, a person, a feeling and a sentence about identity in the last line. Each of those can take a label."},
+ {by:"Invented example, separating place from self",text:"I decided in secondary school that I was not a languages person, because one teacher read my mistakes aloud. I now think I was a nervous fourteen year old in one room. I learn Spanish on my phone and tell nobody.",does:"This moves the sentence about identity into a place and a time, which is the move the Ask screen invites. It also shows that the old sentence can survive in private."}
+];
+var EX_ASK=[
+ {by:"Invented example about a streaming service, short",text:"It plays shows. Netflix makes it.",does:"This answers two of the six questions in a few words. It leaves out limits, benefit, inputs and failure."},
+ {by:"Invented example about a streaming service, fuller",text:"It is a service that streams films and series for a monthly fee. A company called Netflix runs it, and it also makes shows of its own. It benefits when I keep watching, so it starts the next episode on its own. I do not know what it does with my viewing history.",does:"This touches what it is, who made it and who benefits, and it names one open question about inputs. Naming what you do not know counts as an answer."}
+];
+var EX_TALK=[
+ {by:"Invented reply, a rule",text:"You are not allowed to use it. It is not safe. Ask me when you are older.",does:"This sets a limit quickly. It gives no reason and asks nothing, so the young person learns the rule and not the thinking. A rule may still suit some moments."},
+ {by:"Invented reply, a question and a shared try",text:"What made you wonder? It gives an answer that sounds like a reason. I am not sure it is the real reason. Do you want to ask it the same question twice and compare?",does:"This asks first, says what the adult does not know, and offers something to try together."}
+];
+var TICKS_NOTICE=[];
+var TICKS_TALK=[
+ {k:"q",t:"I asked a question before I answered."},
+ {k:"dk",t:"I said that I did not know something."},
+ {k:"why",t:"I gave a reason for what I said."},
+ {k:"rule",t:"I set a rule."},
+ {k:"who",t:"I mentioned who made the tool or who benefits from it."},
+ {k:"try",t:"I said what we could try together."}
+];
+var LINKS=[{t:"Webwise.ie",u:"https://www.webwise.ie"},{t:"CyberSafeKids",u:"https://www.cybersafekids.ie"},{t:"TheJournal.ie FactCheck",u:"https://www.thejournal.ie/factcheck"}];
+var CIRCLE=[
+ {t:"0 to 10 minutes",h:"Everyone writes alone",p:"The group answers the same kind of prompt you answered in Part 1. Phones go away. The facilitator writes too.",c:"var(--write)"},
+ {t:"10 to 30 minutes",h:"Pairs share what they choose to share",p:"Each person says which labels they gave their sentences. The facilitator listens for a sentence that describes a person where it could describe a situation.",c:"var(--look)",say:"Invented example. A parent says, \u201cI wrote that I am bad with phones.\u201d The facilitator asks, \u201cWhich phone, and who was showing you at the time?\u201d"},
+ {t:"30 to 55 minutes",h:"The group takes one tool",p:"The group picks the tool that came up most on the map and works through the six questions together. The facilitator does not answer them. The facilitator asks which questions the group can answer and which it cannot.",c:"var(--ask)"},
+ {t:"55 to 80 minutes",h:"A small experiment, together",p:"Everyone opens the same tool and asks it the same question twice, or turns off one notification, or looks at where an advert sits on a search page. The group compares what each person saw.",c:"var(--rust)"},
+ {t:"80 to 90 minutes",h:"One small thing before next time",p:"Each person writes one thing to try with a young person or a friend. The facilitator asks who would like to report back.",c:"var(--blue)"}
+];
+var FIVE=[
+ ["Parent workshops","Groups of ten to twelve build their own literacy first, starting with the medium or tool they most want to understand."],
+ ["Teachers learn and adapt","Teachers build the literacy in themselves, then learn how to help someone else build it."],
+ ["Parents co-create","Every set of materials reflects choices about what is worth knowing, so parents help make those choices."],
+ ["Students take part","Students of every age contribute their needs, wants and goals, and those voices shape the materials."],
+ ["Review and renew","The tools keep changing, so groups meet again to update materials, strategies and goals."]
+];
+var FAC={
+ "welcome":{min:3,say:"Tell the group that nothing here is scored and that nobody has to read anything aloud.",hear:"Some people will choose all four roles. Let them.",avoid:"Do not ask people to share how much they know. It can feel like a test."},
+ "notice/write":{min:5,say:"Give four quiet minutes and write alongside the group.",hear:"Many adults write about maths, writing or technology. A few write about a sport or an instrument.",avoid:"Do not ask anyone to read aloud. Let a pair swap the look back questions instead."},
+ "notice/look":{min:5,say:"Ask each person to mark one sentence they would change if they wrote it again.",hear:"People often feel that one sentence says both who they are and what happened.",avoid:"Do not correct a label. A disagreement between a label and a sentence is the useful part."},
+ "notice/ask":{min:5,say:"Ask each pair to say the rewritten sentence to each other, and to say whether a young person could hear it.",hear:"Some people rewrite the sentence and then say it still feels true. Welcome that.",avoid:"Do not push for a positive rewrite."},
+ "map/pick":{min:3,say:"Ask people to choose the tools that matter to them, and to stop at four if they find it hard to stop.",hear:"Most adults choose search, social media and a phone first.",avoid:"Do not suggest which tools people should choose."},
+ "map/rate":{min:6,say:"Ask people to rate one tool in each colour first, then compare with a neighbour.",hear:"Adults often use a tool many times a day and say they are unsure how it works.",avoid:"Do not read out individual maps."},
+ "map/look":{min:5,say:"Ask the group which tool appears most often on the heavy use and unsure list, and begin there.",hear:"A chatbot or a feed usually leads the list. Treat that as a guess to check in your own room.",avoid:"Do not rank people. Rank tools if you need a ranking."},
+ "ask/write":{min:6,say:"Let the group choose one tool together before anyone writes.",hear:"Many people will write what a tool does and leave out who made it.",avoid:"Do not supply the answers yet."},
+ "ask/look":{min:5,say:"Put the six questions on a wall and ask which one the group skipped most often.",hear:"The questions about benefit and inputs tend to stay open.",avoid:"Do not score the writing."},
+ "ask/ask":{min:8,say:"Say \u201cI do not know\u201d out loud about one of the open questions, and ask the group where they would look.",hear:"People will suggest the tool itself, a search and a friend. Write all three down.",avoid:"Do not answer for the group."},
+ "talk/write":{min:3,say:"Read the young person's line aloud, then give people two quiet minutes.",hear:"Many replies begin with a rule or a warning.",avoid:"Do not call a reply wrong."},
+ "talk/look":{min:4,say:"Ask each person to tick what is true of their reply and to keep the ticks private.",hear:"Few replies say \u201cI do not know\u201d. Ask what it would feel like to say it.",avoid:"Do not turn the ticks into a score."},
+ "talk/ask":{min:8,say:"Run this in pairs. One person plays the young person and answers in short sentences. Stop after two minutes and swap.",hear:"The person playing the young person often pushes back harder than expected.",avoid:"Do not let the role play become a performance for the room."},
+ "concerns/pick":{min:3,say:"Ask each person to choose up to three concerns and to notice which ones the room shares.",hear:"Privacy and impact on children usually appear in every room.",avoid:"Do not rank concerns for the group."},
+ "concerns/write":{min:8,say:"Ask each person to say whether a concern belongs to a tool, a company or a rule, and to listen for disagreement.",hear:"People often place the same concern under different labels.",avoid:"Do not settle the disagreement."},
+ "mine/page":{min:5,say:"Ask each person to write one thing to try before the next session, and who they will take it to.",hear:"Small, concrete things last longer than large ones.",avoid:"Do not collect the pages. They belong to the writer."}
+};
+var FAC_NOTE="What you may hear is my expectation of a typical room. It is not research. Replace it with what you hear in your own groups.";
+/* Multiple choice. kind: stand (no right answer), scenario (each choice shows what it tends to lead to), check (one answer, with an explanation). */
+var MCQ={
+ n1:{kind:"stand",text:"Which of these is closest to how you talk about a subject you find hard?",opts:[
+  {t:"I say I am not a ___ person.",n:"This names a fact about who you are. A young person may hear it as a fact about people in general, when it came from one place and time."},
+  {t:"I say it is hard for me right now.",n:"This names the present and leaves room for change. It tends to invite the question of what would help."},
+  {t:"I say nothing and change the subject.",n:"Silence also sends a message. A young person may read it as a sign that the subject is closed."},
+  {t:"I say I enjoy the challenge.",n:"This models effort. It works best when the young person can also see you working at something."}]},
+ n2:{kind:"stand",text:"How do you feel when a young person brings home a subject you decided long ago was not for you?",opts:[
+  {t:"I feel a drop in my stomach.",n:"That reaction often comes from one earlier moment more than from the subject. The Write band asks you to find that moment."},
+  {t:"I help, and I feel nervous.",n:"Helping while nervous is common. Young people often notice the nerves and carry on."},
+  {t:"I feel curious.",n:"Curiosity helps here. In a circle, the facilitator may ask you to model the questions for the group."},
+  {t:"I do not think about it.",n:"That may mean the subject has never worried you, or that it sits far from your own life. Either answer helps a group."}]},
+ n3:{kind:"scenario",text:"A child says, “I am not a maths person, and Mum says she is not either.” What do you do?",opts:[
+  {t:"Tell her that is not true and move on.",n:"This contradicts the label without giving her anything to try. She may hear it as not being heard."},
+  {t:"Ask what happened the last time she tried it.",n:"This moves from a label to a specific event, which is where change becomes possible."},
+  {t:"Agree that maths is hard for the whole family.",n:"This offers company, and it also confirms the label as a shared fact."},
+  {t:"Share a time you felt the same and what changed.",n:"This shows that the sentence can change. It works only if you have a story that is true for you."}]},
+ n4:{kind:"check",text:"Which statement describes a subject identity?",right:1,opts:[
+  {t:"A grade a student earns in a subject."},{t:"The picture we hold of ourselves in relation to a subject."},{t:"A teaching method used in a subject."},{t:"A career path linked to a subject."}],
+  why:"A subject identity is the picture we hold of ourselves in relation to a subject. It comes from a place and a time, and it does not belong to the subject."},
+ n5:{kind:"check",text:"Which sentence belongs to a growth mindset?",right:1,opts:[
+  {t:"I am just not good at this."},{t:"I cannot do this yet."},{t:"Nobody in my family can do this."},{t:"This is not for people like me."}],
+  why:"A growth mindset treats ability as something that changes with practice. The term comes from the work of Carol Dweck. The word yet marks a place in time, which is also what the rewrite in the Ask band asks for."},
+ m1:{kind:"scenario",text:"A young person says, “Everyone in my class saw this video. Why did you not?” What do you say?",opts:[
+  {t:"It is not good for you, so I blocked it.",n:"This states a conclusion without evidence. The young person learns that you decide, but not why."},
+  {t:"Show me, and tell me what you noticed about it.",n:"This invites them to teach you, and it shows what they already know about how the video reached them."},
+  {t:"Why do you think your feed is different from mine?",n:"This turns the question toward how feeds choose, which is the literacy underneath the video."},
+  {t:"I have not seen it, and I do not mind.",n:"This keeps the moment light. It may leave the young person guessing what you think."}]},
+ m2:{kind:"check",text:"Which best describes how most large social feeds choose what to show you?",right:1,opts:[
+  {t:"They show every post from the people you follow, newest first."},{t:"They rank posts by predicted interest, using your past behaviour and that of others."},{t:"A person at the company picks your posts each day."},{t:"They pick posts at random."}],
+  why:"Most large feeds rank posts with models that predict what you will respond to. Some offer a chronological option, but the ranked view is often the default."},
+ m3:{kind:"stand",text:"How do you usually decide whether to try a new app or tool?",opts:[
+  {t:"I read about it first.",n:"Reading first usually surfaces who made it and what it costs, which are questions in the Ask part."},
+  {t:"I ask someone I know.",n:"Friends are a good source for what a tool does, and a weaker source for who benefits from it."},
+  {t:"I try it and see.",n:"Trying teaches you what it does. The questions about information and benefit stay open until you look for them."},
+  {t:"I wait until I have to.",n:"Waiting avoids early mistakes, and it can leave you learning the tool at the moment it is needed."}]},
+ a1:{kind:"stand",text:"When you meet a new tool, which question do you usually ask first?",opts:[
+  {t:"What does it do?",n:"This is the first of the six questions, and the one most people reach first. The others are easier to skip."},
+  {t:"Who made it?",n:"This is the second of the six, and it opens the question of who benefits."},
+  {t:"What does it cost me?",n:"Cost often points to the answer about who benefits, because free tools are paid for in other ways."},
+  {t:"What does it do with my information?",n:"This is the fifth of the six, and the one people most often leave open."}]},
+ a2:{kind:"check",text:"Which best describes how a chatbot produces text?",right:1,opts:[
+  {t:"It looks up each answer in a database of facts."},{t:"It predicts likely next words from patterns learned from large amounts of text."},{t:"A person types each reply."},{t:"It copies one webpage word for word."}],
+  why:"Chatbots are trained on large amounts of text to produce plausible next words. Some also look things up, which is a separate step added on top."},
+ a3:{kind:"check",text:"A tool is free to use. What is the most reasonable first guess about how it is paid for?",right:1,opts:[
+  {t:"It is run as a charity."},{t:"Adverts, data, a paid upgrade or investors."},{t:"Governments always pay for it."},{t:"It costs nothing to run."}],
+  why:"Free tools are commonly paid for by adverts, by data, by a paid upgrade or by investors. The useful question is who pays and what they get."},
+ a4:{kind:"scenario",text:"A young person says, “The chatbot told me why it said that.” What do you say?",opts:[
+  {t:"Good, then you know it is right.",n:"This treats the explanation as proof. A chatbot can produce a fluent reason that is not a record of how it reached the answer."},
+  {t:"Ask it again and see whether the reason changes.",n:"This turns a claim into a test. The young person sees that the reason can vary."},
+  {t:"It is just making things up.",n:"This overcorrects. Chatbots are often right, and the point is that fluency does not show where an answer came from."},
+  {t:"I do not know. What do you think?",n:"This models checking. It works best when a small test follows soon."}]},
+ t1:{kind:"stand",text:"How comfortable are you saying “I do not know” to a young person?",opts:[
+  {t:"Very comfortable.",n:"This is a strong base for the conversation. Young people often learn most from watching an adult find out."},
+  {t:"It depends on the subject.",n:"That is common. Notice which subjects make it harder, because they may match the subjects you decided were not for you."},
+  {t:"Not very comfortable.",n:"This is worth knowing. The Ask band offers small ways to say it, such as “I am not sure, so let us check.”"}]},
+ t2:{kind:"scenario",text:function(){var t=curTool();return Child()+" says, about "+t.t.toLowerCase()+": “"+t.open+"” What do you say first?"},opts:[
+  {t:"I set a rule: “You cannot use it.”",n:"This gives clarity quickly. Without a reason the young person learns the rule and not the thinking, and may use the tool where you cannot see."},
+  {t:"I ask a question: “What made you wonder?”",n:"This shows you want to hear the answer, and it tells you what they already know."},
+  {t:"I say what I do not know and offer to look together.",n:"This models checking. It works best when you follow through soon."},
+  {t:"I change the subject.",n:"This ends the moment without harm. The question often returns later, in a place you did not choose."}]},
+ c1:{kind:"scenario",text:"Someone in your circle says, “I am just hopeless with technology.” What do you do as the facilitator?",opts:[
+  {t:"Reassure them: “You are not hopeless.”",n:"This is kind, and it ends the thread. The person may feel comforted and unheard, and the sentence stays as it was."},
+  {t:"Ask where that sentence comes from.",n:"This moves from the label to a moment, which is the move of Part 1. It works best in a group that has already written."},
+  {t:"Ask who else in the room has said it.",n:"This shows the sentence is shared, which lowers the stakes. It can also confirm the label as common fact, so follow it with a question about place and time."},
+  {t:"Move on, and return to it in pairs.",n:"This protects the person from the room. It needs a return, or the moment is lost."}]}
+};
+var QUICK={
+ notice:["n1","n2","n3","n4","n5"],
+ map:["m1","m2","m3"],
+ ask:["a1","a2","a3","a4"],
+ talk:["t1","t2"],
+ concerns:[],
+ circle:["c1"]
+};
+var PAGES={
+ notice:{deep:["write","look","ask"]},
+ map:{deep:["look"]},
+ ask:{deep:["write","look","ask"]},
+ talk:{deep:["write","look","ask"]},
+ concerns:{deep:["write","ask"]},
+ circle:{bands:["session","try","plan","ask"]},
+ mine:{bands:["one","page"]}
+};
+var INTRO={
+ notice:"A subject identity is the picture we hold of ourselves in relation to a subject, such as “I am not a maths person.” That picture comes from a place and a time. It does not belong to the subject.",
+ map:"Twelve media and tools, in four colours. Choose the ones that matter to you, and say where you stand with each one.",
+ ask:"Literacy here means asking a few questions of any tool: what it is, who made it, what its limits are, who benefits, what happens to what you put in, and how it fails. You do not need technical knowledge to ask them.",
+ talk:"A young person asks you about a tool. What you say first tells them whether the question is welcome.",
+ concerns:"Technology and media issues are social and political issues. A tool on its own may do no harm, and people use it in ways that concern us.",
+ circle:"Literacy grows in small groups of ten to twelve people who talk and try things, with a facilitator who knows the field, is comfortable speaking to adults, and can see where each person needs to grow.",
+ mine:"This page gathers what you wrote and chose. It stays in this browser. Copy it into a document or an email to someone you trust."
+};
+var BANDS={
+ quick:{name:"Quick pass",beat:"quick"},
+ write:{name:"Write",beat:"write",desc:"Your words, on ruled paper"},
+ look:{name:"Look back",beat:"look",desc:"Your own writing, labelled and questioned"},
+ ask:{name:"Ask",beat:"ask",desc:"Open questions and a person to take them to"},
+ session:{name:"The session",beat:"write",desc:"A ninety minute circle, step by step"},
+ try:{name:"Try it",beat:"look",desc:"A facilitator moment, with choices"},
+ plan:{name:"Plan",beat:"ask",desc:"Five steps, and a run sheet in Teacher view"},
+ one:{name:"One thing",beat:"write",desc:"What you will try this week"},
+ page:{name:"My page",beat:"ask",desc:"Everything you wrote, ready to copy"}
+};
+var DESC_OVERRIDE={"map/look":"Your map, read back to you","concerns/write":"Why each concern matters to you","concerns/ask":"What you would want done, and who to ask","ask/write":"Your words about one tool","talk/write":"Your reply to the young person"};
+FAC["notice/quick"]={min:6,say:"Let people answer alone first. Then ask which scenario answer they would give out loud, and which they would give at home.",hear:"The scenario about the maths sentence usually draws two or three different answers, and the spread is useful.",avoid:"Do not name a best answer. Each choice shows what it tends to lead to."};
+FAC["map/quick"]={min:8,say:"Ask people to choose and rate their tools, then to compare one tool with a neighbour.",hear:"Adults often use a tool many times a day and say they are unsure how it works.",avoid:"Do not read out individual maps."};
+FAC["ask/quick"]={min:8,say:"Run the knowledge checks as a quiet pause, then take the chatbot scenario as a show of hands.",hear:"Many people choose the first answer in the chatbot scenario, because a reason sounds like proof.",avoid:"Do not treat the checks as a test. Say that they show where a group can look next."};
+FAC["talk/quick"]={min:6,say:"Take the scenario as a show of hands, then ask one person to explain a choice they did not make.",hear:"Rules and questions tend to split a room roughly in two.",avoid:"Do not call a choice wrong. Ask what each one tends to lead to."};
+FAC["concerns/quick"]=FAC["concerns/pick"];
+FAC["circle/try"]={min:5,say:"Take the scenario by show of hands. Then ask one person to say what they would add after the option they chose.",hear:"Most facilitators reach for reassurance first. It is kind, and it tends to end the thread.",avoid:"Do not present one option as the right one."};
+FAC["map/look"]=FAC["map/look"];
+var S={V:{},roles:[],want:"",know:"",teacher:undefined,screen:"welcome"};
+function load(){try{var r=localStorage.getItem(KEY);if(r){var o=JSON.parse(r);if(o&&o.V){S=o;if(!S.roles)S.roles=[]}}}catch(e){}}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
+function V(k){return S.V[k]||""}
+function setV(k,v){S.V[k]=v;save()}
+function len(k){return V(k).trim().length}
+function hasRole(id){return S.roles.indexOf(id)>-1}
+function roleObj(){var order=["parent","tkids","tadults","self"];for(var i=0;i<order.length;i++){if(hasRole(order[i])){return ROLES.filter(function(r){return r.id===order[i]})[0]}}return ROLES[3]}
+function child(){return roleObj().child}
+function Child(){return roleObj().Child}
+function T(s){return String(s).replace(/\{child\}/g,child()).replace(/\{Child\}/g,Child())}
+function toolById(id){for(var i=0;i<TOOLS.length;i++){if(TOOLS[i].id===id)return TOOLS[i]}return null}
+function groupOf(t){for(var i=0;i<GROUPS.length;i++){if(GROUPS[i].id===t.g)return GROUPS[i]}return GROUPS[0]}
+function picked(){return (V("map.picked")||"").split(",").filter(Boolean)}
+function gaps(){return picked().filter(function(id){var u=V("m."+id+".use"),c=V("m."+id+".sure"),e=V("m."+id+".exp");var heavy=u!==""&&Number(u)>=2;var unsure=(c!==""&&Number(c)===0)||(e!==""&&Number(e)===0);return heavy&&unsure}).map(toolById).filter(Boolean)}
+function strengths(){return picked().filter(function(id){return V("m."+id+".exp")==="2"}).map(toolById).filter(Boolean)}
+function curTool(){var id=V("ask.tool");var t=id?toolById(id):null;if(t)return t;var g=gaps();return g.length?g[0]:toolById("chat")}
+function ytLink(q){return "https://www.youtube.com/results?search_query="+encodeURIComponent(q)}
+function webLink(q){return "https://duckduckgo.com/?q="+encodeURIComponent(q)}
+function hash(s){var h=5381;for(var i=0;i<s.length;i++){h=((h<<5)+h+s.charCodeAt(i))|0}return (h>>>0).toString(36)}
+function sentences(text){var m=String(text).replace(/\s+/g," ").trim().match(/[^.!?]+[.!?]*/g)||[];return m.map(function(x){return x.trim()}).filter(Boolean).slice(0,10)}
+function clip(s,n){return s.length>n?s.slice(0,n-1).trim()+"...":s}
+/* route */
+function route(){
+  var base=["notice","map","ask","talk","concerns","circle","mine"];
+  if(S.know==="lot")base=["ask","talk","concerns","map","notice","circle","mine"];
+  if(S.want==="child"&&S.know!=="lot")base=["notice","talk","map","ask","concerns","circle","mine"];
+  if(S.want==="group"||S.want==="see"||hasRole("tadults"))base=["circle","notice","map","ask","talk","concerns","mine"];
+  return base;
+}
+function screens(){
+  var out=["welcome"];
+  route().forEach(function(p){PARTS[p].steps.forEach(function(s){out.push(p+"/"+s)})});
+  return out;
+}
+function partOf(sc){return sc==="welcome"?"welcome":sc.split("/")[0]}
+function stepOf(sc){return sc==="welcome"?"welcome":sc.split("/")[1]}
+function done(p){
+  if(p==="notice")return len("notice.text")>=20;
+  if(p==="map")return picked().length>0&&picked().some(function(id){return V("m."+id+".use")!==""});
+  if(p==="ask")return len("ask.text")>=20;
+  if(p==="talk")return len("talk.text")>=20;
+  if(p==="concerns")return (V("concerns")||"").length>0;
+  if(p==="circle")return V("seen.circle")==="1";
+  if(p==="mine")return len("mine.one")>0;
+  return false;
+}
+function isTeacher(){return !!S.teacher}
+function chipRow(key,opts,sel,cls){return '<div class="chips" role="group">'+opts.map(function(o,i){return '<button type="button" class="chip '+(cls||"")+'" data-chip="'+key+'" data-val="'+i+'" aria-pressed="'+(String(sel)===String(i)?"true":"false")+'">'+esc(o)+'</button>'}).join("")+'</div>'}
+function tickBox(id,text,checked){return '<label class="tick"><input type="checkbox" id="'+id+'" data-k="'+id+'"'+(checked?" checked":"")+'><span>'+esc(text)+'</span></label>'}
+function paper(id,beat,opts){opts=opts||{};return '<div class="field" style="--c:var(--'+beat+')"><textarea class="paper'+(opts.short?" short":"")+'" id="'+id+'" data-k="'+id+'" aria-label="'+esc(opts.label||"Your answer")+'"'+(opts.ph?' placeholder="'+esc(opts.ph)+'"':"")+'></textarea><span class="count" id="count-'+id.replace(/\./g,"-")+'"></span></div>'}
+function starters(id){var list=STARTERS[id];if(!list)return "";return '<div class="stack"><span class="note">Stuck? Tap a starter, then finish the sentence.</span><div class="chips">'+list.map(function(s,i){return '<button type="button" class="chip start" data-start="'+id+'" data-i="'+i+'">'+esc(s)+'</button>'}).join("")+'</div></div>'}
+function examples(summary,list){return '<details class="ex"><summary>'+esc(summary)+'</summary>'+list.map(function(e){return '<div class="eg"><span class="by">'+esc(e.by)+'</span><p class="quote" style="margin:0">'+esc(e.text)+'</p><p class="does" style="margin:0">'+esc(e.does)+'</p></div>'}).join("")+'<p class="note" style="padding:.4rem 0 .8rem;margin:0">These examples are invented. None of them is the right answer.</p></details>'}
+function facPanel(sc){
+  if(!isTeacher())return "";var f=FAC[sc];if(!f)return "";
+  return '<section class="fac" aria-label="For the facilitator"><h3><span>For the facilitator</span><span>About '+f.min+' minutes</span></h3><dl><dt>What to say</dt><dd>'+esc(f.say)+'</dd><dt>What you may hear</dt><dd>'+esc(f.hear)+'</dd><dt>What to avoid</dt><dd>'+esc(f.avoid)+'</dd></dl><p class="note">'+esc(FAC_NOTE)+'</p></section>';
+}
+function circleLine(text){return '<p class="circle-line"><b>In a circle.</b> '+esc(text)+'</p>'}
+function linksFor(t){
+  var h='';
+  var v=VETTED.filter(function(x){return !x.tool||x.tool===t.id});
+  if(v.length){h+='<h3>Checked by the facilitator</h3><div class="linkrow">'+v.map(function(x){return '<a href="'+esc(x.url)+'" target="_blank" rel="noopener">'+esc(x.title)+'</a>'}).join("")+'</div>'}
+  h+='<h3>Places to start looking</h3><div class="linkrow"><a href="'+ytLink(t.q)+'" target="_blank" rel="noopener">YouTube search: '+esc(t.q)+'</a><a href="'+webLink(t.q)+'" target="_blank" rel="noopener">Web search for the same</a>';
+  LINKS.forEach(function(l){h+='<a href="'+l.u+'" target="_blank" rel="noopener">'+esc(l.t)+'</a>'});
+  h+='</div><p class="note">These are searches and starting points. They are not endorsements. Read or watch them with the same six questions in mind.</p>';
+  return h;
+}
+function whoField(key,label){return '<div class="who"><label for="who.'+key+'">'+esc(label)+'</label><input class="line" type="text" id="who.'+key+'" data-k="who.'+key+'" placeholder="A name, or a group"></div>'}
+function lockPanel(text,goto,label){return '<div class="panel"><p>'+esc(text)+'</p><div><button type="button" class="btn small ghost" data-band="'+goto+'">'+esc(label)+'</button></div></div>'}
+function build(sc){
+  var p=partOf(sc),s=stepOf(sc);
+  if(sc==="welcome")return welcome();
+  var f=B[sc];if(!f)return {beat:"write",title:"Nothing here yet",body:""};
+  return f();
+}
+var B={};
+function welcome(){
+  var b='<p class="lede">This page asks you to write a little, look back at what you wrote, and ask yourself what follows. It covers media, digital, social media and AI literacy. It gives no scores, and every part stays open whatever you choose here.</p>';
+  b+='<div class="rolegrid">';
+  b+='<div class="qblock"><h3>Which of these describe you? Choose as many as fit.</h3><div class="chips" role="group">'+ROLES.map(function(r){return '<button type="button" class="chip" data-role="'+r.id+'" aria-pressed="'+hasRole(r.id)+'">'+esc(r.t)+'</button>'}).join("")+'</div></div>';
+  b+='<div class="qblock"><h3>What would you like from this?</h3>'+chipRow("want",WANTS.map(function(x){return x.t}),WANTS.map(function(x){return x.id}).indexOf(S.want)>-1?WANTS.map(function(x){return x.id}).indexOf(S.want):"")+'</div>';
+  b+='<div class="qblock"><h3>How much do you already know about these literacies?</h3>'+chipRow("know",KNOW.map(function(x){return x.t}),KNOW.map(function(x){return x.id}).indexOf(S.know)>-1?KNOW.map(function(x){return x.id}).indexOf(S.know):"")+'<p class="note" style="margin:0">Your answers change the order we suggest and some of the wording. They never close a part.</p></div>';
+  b+='</div>';
+  b+='<div class="panel"><h3>How each part works</h3><p><b>Write.</b> You put a few sentences in your own words.</p><p><b>Look back.</b> You read what you wrote and label it.</p><p><b>Ask.</b> You answer questions that follow from your labels, then choose a person to take them to.</p></div>';
+  b+=circleLine("A facilitator introduces this in three minutes, and says that nobody has to read anything aloud.");
+  return {beat:"write",title:"Literacy starts with me.",h1:true,body:b,kicker:""};
+}
+B["notice/write"]=function(){
+  return {beat:"write",title:"Which subject did you decide was not for you?",body:
+   
+   '<div><label class="q" for="notice.text">Write a few sentences about it. What happened, and who was there?</label>'+paper("notice.text","write",{label:"Your writing about a subject"})+'</div>'+starters("notice.text")+
+   '<p class="note">Choose a small memory if a large one feels too heavy. You can leave this part and return.</p>',
+   circle:"Everyone writes alone for four minutes, and the facilitator writes too. Nobody reads aloud."};
+};
+function tagQuestions(){
+  var sents=sentences(V("notice.text"));var first={};
+  sents.forEach(function(x){var t=V("tag."+hash(x));if(t&&!first[t])first[t]=x});
+  var q=[];
+  function Q(x){return "“"+clip(x.replace(/[.!?]+$/,""),110)+"”"}
+  if(first["1"])q.push("You labelled "+Q(first["1"])+" as who you are. Which part of your story describes the place and the time, and which part describes you?");
+  else if(Object.keys(first).length)q.push("None of your sentences says who you decided you were. Is there a sentence you left out?");
+  if(first["2"]&&!first["3"])q.push("You labelled "+Q(first["2"])+" as what happened. Was anyone there who said something, or did the feeling build up over time?");
+  if(first["3"])q.push("You labelled "+Q(first["3"])+" as someone who was there. Would they say the same thing today, and does it matter to you whether they would?");
+  if(first["4"])q.push("You labelled "+Q(first["4"])+" as how it feels. Where does that feeling show up when "+child()+" finds a subject hard?");
+  if(first["5"]&&first["1"])q.push("You labelled "+Q(first["5"])+" as the place and the time. If the setting had been different, would your sentence about yourself still hold?");
+  return q;
+}
+B["notice/look"]=function(){
+  var body;
+  if(len("notice.text")<20){body=lockPanel("Write a few sentences above first. The labels and questions here use your own sentences.","notice/write","Go to the Write band")}
+  else{
+    var sents=sentences(V("notice.text"));
+    body='<p class="lede">Choose a label for each of your sentences. A sentence can carry more than one idea, so choose the one that fits best.</p><div class="stack">';
+    sents.forEach(function(x){var h=hash(x);var cur=V("tag."+h);
+      body+='<div class="sent"><p>'+esc(x)+'</p><select data-tag="'+h+'" aria-label="Label for this sentence: '+esc(clip(x,60))+'">'+TAGS.map(function(t,i){return '<option value="'+(i||"")+'"'+(String(cur)===String(i||"")?" selected":"")+'>'+(i?esc(t):"Choose a label")+'</option>'}).join("")+'</select></div>'});
+    body+='</div>';
+    var qs=tagQuestions();
+    body+='<div class="panel"><h3>Questions from your own sentences</h3>'+(qs.length?'<ul>'+qs.map(function(x){return '<li>'+esc(x)+'</li>'}).join("")+'</ul>':'<p>Label at least one sentence and questions appear here.</p>')+'</div>';
+    body+=examples("Compare with three invented examples",EX_NOTICE);
+  }
+  return {beat:"look",title:"What is in what you wrote?",body:body,circle:"Pairs say which labels they chose, without reading the sentences aloud."};
+};
+B["notice/ask"]=function(){
+  var sents=sentences(V("notice.text"));var main="";
+  for(var i=0;i<sents.length;i++){if(V("tag."+hash(sents[i]))==="1"){main=sents[i];break}}
+  var b='';
+  if(main){b+='<div class="stack"><span class="lbl">Your sentence</span><p class="quote" style="margin:0">'+esc(main)+'</p></div>'}
+  b+='<div><label class="q" for="notice.rewrite">Rewrite your main sentence as a statement about a place and a time.</label>'+paper("notice.rewrite","ask",{short:true,label:"Your rewritten sentence",ph:"For example: In that class, with that teacher, I stopped trying."})+'</div>';
+  b+='<div class="stack"><span class="q" style="font-weight:600;font-size:1.1875rem">Could '+esc(child())+' hear your new sentence?</span>'+chipRow("notice.hear",["Yes","Not yet","I am not sure"],V("notice.hear"))+'</div>';
+  var h=V("notice.hear");
+  if(h==="0"){b+='<div class="panel ask"><h3>Then what will you say?</h3><label for="notice.say">Write the line you will use the next time '+esc(child())+' finds a subject hard.</label>'+paper("notice.say","ask",{short:true,label:"What you will say"})+'</div>'}
+  if(h==="1"||h==="2"){b+='<div class="panel ask"><p>Many adults find this hard, and the difficulty tells you something about the subject you chose. Other adults have usually written a similar sentence, so a group can help. Is there a part of the old sentence you still say to yourself?</p></div>'}
+  b+=whoField("notice","Who could you say the rewritten sentence to this week?");
+  return {beat:"ask",title:"What would you change?",body:b,circle:"Pairs say the rewritten sentence to each other and say whether a young person could hear it."};
+};
+B["map/pick"]=function(){
+  var sel=picked();
+  var b='<p style="margin:0">Four is a good start, and you can choose more.</p>';
+  GROUPS.forEach(function(g){
+    b+='<div class="group" style="--c:'+g.c+'"><h3>'+esc(g.t)+'</h3><div class="chips">'+TOOLS.filter(function(t){return t.g===g.id}).map(function(t){return '<button type="button" class="chip" data-tool="'+t.id+'" aria-pressed="'+(sel.indexOf(t.id)>-1)+'"><span class="gd"></span>'+esc(t.t)+'</button>'}).join("")+'</div></div>';
+  });
+  b+='<p class="statline">'+sel.length+' chosen</p>';
+  return {beat:"write",title:"Which of these tools do you use most?",body:b,circle:"Each person chooses a tool in each colour before anyone discusses."};
+};
+B["map/rate"]=function(){
+  var sel=picked();var b;
+  if(!sel.length){b=lockPanel("Choose some tools in the quick pass first.","map/pick","Choose tools")}
+  else{
+    b='<p class="lede">Rate each tool you chose. You can leave a row blank.</p><div class="stack" style="gap:1rem">';
+    sel.map(toolById).filter(Boolean).forEach(function(t){var g=groupOf(t),id=t.id;
+      b+='<section class="tool" style="--c:'+g.c+'"><div><h3>'+esc(t.t)+'</h3><p class="ex">'+esc(t.ex)+'</p></div>'+
+        '<div class="row"><span>How often I use it</span>'+chipRow("m."+id+".use",USE,V("m."+id+".use"))+'</div>'+
+        '<div class="row"><span>How sure I feel using it</span>'+chipRow("m."+id+".sure",SURE,V("m."+id+".sure"))+'</div>'+
+        '<div class="row"><span>Could I explain it to '+esc(child())+'?</span>'+chipRow("m."+id+".exp",EXPL,V("m."+id+".exp"))+'</div></section>'});
+    b+='</div>';
+  }
+  return {beat:"write",title:"Where do you stand with each one?",body:b,circle:"People rate one tool in each colour first, then compare with a neighbour."};
+};
+B["map/look"]=function(){
+  var g=gaps(),st=strengths();var rated=picked().some(function(id){return V("m."+id+".use")!==""||V("m."+id+".sure")!==""||V("m."+id+".exp")!==""});
+  var b;
+  if(!rated){b=lockPanel("Rate at least one tool in the quick pass first.","map/quick","Go to the quick pass")}
+  else{
+    b='';
+    if(g.length){b+='<div class="panel"><h3>Often used, and less sure</h3><p>You use these often, and you feel unsure about them or could not yet explain them to '+esc(child())+'.</p><ul>'+g.map(function(t){return '<li>'+esc(t.t)+' <button type="button" class="btn small ghost" data-askabout="'+t.id+'">Look at this one</button></li>'}).join("")+'</ul></div>'}
+    else{b+='<div class="panel"><h3>No clear gap yet</h3><p>No tool you chose is both heavily used and uncertain for you. Which tool would you choose to test how much you know?</p></div>'}
+    if(st.length){b+='<div class="panel ask"><h3>Tools you could explain already</h3><p>'+st.map(function(t){return esc(t.t)}).join(", ")+'. Who might you explain one of these to?</p></div>'}
+    b+='<div><label class="q" for="map.why">Look at your map. Which result surprises you, and what might explain it?</label>'+paper("map.why","look",{short:true,label:"What surprises you"})+'</div>';
+    b+=whoField("map","Who could you compare your map with?");
+  }
+  return {beat:"look",title:"What does your map show?",body:b,circle:"The group notes which tool appears most often on the often used and less sure lists, and starts there."};
+};
+B["ask/write"]=function(){
+  var t=curTool();
+  var opts=TOOLS.map(function(x){return '<option value="'+x.id+'"'+(x.id===t.id?" selected":"")+'>'+esc(x.t)+'</option>'}).join("");
+  return {beat:"write",title:"What do you know about one tool?",body:
+   
+   '<div class="field"><label class="q" for="ask.tool">Which tool would you like to look at?</label><select id="ask.tool" data-tool-select="1">'+opts+'</select></div>'+
+   '<div><label class="q" for="ask.text">In your own words, what is it, who made it, and who benefits when people use it?</label>'+paper("ask.text","write",{label:"What you know about the tool"})+'</div>'+starters("ask.text"),
+   circle:"The group chooses one tool together before anyone writes."};
+};
+function askTicked(){return QS.filter(function(q){return V("aq."+q.id)==="1"})}
+B["ask/look"]=function(){
+  var b;
+  if(len("ask.text")<20){b=lockPanel("Write what you know above first, even if it is little.","ask/write","Go to the Write band")}
+  else{
+    var n=askTicked().length;
+    b='<div class="stack"><span class="lbl">Your writing about '+esc(curTool().t.toLowerCase())+'</span><p class="quote" style="margin:0">'+esc(clip(V("ask.text"),400))+'</p></div>';
+    b+='<div><span class="q" style="display:block;font-weight:600;font-size:1.1875rem">Which of these questions did your writing answer?</span>'+QS.map(function(q){return tickBox("aq."+q.id,q.t,V("aq."+q.id)==="1")}).join("")+'</div>';
+    b+='<div class="panel"><p>You marked '+n+' of 6.</p><p>Which question did you skip most easily, and why do you think that happened?</p></div>';
+    b+=examples("Compare with two invented examples",EX_ASK);
+  }
+  return {beat:"look",title:"Which questions did your writing answer?",body:b,circle:"The six questions go on a wall. The group notes which one most people skipped."};
+};
+B["ask/ask"]=function(){
+  var t=curTool();var open=QS.filter(function(q){return V("aq."+q.id)!=="1"});var b='';
+  if(!open.length){
+    b+='<div class="panel ask"><p>You marked all six. Which of them would you be least sure of if someone pushed back?</p></div>'+paper("ask.push","ask",{short:true,label:"The question you would be least sure of"});
+  }else{
+    b+='<p class="lede">These are the questions your writing did not touch. Write what you can, and leave a box empty if you do not know yet.</p><div class="stack" style="gap:1.4rem">';
+    open.slice(0,3).forEach(function(q){b+='<div class="field"><label class="q" for="ao.'+q.id+'">'+esc(q.t)+' <span style="font-weight:400">'+esc(q.open)+'</span></label>'+paper("ao."+q.id,"ask",{short:true,label:q.t})+'<span class="note">Where to look: '+esc(q.look)+'.</span></div>'});
+    b+='</div>';
+    if(open.length>3)b+='<p class="note">'+(open.length-3)+' more questions are open. Return to them after these.</p>';
+  }
+  if(t.id==="chat"){b+='<div class="panel ask"><h3>A question about chatbots</h3><label for="ask.why">A young person asks a chatbot, “why did you say that?” and it gives a reason. What would you say to them about that reason?</label>'+paper("ask.why","ask",{short:true,label:"About the chatbot reason"})+'<p class="note" style="margin:0">Think about how you would answer the same question about something you said last week.</p></div>'}
+  b+=linksFor(t);
+  b+=whoField("ask","Who could you ask about the questions still open?");
+  return {beat:"ask",title:"What would you ask next?",body:b,circle:"The facilitator says “I do not know” about one open question and asks the group where they would look."};
+};
+B["talk/write"]=function(){
+  var t=curTool();
+  return {beat:"write",title:"A young person asks you a question. What do you say?",body:
+   '<div class="panel ask" style="gap:.3rem"><span class="lbl">'+esc(Child())+' says, about '+esc(t.t.toLowerCase())+'</span><p style="font-size:1.25rem">“'+esc(t.open)+'”</p></div>'+
+   '<div><label class="q" for="talk.text">Write what you would say. Use the actual sentences.</label>'+paper("talk.text","write",{label:"What you would say"})+'</div>'+starters("talk.text")+
+   '<p class="note">The tool comes from the Ask part. You can change it there.</p>',
+   circle:"The facilitator reads the young person's line aloud and gives the group two quiet minutes."};
+};
+function talkQuestions(){
+  var q=[];
+  if(V("tt.rule")==="1"&&V("tt.why")!=="1")q.push("You set a rule. What reason would you give for it, in one sentence?");
+  if(V("tt.q")!=="1")q.push("What could you ask first, before you answer? For example, “What made you wonder?”");
+  if(V("tt.dk")!=="1")q.push("Is there something here you do not know? What would it feel like to say so aloud?");
+  if(V("tt.who")!=="1")q.push("Who made this tool, and who benefits when a young person uses it? Could you say so in one sentence?");
+  if(V("tt.q")==="1"&&V("tt.why")==="1")q.push("Your reply asks and explains. What might the young person say back?");
+  return q;
+}
+B["talk/look"]=function(){
+  var b;
+  if(len("talk.text")<20){b=lockPanel("Write your reply above first.","talk/write","Go to the Write band")}
+  else{
+    b='<div class="stack"><span class="lbl">Your reply</span><p class="quote" style="margin:0">'+esc(V("talk.text"))+'</p></div>';
+    b+='<div><span class="q" style="display:block;font-weight:600;font-size:1.1875rem">Which of these are true of your reply?</span>'+TICKS_TALK.map(function(x){return tickBox("tt."+x.k,x.t,V("tt."+x.k)==="1")}).join("")+'</div>';
+    var qs=talkQuestions();
+    b+='<div class="panel"><h3>Questions from your reply</h3><ul>'+qs.slice(0,4).map(function(x){return '<li>'+esc(x)+'</li>'}).join("")+'</ul></div>';
+    b+=examples("Compare with two invented replies",EX_TALK);
+  }
+  return {beat:"look",title:"What is in your reply?",body:b,circle:"Each person ticks what is true of their reply and keeps the ticks private."};
+};
+B["talk/ask"]=function(){
+  var t=curTool();
+  var b='';
+  if(len("talk.text")>=20)b+='<div class="stack"><span class="lbl">Your first reply</span><p class="quote" style="margin:0">'+esc(clip(V("talk.text"),300))+'</p></div>';
+  b+='<div><label class="q" for="talk.redo">Write a second version. What would you keep, and what would you change?</label>'+paper("talk.redo","ask",{label:"Your second version"})+'</div>';
+  b+=whoField("talk","Who could play the young person for two minutes?");
+  b+=linksFor(t);
+  return {beat:"ask",title:"What would a second version sound like?",body:b,circle:"Pairs act it out. One person plays the young person and answers in short sentences. After two minutes they swap."};
+};
+B["concerns/pick"]=function(){
+  var sel=(V("concerns")||"").split(",").filter(Boolean);
+  return {beat:"write",title:"Which concerns would you start with?",body:
+   '<p style="margin:0">Choose up to three concerns you would want a group to take on first.</p>'+
+   '<div class="chips">'+CONCERNS.map(function(c){return '<button type="button" class="chip" data-concern="'+c.id+'" aria-pressed="'+(sel.indexOf(c.id)>-1)+'">'+esc(c.t)+'</button>'}).join("")+'</div><p class="statline">'+sel.length+' of 3 chosen</p>',
+   circle:"Each person chooses up to three, and the group notices which ones the room shares."};
+};
+B["concerns/write"]=function(){
+  var sel=(V("concerns")||"").split(",").filter(Boolean);var b;
+  if(!sel.length){b=lockPanel("Choose a concern in the quick pass first.","concerns/quick","Go to the quick pass")}
+  else{
+    b='<div class="stack" style="gap:1.4rem">';
+    sel.forEach(function(id){var c=CONCERNS.filter(function(x){return x.id===id})[0];if(!c)return;
+      b+='<section class="tool" style="--c:var(--write)"><div><h3>'+esc(c.t)+'</h3><p class="ex">'+esc(c.q)+'</p></div><div class="field"><label class="q" for="cw.'+id+'">Why does this matter to you?</label>'+paper("cw."+id,"write",{short:true,label:"Why "+c.t+" matters"})+'</div></section>'});
+    b+='</div>';
+  }
+  return {beat:"write",title:"Why do these matter to you?",body:b,circle:"People say why a concern matters to them, and listen for the reasons they share."};
+};
+function runSheet(){
+  var len_=Number(V("run.len")||60);var inc=["notice","map","ask","talk","concerns"].filter(function(p){return V("run.no."+p)!=="1"});
+  var arrive=5,close=7;var avail=Math.max(10,len_-arrive-close);
+  var w={};var tot=0;inc.forEach(function(p){var x=0;PARTS[p].steps.forEach(function(s){var f=FAC[p+"/"+s];x+=f?f.min:4});w[p]=x;tot+=x});
+  var rows=[["Arrive and settle",arrive]];var used=0;
+  inc.forEach(function(p,i){var m=i===inc.length-1?avail-used:Math.max(5,Math.round(avail*w[p]/tot));used+=m;rows.push([PARTS[p].t,m])});
+  rows.push(["Choose one thing to try, and who to take it to",close]);
+  var t=0;return rows.map(function(r){var o={at:t,name:r[0],min:r[1]};t+=r[1];return o});
+}
+function fmt(m){var h=Math.floor(m/60),mm=m%60;return h+":"+(mm<10?"0":"")+mm}
+function runText(){return "Run sheet ("+(V("run.len")||60)+" minutes)\n"+runSheet().map(function(r){return fmt(r.at)+"  "+r.name+" ("+r.min+" min)"}).join("\n")}
+B["circle/page"]=function(){
+  setV("seen.circle","1");
+  var b='<p class="lede">Literacy grows in small groups of ten to twelve people who talk and try things, with a facilitator who knows the field, is comfortable speaking to adults, and can see where each person needs to grow. This is one ninety minute session, so you can see where the facilitator speaks and where they step back.</p>';
+  b+='<div class="sessions">'+CIRCLE.map(function(x){return '<div class="sess" style="--c:'+x.c+'"><div class="t">'+esc(x.t)+'</div><h3>'+esc(x.h)+'</h3><p>'+esc(x.p)+'</p>'+(x.say?'<p class="note" style="margin-top:.5rem">'+esc(x.say)+'</p>':'')+'</div>'}).join("")+'</div>';
+  b+='<div class="panel ask"><h3>Five steps from here</h3><ol class="steps">'+FIVE.map(function(x,i){return '<li><b class="n">'+(i+1)+'</b><div><b>'+esc(x[0])+'.</b> '+esc(x[1])+'</div></li>'}).join("")+'</ol></div>';
+  b+='<div><label class="q" for="circle.step">Which step would make the biggest difference for you, and why?</label>'+paper("circle.step","ask",{short:true,label:"The step that would help most"})+'</div>';
+  if(isTeacher()){
+    var lens=[45,60,90];var cur=Number(V("run.len")||60);
+    b+='<section class="fac"><h3><span>Run sheet builder</span></h3><div class="field"><label for="run.len" class="lbl">Session length</label><select id="run.len" data-run="len">'+lens.map(function(n){return '<option value="'+n+'"'+(n===cur?" selected":"")+'>'+n+' minutes</option>'}).join("")+'</select></div><div class="stack"><span class="lbl">Parts to include</span>'+["notice","map","ask","talk","concerns"].map(function(p){return tickBox("run.in."+p,PARTS[p].t,V("run.no."+p)!=="1")}).join("")+'</div><div class="tablewrap"><table class="run"><tbody>'+runSheet().map(function(r){return '<tr><td>'+fmt(r.at)+'</td><td>'+esc(r.name)+'</td><td>'+r.min+' min</td></tr>'}).join("")+'</tbody></table></div><div><button type="button" class="btn small" id="copy-run">Copy run sheet</button> <span class="note" id="run-msg" role="status"></span></div></section>';
+  }else{b+='<p class="note">Switch on Teacher view in the header to build a timed run sheet for a session.</p>'}
+  return {beat:"write",title:"What does a circle feel like?",body:b,circle:"This page is the circle. The facilitator's voice sits in the Teacher view of every other screen."};
+};
+function minePieces(){
+  var out=[];var ro=S.roles.map(function(id){return ROLES.filter(function(r){return r.id===id})[0].t}).filter(Boolean);
+  var sents=sentences(V("notice.text"));var main="";for(var i=0;i<sents.length;i++){if(V("tag."+hash(sents[i]))==="1"){main=sents[i];break}}
+  return {roles:ro,main:main};
+}
+function mineText(){
+  var o=[];o.push("LITERACY STARTS WITH ME: my page\n");
+  var m=minePieces();if(m.roles.length)o.push("I came as: "+m.roles.join(", ")+"\n");
+  if(m.main)o.push("A sentence I labelled as who I am:\n"+m.main+"\n");
+  if(V("notice.rewrite").trim())o.push("My rewrite:\n"+V("notice.rewrite").trim()+"\n");
+  var g=gaps();if(g.length)o.push("Where I would start: "+g.map(function(t){return t.t}).join(", ")+"\n");
+  if(V("map.why").trim())o.push("What surprised me on my map:\n"+V("map.why").trim()+"\n");
+  if(V("ask.text").trim())o.push("What I know about "+curTool().t+":\n"+V("ask.text").trim()+"\n");
+  QS.forEach(function(q){var v=V("ao."+q.id).trim();if(v)o.push(q.t+"\n"+v+"\n")});
+  if(V("talk.redo").trim())o.push("What I would say, second version:\n"+V("talk.redo").trim()+"\n");
+  else if(V("talk.text").trim())o.push("What I would say:\n"+V("talk.text").trim()+"\n");
+  (V("concerns")||"").split(",").filter(Boolean).forEach(function(id){var c=CONCERNS.filter(function(x){return x.id===id})[0];if(!c)return;o.push("Concern: "+c.t+(V("cs."+id)!==""?" (mostly about: "+SCOPES[V("cs."+id)].toLowerCase()+")":"")+"\n"+(V("cw."+id).trim()?V("cw."+id).trim()+"\n":"")+(V("ca."+id).trim()?"What I would want done: "+V("ca."+id).trim()+"\n":""))});
+  if(V("circle.step").trim())o.push("The step that would help most:\n"+V("circle.step").trim()+"\n");
+  if(V("mine.one").trim())o.push("One thing to try this week:\n"+V("mine.one").trim()+"\n");
+  var who=["notice","map","ask","talk","mine"].map(function(k){return V("who."+k).trim()}).filter(Boolean);
+  if(who.length)o.push("People I will take this to: "+who.join("; ")+"\n");
+  return o.length<=1?"Nothing here yet. Write in any part and it appears on this page.":o.join("\n");
+}
+B["mine/page"]=function(){
+  var b='<p class="lede">This page gathers what you wrote and chose. It stays in this browser. Copy it into a document or an email to someone you trust.</p>';
+  b+='<div><label class="q" for="mine.one">What is one small thing you will try this week?</label>'+paper("mine.one","ask",{short:true,label:"One thing to try this week"})+'</div>';
+  b+=whoField("mine","Who will you take it to?");
+  b+='<div class="stack"><h3>Your notes</h3><pre class="copybox" id="mine-text">'+esc(mineText())+'</pre><div class="chips"><button type="button" class="btn small" id="copy-mine">Copy my page</button><button type="button" class="btn small ghost" id="clear-1">Clear everything</button><button type="button" class="btn small" id="clear-2" hidden>Yes, clear it all</button></div><span class="note" id="mine-msg" role="status"></span></div>';
+  return {beat:"ask",title:"What do you take away?",body:b,circle:"Each person writes one thing to try before the next session. Nobody collects the pages."};
+};
+function mcAnswered(id){return V("mc."+id)!==""}
+function hasWriting(p){
+  switch(p){
+    case "notice":return len("notice.text")>0;
+    case "ask":return len("ask.text")>0;
+    case "talk":return len("talk.text")>0;
+    case "map":return len("map.why")>0;
+    case "concerns":return (V("concerns")||"").split(",").some(function(id){return len("cw."+id)>0||len("ca."+id)>0});
+  }
+  return false;
+}
+function deepOpen(p){return V("deep."+p)==="1"||hasWriting(p)}
+function done(p){
+  var n=(QUICK[p]||[]).filter(mcAnswered).length;
+  if(p==="notice")return n>=2||len("notice.text")>=20;
+  if(p==="map")return picked().length>0&&picked().some(function(id){return V("m."+id+".use")!==""});
+  if(p==="ask")return n>=2||len("ask.text")>=20;
+  if(p==="talk")return n>=1||len("talk.text")>=20;
+  if(p==="concerns")return (V("concerns")||"").length>0;
+  if(p==="circle")return V("seen.circle")==="1";
+  if(p==="mine")return len("mine.one")>0;
+  return false;
+}
+function mcHtml(id){
+  var q=MCQ[id];var text=typeof q.text==="function"?q.text():q.text;var cur=V("mc."+id);
+  var tag={stand:"Where do I stand",scenario:"A situation",check:"Check what you know"}[q.kind];
+  var h='<fieldset class="mcq"><legend><span class="kindtag">'+tag+'</span>'+esc(text)+'</legend>';
+  q.opts.forEach(function(o,i){
+    var on=String(cur)===String(i);var right=q.kind==="check"&&cur!==""&&q.right===i;
+    h+='<label class="opt'+(on?" on":"")+(right?" right":"")+'" for="mc-'+id+'-'+i+'"><input type="radio" name="mc-'+id+'" id="mc-'+id+'-'+i+'" data-mc="'+id+'" value="'+i+'"'+(on?" checked":"")+'><span>'+esc(o.t)+(right?' <b class="sans" style="font-size:.9375rem">(correct answer)</b>':"")+'</span></label>';
+  });
+  if(cur!==""){
+    var i=Number(cur);
+    if(q.kind==="check"){
+      var ok=i===q.right;
+      h+='<div class="implies"><p class="verdict '+(ok?"good":"miss")+'">'+(ok?"That is right.":"Not quite.")+'</p><p>'+esc(q.why)+'</p></div>';
+    }else{
+      h+='<div class="implies"><p><b>If you chose this.</b> '+esc(q.opts[i].n)+'</p><details class="all"><summary>See what the other choices lead to</summary><ul>'+q.opts.map(function(o,j){return j===i?"":'<li><b>'+esc(o.t)+'</b> '+esc(o.n)+'</li>'}).join("")+'</ul></details></div>';
+    }
+  }
+  return h+'</fieldset>';
+}
+function quickSummary(p){
+  var ids=QUICK[p]||[];var ans=ids.filter(mcAnswered);
+  var h='<div class="panel"><h3>Your quick pass, read back</h3>';
+  if(!ans.length){return h+'<p>Answer the questions above and a short reading appears here.</p></div>'}
+  h+='<p>You answered '+ans.length+' of '+ids.length+' questions.</p>';
+  var checks=ans.filter(function(id){return MCQ[id].kind==="check"});
+  if(checks.length){var right=checks.filter(function(id){return Number(V("mc."+id))===MCQ[id].right}).length;
+    h+='<p>On the knowledge checks you were right on '+right+' of '+checks.length+'. Each one is explained above, and a missed one shows where a group could look next. These checks do not grade you.</p>'}
+  var sc=ans.filter(function(id){return MCQ[id].kind==="scenario"});
+  if(sc.length){h+='<p>In the situations you chose: '+sc.map(function(id){return "“"+esc(MCQ[id].opts[Number(V("mc."+id))].t)+"”"}).join(" and ")+'. You could say a choice aloud to someone and ask what they would choose.</p>'}
+  if(p==="map"){var g=gaps(),st=strengths();
+    if(g.length)h+='<p>You use these often and feel unsure about them, or could not yet explain them to '+esc(child())+': '+g.map(function(t){return esc(t.t)}).join(", ")+'.</p>';
+    if(st.length)h+='<p>You could already explain: '+st.map(function(t){return esc(t.t)}).join(", ")+'.</p>'}
+  return h+'</div>';
+}
+function mapSummary(){
+  var n=picked().length;var h='<div class="panel"><h3>Your map, read back</h3>';
+  if(!n){return h+'<p>Choose some tools above and rate them. A reading of your map appears here.</p></div>'}
+  var g=gaps(),st=strengths();
+  h+='<p>You chose '+n+' tools.</p>';
+  if(g.length)h+='<p>You use these often and feel unsure about them, or could not yet explain them to '+esc(child())+': '+g.map(function(t){return esc(t.t)}).join(", ")+'.</p>';
+  else h+='<p>No tool you chose is both heavily used and uncertain for you so far.</p>';
+  if(st.length)h+='<p>You could already explain: '+st.map(function(t){return esc(t.t)}).join(", ")+'.</p>';
+  return h+'</div>';
+}
+function scopeBlock(){
+  var sel=(V("concerns")||"").split(",").filter(Boolean);if(!sel.length)return "";
+  var h='<div class="stack" style="gap:1.2rem"><h3>Is each concern mostly about a tool, a company or a rule?</h3>';
+  sel.forEach(function(id){var c=CONCERNS.filter(function(x){return x.id===id})[0];if(!c)return;var s=V("cs."+id);
+    h+='<div class="stack"><b>'+esc(c.t)+'</b>'+chipRow("cs."+id,SCOPES,s);
+    if(s==="0")h+='<p class="note" style="margin:0">A tool concern can often be tested in a group by trying the tool together.</p>';
+    if(s==="1")h+='<p class="note" style="margin:0">A company concern raises questions about ownership, money and who answers to whom.</p>';
+    if(s==="2")h+='<p class="note" style="margin:0">A rule concern points to law and school policy. Literacy does not replace regulation, and it helps people ask for it.</p>';
+    if(s==="3")h+='<p class="note" style="margin:0">Not sure is a fair answer. What would help you decide?</p>';
+    h+='</div>'});
+  return h+'</div>';
+}
+function deepCta(p){
+  var r=route();var i=r.indexOf(p);var nxt=r[i+1];
+  if(deepOpen(p))return '<div class="deepcta"><p>You are in the deeper pass. The bands below hold your writing, and the rail names each one.</p></div>';
+  return '<div class="deepcta"><h3>Go deeper?</h3><p>The quick pass used choices only. The deeper pass asks you to write, then labels and questions your own writing. It takes more time and more text.</p><div class="btnrow"><button type="button" class="btn beat-write" data-deep="'+p+'">Go deeper: write about it</button>'+(nxt?'<button type="button" class="btn ghost" data-go="'+nxt+'">Skip to the next part</button>':'')+'</div></div>';
+}
+var NUMW=["zero","one","two","three","four","five","six","seven"];
+function qtitle(p){var n=(QUICK[p]||[]).length;if(p==="map")return "Choose your tools, then answer "+NUMW[n]+" questions";if(p==="concerns")return "Choose up to three concerns";return "Answer "+NUMW[n]+" questions, and see what they suggest"}
+var QCIRCLE={notice:"People answer alone, then compare choices in pairs without explaining them.",map:"People choose and rate their tools alone, then compare one tool with a neighbour.",ask:"The group answers the checks quietly, then takes the chatbot situation as a show of hands.",talk:"The group takes the situation as a show of hands, and one person explains a choice they did not make.",concerns:"Each person chooses up to three, and the group notices which ones the room shares."};
+function quickBody(p){
+  var b='';
+  if(p==="map"){b+=B["map/pick"]().body+B["map/rate"]().body;b+='<div class="stack" style="gap:2rem">'+QUICK.map.map(mcHtml).join("")+'</div>'+mapSummary()}
+  else if(p==="concerns"){b+=B["concerns/pick"]().body+scopeBlock()}
+  else{b+='<div class="stack" style="gap:2rem">'+QUICK[p].map(mcHtml).join("")+'</div>'+quickSummary(p)}
+  return b+deepCta(p);
+}
+B["concerns/ask"]=function(){
+  var sel=(V("concerns")||"").split(",").filter(Boolean);var b;
+  if(!sel.length){b=lockPanel("Choose a concern in the quick pass first.","concerns/quick","Go to the quick pass")}
+  else{b='<div class="stack" style="gap:1.4rem">';
+    sel.forEach(function(id){var c=CONCERNS.filter(function(x){return x.id===id})[0];if(!c)return;
+      b+='<div class="field"><label class="q" for="ca.'+id+'">What would you want your school, association or group to do about '+esc(c.t.toLowerCase())+'?</label>'+paper("ca."+id,"ask",{short:true,label:"What you would want done about "+c.t})+'</div>'});
+    b+='</div>'+whoField("concerns","Who could you take these to?");}
+  return {beat:"ask",title:"What would you want done?",body:b,circle:"People say whether each concern belongs to a tool, a company or a rule, and listen for disagreement."};
+};
+function sessionBody(){return '<div class="sessions">'+CIRCLE.map(function(x){return '<div class="sess" style="--c:'+x.c+'"><div class="t">'+esc(x.t)+'</div><h3>'+esc(x.h)+'</h3><p>'+esc(x.p)+'</p>'+(x.say?'<p class="note" style="margin-top:.5rem">'+esc(x.say)+'</p>':'')+'</div>'}).join("")+'</div>'}
+function planBody(){
+  var b='<div class="panel ask"><h3>Five steps from here</h3><ol class="steps">'+FIVE.map(function(x,i){return '<li><b class="n">'+(i+1)+'</b><div><b>'+esc(x[0])+'.</b> '+esc(x[1])+'</div></li>'}).join("")+'</ol></div>';
+  if(isTeacher()){
+    var lens=[45,60,90];var cur=Number(V("run.len")||60);
+    b+='<section class="fac"><h3><span>Run sheet builder</span></h3><div class="field"><label for="run.len" class="lbl">Session length</label><select id="run.len" data-run="len">'+lens.map(function(n){return '<option value="'+n+'"'+(n===cur?" selected":"")+'>'+n+' minutes</option>'}).join("")+'</select></div><div class="stack"><span class="lbl">Parts to include</span>'+["notice","map","ask","talk","concerns"].map(function(p){return tickBox("run.in."+p,PARTS[p].t,V("run.no."+p)!=="1")}).join("")+'</div><div class="tablewrap"><table class="run"><tbody>'+runSheet().map(function(r){return '<tr><td>'+fmt(r.at)+'</td><td>'+esc(r.name)+'</td><td>'+r.min+' min</td></tr>'}).join("")+'</tbody></table></div><div><button type="button" class="btn small" id="copy-run">Copy run sheet</button> <span class="note" id="run-msg" role="status"></span></div></section>';
+  }else{b+='<p class="note">Switch on Teacher view in the header to build a timed run sheet for a session.</p>'}
+  return b;
+}
+function bandData(p,key){
+  var d={beat:"write",label:"",title:"",body:"",circle:"",fac:p+"/"+key};
+  if(key==="quick"){d.beat="quick";d.label="Quick pass";d.title=qtitle(p);d.body=quickBody(p);d.circle=QCIRCLE[p];return d}
+  if(p==="circle"){
+    d.label=BANDS[key].name;d.beat=BANDS[key].beat;
+    if(key==="session"){setV("seen.circle","1");d.title="What happens in ninety minutes?";d.body=sessionBody();d.circle="This is the circle. The facilitator speaks at the start of each step and then steps back."}
+    if(key==="try"){d.title="What would you do as the facilitator?";d.body=mcHtml("c1");d.circle="The facilitator takes this as a show of hands, then asks one person to explain a choice they did not make."}
+    if(key==="plan"){d.title="Where does it go from here?";d.body=planBody();d.fac="circle/plan"}
+    if(key==="ask"){d.title="Which step would help you most?";d.body='<div><label class="q" for="circle.step">Which step would make the biggest difference for you, and why?</label>'+paper("circle.step","ask",{short:true,label:"The step that would help most"})+'</div>';d.circle="Each person writes one sentence, and the facilitator asks who would like to share."}
+    return d;
+  }
+  if(p==="mine"){
+    d.label=BANDS[key].name;d.beat=BANDS[key].beat;
+    if(key==="one"){d.title="What is one small thing you will try this week?";d.body=paper("mine.one","write",{short:true,label:"One thing to try this week"})+whoField("mine","Who will you take it to?");d.circle="Each person writes one thing to try before the next session. Nobody collects the pages."}
+    if(key==="page"){d.fac="mine/page";d.title="What do you take away?";d.body='<div class="stack"><pre class="copybox" id="mine-text">'+esc(mineText())+'</pre><div class="btnrow"><button type="button" class="btn small" id="copy-mine">Copy my page</button><button type="button" class="btn small ghost" id="clear-1">Clear everything</button><button type="button" class="btn small" id="clear-2" hidden>Yes, clear it all</button></div><span class="note" id="mine-msg" role="status"></span></div>'}
+    return d;
+  }
+  var f=B[p+"/"+key]();
+  d.beat=BANDS[key].beat;d.label=BANDS[key].name;d.title=f.title;d.body=f.body;d.circle=f.circle||"";
+  return d;
+}
+function innerBand(p,key){
+  var d=bandData(p,key);
+  return '<div class="bhead"><span class="blabel">'+esc(d.label)+'</span><h2>'+esc(d.title)+'</h2></div>'+facPanel(d.fac)+d.body+(d.circle?circleLine(d.circle):"");
+}
+function bandHtml(p,key){var beat=bandData(p,key).beat;return '<section class="band b-'+beat+'" id="band-'+key+'" data-part="'+p+'" data-key="'+key+'">'+innerBand(p,key)+'</section>'}
+function allKeys(p){var d=PAGES[p];return d.bands?d.bands.slice():["quick"].concat(d.deep)}
+function shownKeys(p){var d=PAGES[p];return d.bands?d.bands.slice():(deepOpen(p)?["quick"].concat(d.deep):["quick"])}
+function quickDesc(p){var n=(QUICK[p]||[]).length;if(p==="map")return "Pick tools, rate them, and answer "+n+" questions";if(p==="concerns")return "Pick up to three concerns";return n+" choice questions and a reading of your answers"}
+function railItems(p){
+  var open=deepOpen(p);var d=PAGES[p];
+  return allKeys(p).map(function(k){
+    var req=!d.bands&&k!=="quick"&&!open;
+    var desc=k==="quick"?quickDesc(p):(DESC_OVERRIDE[p+"/"+k]||BANDS[k].desc);
+    return {key:k,name:BANDS[k].name,desc:desc,req:req,beat:BANDS[k].beat};
+  });
+}
+function pageHtml(sc){
+  if(sc==="welcome"){var d=welcome();var first=route()[0];return '<h1>'+esc(d.title)+'</h1>'+d.body+'<div class="btnrow"><button type="button" class="btn beat-write" data-go="'+first+'">Begin</button><button type="button" class="btn ghost" data-menu="1">Show all the parts</button></div>'}
+  var r=route();var i=r.indexOf(sc);var h='<div class="pagehead"><span class="kindtag" style="color:var(--muted)">Part '+(i+1)+' of '+r.length+'</span><h1>'+esc(PARTS[sc].t)+'</h1><p class="lede" style="margin:0">'+esc(INTRO[sc])+'</p></div>';
+  shownKeys(sc).forEach(function(k){h+=bandHtml(sc,k)});
+  var prev=i>0?r[i-1]:"welcome",nxt=r[i+1];
+  h+='<div class="partnav"><button type="button" class="btn ghost" data-go="'+prev+'">'+(prev==="welcome"?"Back to the start":"Previous: "+esc(PARTS[prev].t))+'</button>'+(nxt?'<button type="button" class="btn beat-write" data-go="'+nxt+'">Next: '+esc(PARTS[nxt].t)+'</button>':'')+'</div>';
+  return h;
+}
+var screenEl,whereEl,menuEl,curBand="quick";
+function fillFields(){
+  screenEl.querySelectorAll("[data-k]").forEach(function(el){
+    var k=el.dataset.k;
+    if(el.type==="checkbox"){el.checked=k.indexOf("run.in.")===0?V("run.no."+k.slice(7))!=="1":V(k)==="1"}
+    else if(el.value!==V(k)){el.value=V(k)}
+  });
+  updateCounts();
+}
+function updateCounts(){
+  screenEl.querySelectorAll("textarea[data-k]").forEach(function(t){
+    var c=document.getElementById("count-"+t.id.replace(/\./g,"-"));if(!c)return;
+    var n=t.value.trim().length;c.textContent=n?n+" characters":"";
+  });
+}
+function renderTop(){
+  var sc=S.screen;var lt=document.getElementById("lefttxt");
+  if(sc==="welcome"){lt.textContent="Literacy Starts With Me";return}
+  var r=route();lt.textContent="Part "+(r.indexOf(sc)+1)+" of "+r.length;
+}
+function renderMenu(){
+  var r=route();var next=null;for(var i=0;i<r.length;i++){if(!done(r[i])){next=r[i];break}}
+  menuEl.innerHTML='<ul><li><button type="button" data-go="welcome"><span>Start</span></button></li>'+r.map(function(p){var m=done(p)?"Done":(p===next?"Suggested next":"");return '<li><button type="button" data-go="'+p+'"><span>'+esc(PARTS[p].t)+'</span><span class="mark">'+m+'</span></button></li>'}).join("")+'</ul>';
+}
+function renderRail(){
+  var sc=S.screen;var rail=document.getElementById("rail"),bar=document.getElementById("railbar");
+  if(sc==="welcome"){rail.innerHTML="";bar.innerHTML="";return}
+  var items=railItems(sc);
+  if(!items.some(function(x){return x.key===curBand}))curBand=items[0].key;
+  var colour=function(b){return b==="quick"?"var(--blue)":"var(--"+b+")"};
+  rail.innerHTML='<div class="rt">In this part</div>'+items.map(function(x){return '<button type="button" data-rail="'+x.key+'" style="--c:'+colour(x.beat)+'" class="'+(x.key===curBand?"cur ":"")+(x.req?"req":"")+'"><span>'+esc(x.name)+(x.req?' (on request)':'')+'</span><small>'+esc(x.desc)+'</small></button>'}).join("");
+  var cur=items.filter(function(x){return x.key===curBand})[0];
+  bar.innerHTML='<span class="now"><b>'+esc(cur.name)+(cur.req?' (on request)':'')+'</b><span>'+esc(cur.desc)+'</span></span><span class="dots">'+items.map(function(x){return '<button type="button" class="rdot '+(x.key===curBand?"cur ":"")+(x.req?"req":"")+'" data-rail="'+x.key+'" style="--c:'+colour(x.beat)+'" aria-label="'+esc(x.name)+': '+esc(x.desc)+'"><i></i></button>'}).join("")+'</span>';
+}
+function focusSpec(){
+  var a=document.activeElement;if(!a||a===document.body)return null;
+  if(a.id)return "#"+a.id.replace(/\./g,"\\.");
+  if(a.dataset&&a.dataset.tag)return '[data-tag="'+a.dataset.tag+'"]';
+  return null;
+}
+function render(opts){
+  opts=opts||{};
+  var sc=S.screen;if(sc!=="welcome"&&!PARTS[sc])sc=S.screen="welcome";
+  var y=window.scrollY;var spec=opts.keepFocus?focusSpec():null;
+  screenEl.innerHTML=pageHtml(sc);
+  renderTop();renderMenu();renderRail();fillFields();
+  if(!opts.top)window.scrollTo(0,y);
+  if(spec){var n=document.querySelector(spec);if(n&&n.focus){try{n.focus({preventScroll:true})}catch(e){}}}
+  updateCurrent();
+}
+function refreshBands(){
+  var sc=S.screen;if(sc==="welcome")return;
+  var act=document.activeElement;
+  screenEl.querySelectorAll(".band").forEach(function(b){
+    if(act&&b.contains(act))return;
+    b.innerHTML=innerBand(b.dataset.part,b.dataset.key);
+  });
+  fillFields();
+}
+function go(sc){
+  S.screen=sc;save();menuEl.hidden=true;document.getElementById("menu-btn").setAttribute("aria-expanded","false");
+  curBand="quick";render({top:true});window.scrollTo(0,0);
+}
+function scrollToBand(key){var el=document.getElementById("band-"+key);if(el)el.scrollIntoView({behavior:"smooth",block:"start"})}
+function updateCurrent(){
+  var bands=screenEl.querySelectorAll(".band");if(!bands.length)return;
+  var cur=bands[0].dataset.key;
+  bands.forEach(function(b){if(b.getBoundingClientRect().top<=160)cur=b.dataset.key});
+  if(cur!==curBand){curBand=cur;renderRail()}
+}
+function copyText(txt,msgEl,selEl){
+  function fb(){if(selEl){var r=document.createRange();r.selectNodeContents(selEl);var s=window.getSelection();s.removeAllRanges();s.addRange(r)}msgEl.textContent="The text is selected. Copy it with your keyboard."}
+  try{navigator.clipboard.writeText(txt).then(function(){msgEl.textContent="Copied."},fb)}catch(e){fb()}
+}
+function init(){
+  load();
+  screenEl=document.getElementById("screen");menuEl=document.getElementById("menu");
+  var tb=document.getElementById("teacher-btn");
+  function paintTeacher(){tb.setAttribute("aria-pressed",String(!!S.teacher))}
+  tb.addEventListener("click",function(){S.teacher=!S.teacher;save();paintTeacher();render({keepFocus:true})});
+  document.getElementById("menu-btn").addEventListener("click",function(){menuEl.hidden=!menuEl.hidden;this.setAttribute("aria-expanded",String(!menuEl.hidden))});
+  var ticking=false;
+  window.addEventListener("scroll",function(){if(!ticking){ticking=true;requestAnimationFrame(function(){ticking=false;updateCurrent()})}},{passive:true});
+  document.body.addEventListener("click",function(e){
+    var t=e.target.closest("[data-go],[data-role],[data-chip],[data-tool],[data-concern],[data-start],[data-askabout],[data-band],[data-deep],[data-rail],[data-menu],#copy-mine,#copy-run,#clear-1,#clear-2");if(!t)return;
+    if(t.dataset.go){go(t.dataset.go);return}
+    if(t.dataset.menu){menuEl.hidden=false;document.getElementById("menu-btn").setAttribute("aria-expanded","true");window.scrollTo(0,0);return}
+    if(t.dataset.role){var i=S.roles.indexOf(t.dataset.role);if(i>-1)S.roles.splice(i,1);else{S.roles.push(t.dataset.role);if(t.dataset.role==="tadults"&&S.teacher===undefined){S.teacher=true;paintTeacher()}}save();render({keepFocus:true});return}
+    if(t.dataset.chip){var k=t.dataset.chip;var val=t.dataset.val;
+      if(k==="want"){S.want=S.want===WANTS[val].id?"":WANTS[val].id;if(S.want==="group"&&S.teacher===undefined){S.teacher=true;paintTeacher()}save();render();return}
+      if(k==="know"){S.know=S.know===KNOW[val].id?"":KNOW[val].id;save();render();return}
+      setV(k,V(k)===val?"":val);render();return}
+    if(t.dataset.tool){var sel=picked();var i2=sel.indexOf(t.dataset.tool);if(i2>-1)sel.splice(i2,1);else sel.push(t.dataset.tool);setV("map.picked",sel.join(","));render();return}
+    if(t.dataset.concern){var s2=(V("concerns")||"").split(",").filter(Boolean);var j=s2.indexOf(t.dataset.concern);if(j>-1)s2.splice(j,1);else if(s2.length<3)s2.push(t.dataset.concern);setV("concerns",s2.join(","));render();return}
+    if(t.dataset.start){var id=t.dataset.start;var txt=STARTERS[id][Number(t.dataset.i)];var cur=V(id);setV(id,cur?(cur.replace(/\s+$/,"")+" "+txt):txt);render();var ta=document.getElementById(id);if(ta){ta.focus();ta.setSelectionRange(ta.value.length,ta.value.length)}return}
+    if(t.dataset.askabout){setV("ask.tool",t.dataset.askabout);setV("deep.ask","1");go("ask");setTimeout(function(){scrollToBand("write")},60);return}
+    if(t.dataset.deep){setV("deep."+t.dataset.deep,"1");render();var d=PAGES[t.dataset.deep].deep[0];scrollToBand(d);return}
+    if(t.dataset.band){var pk=t.dataset.band.split("/");if(pk[1]!=="quick"&&!deepOpen(pk[0])){setV("deep."+pk[0],"1");render()}scrollToBand(pk[1]);return}
+    if(t.dataset.rail){var p=S.screen;if(t.dataset.rail!=="quick"&&!PAGES[p].bands&&!deepOpen(p)){setV("deep."+p,"1");render()}scrollToBand(t.dataset.rail);return}
+    if(t.id==="copy-mine"){copyText(mineText(),document.getElementById("mine-msg"),document.getElementById("mine-text"));return}
+    if(t.id==="copy-run"){copyText(runText(),document.getElementById("run-msg"),null);return}
+    if(t.id==="clear-1"){document.getElementById("clear-2").hidden=false;t.hidden=true;return}
+    if(t.id==="clear-2"){S={V:{},roles:[],want:"",know:"",teacher:undefined,screen:"welcome"};save();location.reload();return}
+  });
+  var timer=null;
+  document.body.addEventListener("input",function(e){
+    var el=e.target;if(!el.dataset||!el.dataset.k)return;
+    if(el.type==="checkbox")return;
+    setV(el.dataset.k,el.value);
+    if(el.tagName==="TEXTAREA")updateCounts();
+    clearTimeout(timer);timer=setTimeout(function(){refreshBands();renderMenu()},400);
+  });
+  document.body.addEventListener("change",function(e){
+    var el=e.target;
+    if(el.dataset.mc){setV("mc."+el.dataset.mc,el.value);render({keepFocus:true});return}
+    if(el.dataset.tag!==undefined){setV("tag."+el.dataset.tag,el.value);render({keepFocus:true});return}
+    if(el.dataset.toolSelect){setV("ask.tool",el.value);render({keepFocus:true});return}
+    if(el.dataset.run==="len"){setV("run.len",el.value);render({keepFocus:true});return}
+    if(el.type==="checkbox"&&el.dataset.k){
+      var k=el.dataset.k;
+      if(k.indexOf("run.in.")===0){setV("run.no."+k.slice(7),el.checked?"":"1")}else{setV(k,el.checked?"1":"")}
+      render({keepFocus:true});
+    }
+  });
+  paintTeacher();
+  render({top:true});
+}
+init();
+})();
+</script>
+
+</body></html>

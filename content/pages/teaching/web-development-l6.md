@@ -5,9 +5,55 @@ summary: Web Development 6N1277. The newest week is at the top.
 up: teaching
 order: 2
 ---
+## Tuesday December 15th:
+
+UPDATE: Due Date on webiste assignment extended to January 9th!
+
+OPTIONAL: Feel free to come in for feedback on your website, otherwise you are welcome to just work on that at home and submit.
+
+NOTE: you are also welcome to book time with me during the Assessment week to go through your website assignment if you would like some help or feedback.
+
+## Tuesday December 8th
+
+Looking at Frameworks:
+
+Task: Pick one or more of the following frameworks and see if you can find the following:
+
+1. How to set up or connect to a server
+2. How to set up and create a webpage
+3. How to connect the server to the webpage
+
+The idea here is NOT to just dive into the first tutorial, have a look at the documentation and examples that the framework itself offers, what do you think the differences are between them:
+
+Frameworks and languages to look at:
+
+1. Typescript
+2. Bun
+3. Vanilla CSS
+4. React
+5. Vue.js
+6. Next.js
+7. Angular
+8. Three.js
+9. Motioncanvas
+
+See if you can categorize these together and see how they are different or similar: are there projects that combine more than one of the above?
+
+After that we can spend some time reviewing our websites if anyone has any questions or concerns.
+
+## Tuesday December 1st
+
+Optional Class to work on submission of Wordpress walkthrough
+
+## Tuesday November 24th
+
+Going through the server side of things and working on our two assessments (which have now been finalized).
+
+Have a look at moodle for more!
+
 ## Tuesday November 17th
 
-Over the next few months we look at how the web got to where it is, told three ways. The first history watches from the browser: HTML, CSS and scripts. The second watches from behind the page: the servers that answer and the databases that remember. The third watches from underneath: the networks and protocols that carry everything. Each history comes as slides, as notes you can read on their own, and as a page that rebuilds itself in the look of each era as you scroll. Everything is gathered on one page: [Three histories of the web](https://deweydex.github.io/E2E/history/), which also has [every date from all three on one timeline](https://deweydex.github.io/E2E/history/timeline.html).
+Over the next few months we look at how the web got to where it is, told three ways. The first history watches from the browser: HTML, CSS and scripts. The second history describes what is behind the page: the servers that answer and the databases that remember. The third history describes what is underneath the page: the networks and protocols that carry everything. Each history comes as slides, as notes you can read on their own, and as a page that rebuilds itself in the look of each era as you scroll. Everything is gathered on one page: [Three histories of the web](https://deweydex.github.io/E2E/history/), which also has [every date from all three on one timeline](https://deweydex.github.io/E2E/history/timeline.html).
 
 ### **Please have a look at the front end web stuff for next week!**
 
@@ -85,9 +131,9 @@ Start with the first group and keep going as far as you can. You do not need to 
 Continuing with Wordpress:
 
 - Last week we created a basic site plan:
-- Content
-- Visuals
-- Structure
+    - Content
+    - Visuals
+    - Structure
 - Try implementing that plan in wordpress… then can we do a similar site in Carrd
 
 A few questions for us to reflect upon today:
@@ -117,7 +163,7 @@ Comparison to Code:
 Other Stuff we talked about today will be posted by Wednesday!
 
 :::callout{type="info"}
-Click to Download: [Portfolio_planning_template.docx](downloads/teaching/web-development-l6/portfolio_planning_template.docx)
+Click to Download: [Portfolio planning template](downloads/teaching/web-development-l6/portfolio_planning_template.docx)
 :::
 
 ## Tuesday September 29th
