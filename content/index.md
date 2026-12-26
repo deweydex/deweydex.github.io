@@ -14,6 +14,10 @@ Each of these began as something I needed for a class and could not find. Every 
 
 [dewlab](https://deweydex.github.io/dewlab) is where my students learn programming, mathematics, databases and web development. I wanted them to work through a module without downloading anything or juggling files. It is also an experiment in how to write technical content in a humanistic way, inspired by John Dewey's idea that people learn by doing something and then reflecting on it. Each lesson puts an explanation beside code that runs on the page. [dewsharp](https://deweydex.github.io/dewsharp) does the same for C#. ([Code on GitHub](https://github.com/deweydex/dewlab))
 
+### dewcode
+
+[dewcode](https://deweydex.github.io/dewcode/) is a notebook for learning to program. Students write Python, SQL, JavaScript or a small web page in cells, run each one and see what it gives underneath, with their own notes in between. There is nothing to install and no account to make, and the work stays on the student's own computer. Notebooks open and save as Jupyter files, so work can move to Jupyter, Colab or VS Code and back. It is still being built. ([Code on GitHub](https://github.com/deweydex/dewcode))
+
 ### dewmath
 
 [dewmath](https://deweydex.github.io/dewmath) is a diagnostic maths test for the start of a class. It shows where the gaps are, and it also helps me judge whether a learner's language level means they need extra support, because a wrong answer can come from the mathematics or from the wording. A student can answer "I don't know" or "I don't understand" and say how confident they are, and the class report shows which misunderstandings are common. ([Code on GitHub](https://github.com/deweydex/dewmath))
