@@ -5,7 +5,7 @@ summary: Educator, researcher and AI pedagogy specialist, teaching computer scie
 parent: top
 parent_title: Home
 ---
-[jsaaron@jsaaron.com](mailto:jsaaron@jsaaron.com) · [github.com/deweydex](https://github.com/deweydex) · he/they
+<jsaaron@jsaaron.com> · [github.com/deweydex](https://github.com/deweydex) · he/they
 
 ## Profile
 
@@ -130,7 +130,7 @@ These open-source teaching platforms are public at [github.com/deweydex](https:/
 
 **“The Grownups Must Be Crazy”** · Talk on AI literacy for a primary school parent association *October 2026*
 
-- Gave a 30-minute talk, with a printed four-page workbook, arguing that AI literacy for children starts with the adults around them
+- Gave a talk with a printed four-page workbook arguing that AI literacy for children starts with the adults around them
 
 **“What We Say About Ourselves”** · Paper on AI literacy and adults' subject identities *Submitted 2026*
 
