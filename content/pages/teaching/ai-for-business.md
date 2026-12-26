@@ -5,6 +5,20 @@ summary: Three machine learning applications, and how to sort fact from fiction 
 up: teaching
 order: 6
 ---
+## Thinking Through our First Prompts:
+
+We are attempting to *introduce* Procedural Friction to our prompting over the coming weeks!
+
+Context: “what would a random human need to know, need to be able to do to be able to accomplish your task”, this can take the form of websites (links), documents, spreadsheets, code, connections to other accounts, emails etc.
+
+Tone: how you would like the LLM to respond to you. Also, this is about how (with what tone: formal, friendly, snarky, funny, ad-speak, “professional”, “casual”, “as though you were a doctor giving information to a patient who is not very medically literate”) you would like the LLM to complete your task
+
+Format: this is the format (meaning everything from using bullet points and emoji, to a word doc, to modifying an existing template) that you would like your answer to be in.
+
+Goal: concretely what you want to achieve—not what you want to do, and not what you think needs to happen, and not anything about what you like. Concretely is partially addressed by the other three categories above! (Format, tone, context…) but also might be something measureable (a document that summarizes the following…) or something physical (an image that represents something specific).
+
+## I will update this this week! Sorry about that!
+
 ## Week 1 & 2
 
 ### My Email: [joshuaaaron@dcfe.ie](mailto:joshuaaaron@dcfe.ie)

@@ -5,6 +5,32 @@ summary: For Forensics, Criminology and Psychology. The newest week is at the to
 up: teaching
 order: 5
 ---
+## Briefs (Also On Moodle)
+
+::file{title="news media brief 2" path="downloads/teaching/research-and-study-skills/news_media_brief_2.docx"}
+
+## Guides and Tools:
+
+::file{title="News Media sustainability investigation worksheet 3" path="downloads/teaching/research-and-study-skills/news_media_sustainability_investigation_worksheet_3.docx"}
+
+::file{title="news media guide 4" path="downloads/teaching/research-and-study-skills/news_media_guide_4.docx"}
+
+## December 10
+
+Today we will discuss researching articles and finding ones that relate to your chosen claims: the goal is that we begin to understand where citations occur in a paper, how we can follow them, sometimes to real research papers, and hopefully how we see that the claim is connected to factual (or at least well sourced) information.
+
+For this it might be helpful to use the following sheet which we will use both today and in January to help us with our drafts:
+
+::file{title="News Media sustainability investigation worksheet 3" path="downloads/teaching/research-and-study-skills/news_media_sustainability_investigation_worksheet_3.docx"}
+
+::file{title="news media brief 2" path="downloads/teaching/research-and-study-skills/news_media_brief_2.docx"}
+
+::file{title="news media guide 4" path="downloads/teaching/research-and-study-skills/news_media_guide_4.docx"}
+
+## December 3
+
+Today we went through our world in data and selected two datasets based on two claims that we chose. Next week we will discuss our claims and the process of finding articles that support or refute them.
+
 ## November 26
 
 For Next Week:
@@ -12,11 +38,9 @@ For Next Week:
 1. Please select at least 2 claims form the brief that you find interesting and engaging and find corresponding pages on [https://ourworldindata.org](https://ourworldindata.org) to ground your claims
 2. Have a read through of the Breakdown and Guide below, fill in whatever parts of the breakdown you find useful
 
-::file{title="news media brief" path="downloads/teaching/research-and-study-skills/news_media_brief.docx"}
+**New version of brief at the top (minimal changes based on our discussion—just lengthened the presentation so folks weren’t worried about going over the time).**
 
 ::file{title="Breaking Down a Brief" path="downloads/teaching/research-and-study-skills/breaking-down-a-brief.docx"}
-
-::file{title="news media guide" path="downloads/teaching/research-and-study-skills/news_media_guide.docx"}
 
 ## November 19
 
@@ -81,25 +105,25 @@ Let’s watch the introduction to this video and see if we can learn something a
 - [A resource on Primary vs. Secondary Sources](https://www.library.unsw.edu.au/using-the-library/information-resources/primary-and-secondary-sources)
 - Agglomeration, Curation, Summary: Thinking about how platforms and modern media ecosystems work
 - What types of knowledge are not easily captured in written words?
-- Feelings!
-- Music!
-- Events!
+    - Feelings!
+    - Music!
+    - Events!
 - What types of knowledge are not easily captured in images?
-- Fashion
-- Music
-- Food/Taste
-- Mood
+    - Fashion
+    - Music
+    - Food/Taste
+    - Mood
 - What types of knowledge are not easily captured in video?
-- Dreams
-- Smell
-- Taste
+    - Dreams
+    - Smell
+    - Taste
 - What types of knowledge might require presence?
-- Events
-- Contact (Feel)
-- Smell/Taste
-- Relationships are affected by presence
-- Vibe/Subjective
-- Cosiness
+    - Events
+    - Contact (Feel)
+    - Smell/Taste
+    - Relationships are affected by presence
+    - Vibe/Subjective
+    - Cosiness
 
 ### Some Sources Worth Exploring:
 
@@ -156,4 +180,3 @@ Please fill out the following form. Note, the more you type, the better I can un
 More for bookkeeping than anything, but figure you might be interested to get an overview.
 
 ::file{title="ResearchAndStudySkills5N3113 v2 May 2014" path="downloads/teaching/research-and-study-skills/researchandstudyskills5n3113-v2-may-2014.pdf"}
-

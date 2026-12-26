@@ -5,6 +5,181 @@ summary: Maths and web done differently. The newest week is at the top.
 up: teaching
 order: 3
 ---
+## Winter Break and the Rest of Our Year
+
+::file{title="The Rest of Our Year 2027 A4" path="downloads/teaching/compsci-and-ml-l5/the-rest-of-our-year-2027-a4.pdf"}
+
+::file{title="The Rest of Our Year 2027 A3" path="downloads/teaching/compsci-and-ml-l5/the-rest-of-our-year-2027-a3.pdf"}
+
+Have a fantastic winter break, everyone! You have done fantastic work this year, and it has been really great to see your progress.
+
+Let's take a moment to celebrate how far you have come. Most of you walked into class without knowing any Python and without much in the way of maths. Now you seem comfortable juggling super abstract concepts and creating real programs from start to finish.
+
+### Over the Break
+
+The one thing to look at is the series on compression and intelligence by 3Blue1Brown. I think it is best to start with the third video:
+
+1. [Part 3: This algorithm changed how I think about compression](https://www.youtube.com/watch?v=qbsb9DpdZ6s) (37 minutes)
+2. [Part 1: How to invent entropy](https://www.youtube.com/watch?v=l6DKRf-fAAM) (31 minutes)
+3. [Part 2: Cross-entropy](https://www.youtube.com/watch?v=GlYgs6v2YfU) (34 minutes)
+
+If you would like a challenge, dewlab has plenty in [Experiments and Exercises](https://deweydex.github.io/dewlab/experiments-and-exercises.html). The later sections of [Number Patterns](https://deweydex.github.io/dewlab/tutorials/experiments-with-number-patterns.html), [Slopes](https://deweydex.github.io/dewlab/tutorials/experiments-with-slopes.html) and [Coin Flips](https://deweydex.github.io/dewlab/tutorials/experiments-with-coin-flips.html) have some cool questions to explore.
+
+If you want to get ahead on object-oriented programming, [Classes and Objects](https://deweydex.github.io/dewlab/tutorials/objects-and-classes.html) is a good place to begin, and the [full series](https://deweydex.github.io/dewlab/fundamentals-of-oop.html) continues from there.
+
+For some bonus super cool material, have a look at two videos by Freya Holmér: [The Beauty of Bézier Curves](https://www.youtube.com/watch?v=aVwxzDHniEw) and [The Continuity of Splines](https://www.youtube.com/watch?v=jvPPXbo87ds).
+
+### When We Get Back
+
+We are back on Wednesday, January 6, and you have me in the afternoon. We will bring together all the things we did before the break. Here is the plan, week by week:
+
+**January**
+
+- 6–8: on Wednesday, a review of what we have done so far; on Friday, January 8, a makeup class, since we are missing Tuesday
+- 11–15: statistics and distributions, and how they relate to functions and calculus
+- 18–22: calculus in one week, and our first exam review
+- 25–29: Skills Demo 2
+
+**February**
+
+- 1–5: Markov chains, part 1, which we have already met as graphs with probabilities (closed on Monday, February 1)
+- 8–12: Markov chains, part 2, and a Web Authoring review
+- 15–19: mid-term break
+- 22–26: Skills Demo 3
+
+**March**
+
+- 1–5: gradients and learning loops
+- 8–12: learning loops, continued, and a little exam review
+- 15–19: trigonometry: learning a wave with a loop (closed on Wednesday, March 17)
+- March 22 to April 2: spring break
+
+**April**
+
+- 5–9: review, including a Web Authoring review
+- 12–16: our neural network project, a little network that can recognise digits
+- 19–23: first exam week, which we will try to keep free of exams
+- 26–30: exams, and your Web Authoring project is due by Friday, April 30
+
+I am open to other data ideas for the neural network project, if you have some by the time we get to Markov chains.
+
+If you would like a head start on neural networks, Welch Labs has two good playlists: [Neural Networks Demystified](https://www.youtube.com/playlist?list=PLiaHhY2iBX9hdHaRr6b7XevZtgZRa1PoU) (7 videos) and [Learning to See](https://www.youtube.com/playlist?list=PLiaHhY2iBX9ihLasvE8BKnS2Xg8AhY6iV) (15 videos).
+
+We have two more breaks this year. The February break runs from the 15th to the 19th, and we come back on **Monday, February 22**. The spring break runs from March 22 to April 2, and we come back on **Monday, April 5**.
+
+### Exams and the Web Authoring Project
+
+The exam weeks are the weeks of **April 19** and **April 26**. We will try to hold all three exams in the second week: Computational Methods, Maths for IT, and Fundamentals of Object-Oriented Programming (FOOP).
+
+Your Web Authoring project, which brings in work from each of your skills demos, is due by the end of exams, **Friday, April 30**.
+
+See you in January!
+
+Josh
+
+## Week of December 14th: Assessment Week
+
+In our makeup classes we went back to encoding, which took us from trees all the way to entropy.
+
+1. **Trees and binary:** How do we encode a tree? If it is a binary tree, we can describe the whole tree with one binary string, which is pretty cool!
+2. **Really big patterns:** What if the tree is really complex, but has one really big pattern in it? All of a sudden we need to encode it differently.
+3. **Zipf's law and power laws:** A few things turn up very often, and most things turn up rarely. How many bits are we using for each?
+4. **Order versus disorder:** Why are some trees really easy to encode and others really hard? We needed a way to describe that difference, and that led us to **entropy**.
+
+## Tuesday December 8th:
+
+### Warm Up:
+
+Please write the following functions in python without any external libraries or functions (except `.sorted()`):
+
+In all three cases, assume `data` is a list of numbers and the return type is `float`… *be sure to test your functions on data that might produce strange or interesting results!*
+
+```
+def mean(data): 
+# return the average of a list of numbers
+
+def median(data): 
+# return the middle value of a list of numbers (note: what do we do when we have an even number of entries?)
+
+def mode(data): 
+# return the most frequent entry in a list of numbers. (Note: What should we do if there are multiple?) 
+```
+
+### Review and Next Steps
+
+Probability vs. Statistics Review
+
+Events vs. Distribution Review
+
+Frequency, Value, and Time
+
+### Playing Around with Distributions
+
+Challenge: In pairs let’s do the following: How would you go about creating four lists of numbers that look very different when we plot their frequency but have the same mean median and mode? Hint: it might help to start with super small lists of numbers (eg. with only 3 entries) but then lets see if we can grow them to have a dozen or so entries.
+
+If you are finished faster than expected: have a look at this page on dewlab which has some nice ways of making graphs (search for *histogram)* [Statistics: averages, spread and frequency — dewlab](https://deweydex.github.io/dewlab/tutorials/making-sense-of-data.html)
+
+Below might be a good starting point for graphing your distributions
+
+```
+import matplotlib.pyplot as plt
+radii = [4, 7, 8, 5, 76, 67, 52, 42, 2, 1]
+small_enough = [r for r in radii if r <= 25]
+plt.hist(small_enough, bins=50, edgecolor="black")
+plt.axvline(mean(radii), color="red", linestyle="--", label="mean")
+plt.axvline(median(radii), color="green", linestyle=":", label="median")
+plt.xlabel("radius, in Earth radii")
+plt.ylabel("planets")
+plt.legend()
+print(len(radii) - len(small_enough), "planets larger than 25 Earth radii are left off the chart")
+```
+
+### Types of Distributions
+
+Uniform Distributions
+
+Normal Distributions
+
+Skewed Distributions
+
+Bimodal Distributions
+
+Power (Pareto) Distribution
+
+### Frequencies in Documents
+
+### Review and Reflection
+
+### **[Click on this text to go to your college email and answer the following questions:](mailto:joshuaaaron@dcfe.ie?subject=11-Week%20Maths%20Reflection&body=1.%20How%20did%20the%20first%2011%20weeks%20go%3F%0D%0A%0D%0A%0D%0A2.%20What%20went%20well%3F%20What%20did%20you%20enjoy%3F%0D%0A%0D%0A%0D%0A3.%20What%20was%20challenging%3F%20Where%20are%20you%20perhaps%20feeling%20discouraged%20or%20apprehensive%2Fnervous%3F%0D%0A%0D%0A%0D%0A4.%20What%20were%20your%20biggest%20personal%20successes%20and%20struggles%20this%20term%3F%0D%0A%0D%0A%0D%0A5.%20Let%E2%80%99s%20think%20through%20some%20things%20that%20were%20unexpected%20this%20year%3A%20what%20didn%E2%80%99t%20you%20expect%20to%20see%2C%20learn%2C%20do%2C%20or%20feel%3F%0D%0A%0D%0A%0D%0A6.%20Are%20there%20changes%20you%20would%20make%20to%20how%20we%20are%20engaging%20in%20Maths%20class%3F%20Do%20you%20have%20any%20suggestions%20for%20how%20to%20improve%20our%20classes%20together%3F%0D%0A%0D%0A%0D%0A7.%20What%20are%20three%20questions%20you%20might%20have%20or%20you%20think%20a%20colleague%20might%20have%20for%20Josh%3F%0D%0A%0D%0A)**
+
+> *How did the first 11 weeks go?*
+
+> *What went well? What did you enjoy?*
+
+> *What was challenging? Where are you perhaps feeling discouraged or apprehensive/nervous?*
+
+> *What were your biggest personal successes and struggles this term?*
+
+> *Let’s think through some things that were unexpected this year: what didn’t you expect to see, learn, do, or feel?*
+
+> *Are there changes you would make to how we are engaging in Maths class? Do you have any suggestions for how to imrove our classes together?*
+
+> *What are three questions you might have or you think a colleage might have for Josh?*
+
+## Friday November 4th:
+
+Probability vs. Statistics
+
+Events vs. Distributions
+
+Philosophical Ideas: Infinity and language…
+
+> A thousand monkeys on a thousand keyboards will **eventually** produce the completed work of Shakespeare
+
+Long Tail and Distributions over Language
+
+Highly improbable **specific** events/outcomes: improbable things happen all the time!
+
 ## Monday November 30th:
 
 Skills Demo in maths and programming from Monday through Wednesday! Please go to Terry’s Moodle to download and upload your assignment Each day!
@@ -253,8 +428,8 @@ places to look at that cover what we have discussed this week:
 
 - 3Blue1Brown:
 - Dewlab Links:
-- [The Zen of Slashes and Surds — dewlab](https://deweydex.github.io/dewlab/zen-of-slashes-and-surds.html)
-- [Functions and their graphs — dewlab](https://deweydex.github.io/dewlab/tutorials/drawing-functions.html)
+    - [The Zen of Slashes and Surds — dewlab](https://deweydex.github.io/dewlab/zen-of-slashes-and-surds.html)
+    - [Functions and their graphs — dewlab](https://deweydex.github.io/dewlab/tutorials/drawing-functions.html)
 - Khan Academy:[Math: Essentials | Math | Khan Academy](https://www.khanacademy.org/math/math-essentials)
 
 ## Wednesday September 30th
@@ -302,10 +477,10 @@ Diagnostic in Room 17! No need to prepare and no need for a calculator—pen or 
 - **Wednesday:** Figuring out what you are currently struggling with and what you know deeply
 - Introduction to Khan Academy (for more practice and filling gaps in your understanding) After you complete your assessment:  When you have done this, please let me know and we can discuss your maths needs and goals as well as where we can go from here.
 - **Friday**: Josh waxes rhapsodic (says pretty words) about:
-- Objects
-- Functions and operations
-- Tuples, Lists, Matrices (Numbers in Lines and Boxes)
-- Composition and Types of Functions and Representations (Recursion, Probability, Distributions)
+    - Objects
+    - Functions and operations
+    - Tuples, Lists, Matrices (Numbers in Lines and Boxes)
+    - Composition and Types of Functions and Representations (Recursion, Probability, Distributions)
 
 ### Mathematical Challenges: (for fun)
 

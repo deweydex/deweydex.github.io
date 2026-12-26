@@ -5,6 +5,30 @@ summary: Our page for Database Methods and Web Authoring. The newest week is at 
 up: teaching
 order: 1
 ---
+## Winter Break
+
+Have a lovely winter break, everyone! You have done fantastic work this year, and it has been a real pleasure to see your progress.
+
+### Moodle Is Staying Open Until January 6
+
+I made a mistake with the Moodle submission, so some of you may not have had a chance to hand in your work. The submission will now stay open until the end of the break, **Wednesday, January 6**.
+
+If you have any questions or concerns at all, about your documentation or anything else, feel free to send me an email at [joshuaaaron@dcfe.ie](mailto:joshuaaaron@dcfe.ie). I will probably be responsive for most of the break, but don't count on it!
+
+### Our First Class Back
+
+Ours is the first class on Wednesday morning, January 6. We will review your work together, which should be exciting, and then start our adventure into how databases work with Python. I look forward to seeing you there!
+
+### Looking Ahead
+
+Your integrated Web Authoring and Database project will be due by the end of exams, **Friday, April 30**.
+
+Josh
+
+## December 9
+
+Today we will walk through the stuff we have learned so far in both web authoring and database methods before we get into the weeds of our SQL assignment.
+
 ## December 2
 
 Today we practise SQL for the in-class assessment on December 9. The following file holds three practice pages at three levels. Each page opens in your browser:
@@ -32,7 +56,7 @@ Start with the page that feels slightly hard. If it goes smoothly, move up a lev
 
 The SQL Reference on the right of each page shows the syntax you need.
 
-We will also review the Web Authoring assessment today. This is the basic portfolio site, worth 30% of the module, and the brief is [WA_Assignment_Portfolio_2627.docx](downloads/teaching/l5-computer-science/wa_assignment_portfolio_2627.docx). It is due December 22nd at 11:59pm. Your starting point is the [portfolio_wad](https://github.com/deweydex/portfolio_wad) repository. Next week please bring questions about the brief, about your planning.md and about your repository.
+We will also review the Web Authoring assessment today. This is the basic portfolio site, worth 30% of the module, and the brief is [WA Assignment Portfolio 2627](downloads/teaching/l5-computer-science/wa_assignment_portfolio_2627.docx). It is now due January 6th, the end of the break. Your starting point is the [portfolio_wad](https://github.com/deweydex/portfolio_wad) repository. Next week please bring questions about the brief, about your planning.md and about your repository.
 
 ## November 25
 
@@ -50,13 +74,13 @@ Today we will do the following:
 4. Discussing an SQL in class assessment to see how we are doing (potentially for the 9th of December? But we can chat about that…)
 5. We will walk through a bit of how this might look and connect the two pieces.
 
-Here is a draft of our integrated assessment for the latter half of the year:
+Here is a draft of our integrated assessment for the latter half of the year, due by the end of exams (Friday, April 30):
 
 ::file{title="Integrated Project Brief DRAFT" path="downloads/teaching/l5-computer-science/integrated_project_brief_draft.docx"}
 
 ## November 18
 
-Our Web Authoring Assignment Brief: Due December 22nd 11:59pm!
+Our Web Authoring Assignment Brief: Now Due January 6th, the End of the Break!
 
 ::file{title="WA Assignment Portfolio 2627" path="downloads/teaching/l5-computer-science/wa_assignment_portfolio_2627.docx"}
 
@@ -193,10 +217,10 @@ Some Resources:
 Have a look at this tutorial (even without doing anything on it, what do you notice? What is different about this web page from what you are used to?)
 
 - Using Markdown:
-- [Step by Step Tutorial](https://www.markdowntutorial.com)
-- [Basic Guide](https://www.markdownguide.org/basic-syntax/)
-- Github Guides: [Basic](https://docs.github.com/en/get-started/writing-on-github/getting-started-with-writing-and-formatting-on-github/basic-writing-and-formatting-syntax) and [Advanced](https://docs.github.com/en/get-started/writing-on-github/getting-started-with-writing-and-formatting-on-github)
-- Try this out online: [https://edtr.md/app](https://edtr.md/app)
+    - [Step by Step Tutorial](https://www.markdowntutorial.com)
+    - [Basic Guide](https://www.markdownguide.org/basic-syntax/)
+    - Github Guides: [Basic](https://docs.github.com/en/get-started/writing-on-github/getting-started-with-writing-and-formatting-on-github/basic-writing-and-formatting-syntax) and [Advanced](https://docs.github.com/en/get-started/writing-on-github/getting-started-with-writing-and-formatting-on-github)
+    - Try this out online: [https://edtr.md/app](https://edtr.md/app)
 - How did I find those tutorials? How do we know when a tutorial is good or bad or will not work for us?
 
 ### Tutorials: How to navigate a messy internet
@@ -204,22 +228,22 @@ Have a look at this tutorial (even without doing anything on it, what do you not
 - See if you can find 3-5 different HTML/CSS tutorials online that we have not discussed above and compare and contrast them.
 - In a new markdown file see if you can explore the following questions…
 -  Some questions you might ask:
-- How is the tutorial structured, what media are used? Is it a series of lessons? Projects? Videos?
-- What is your first impression of the tutorial site itself, before even beginning the tutorial? Is it flashy, minimal, fun/funny, professional... is it free or paid?
-- How long do you think it would take to do this tutorial? Does the site say how long? How deep/broad does this tutorial go?
-- How do you know if this resource is credible or up to date? When was it last updated
-- Is Javascript involved? How much knowledge is expected? what are the prerequisites?
-- What other questions might you have, can you think of three more that matter to you?
-- Would you personally use this resource?
+    - How is the tutorial structured, what media are used? Is it a series of lessons? Projects? Videos?
+    - What is your first impression of the tutorial site itself, before even beginning the tutorial? Is it flashy, minimal, fun/funny, professional... is it free or paid?
+    - How long do you think it would take to do this tutorial? Does the site say how long? How deep/broad does this tutorial go?
+    - How do you know if this resource is credible or up to date? When was it last updated
+    - Is Javascript involved? How much knowledge is expected? what are the prerequisites?
+    - What other questions might you have, can you think of three more that matter to you?
+    - Would you personally use this resource?
 - Reflections: How did this exercise go, what made it different or similar to previous exercises you have done in technical classes?
 
 ### For Next Week
 
 - Please Complete the following form: The more you write, the better I can tailor content to you and help you get to where you want to go over the course of the year.
 - HTML/CSS Tutorials and games
-- [Flexbox Froggy](https://flexboxfroggy.com)
-- [Grid Garden](https://cssgridgarden.com)
-- [Anchoreum](https://anchoreum.com)
+    - [Flexbox Froggy](https://flexboxfroggy.com)
+    - [Grid Garden](https://cssgridgarden.com)
+    - [Anchoreum](https://anchoreum.com)
 
 #### Wednesday Maths:
 
