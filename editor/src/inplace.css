@@ -11,7 +11,7 @@
 .inplace-editor .milkdown .ProseMirror a{color:var(--accent)}
 
 .inplace-target{outline:2px dashed var(--accent);outline-offset:.6rem}
-.inplace-bar{position:fixed;left:0;right:0;bottom:0;z-index:60;background:var(--paper);border-top:1px solid var(--line);padding:.5rem 1rem;font:.9rem system-ui,sans-serif;box-shadow:0 -4px 12px #0002}
+.inplace-bar{position:fixed;left:0;right:0;bottom:0;z-index:60;background:var(--paper);border-top:1px solid var(--line);padding:.5rem 1rem;font:.9rem var(--font-ui,system-ui),sans-serif;box-shadow:0 -4px 12px #0002}
 .inplace-row{display:flex;flex-wrap:wrap;gap:.5rem .8rem;align-items:center;max-width:calc(var(--measure,38rem) + 2rem);margin:0 auto}
 .inplace-row .status{color:var(--muted);margin-right:auto}
 .inplace-row strong{font-weight:600;word-break:break-all}

@@ -151,7 +151,7 @@ a{color:var(--accent)}
 header.top{position:sticky;top:0;z-index:10;background:var(--paper);border-bottom:1px solid var(--line)}
 @media(max-width:34rem){header.top{position:static}section{scroll-margin-top:1rem}}
 .wrap{max-width:calc(var(--measure) + 2rem);margin:0 auto;padding:0 1rem}
-header.top .wrap{display:flex;flex-wrap:wrap;gap:.2rem 1.2rem;align-items:baseline;padding:.7rem 1rem}
+header.top .wrap{display:flex;flex-wrap:wrap;gap:.2rem 1.2rem;align-items:center;padding:.7rem 1rem;max-width:max(calc(var(--measure) + 2rem),50rem)}
 .brand{font-size:1.1rem;color:var(--ink);text-decoration:none;margin-right:auto}
 nav{display:flex;flex-wrap:wrap;gap:.1rem 1.1rem}
 nav a{color:var(--ink);text-decoration:none;font-size:.95rem;padding:.15rem 0;border-bottom:2px solid transparent}

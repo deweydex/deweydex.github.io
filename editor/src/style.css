@@ -66,6 +66,14 @@
   --crepe-color-hover:color-mix(in srgb,var(--ink,#1B2A4A) 12%,transparent);
   --crepe-color-selected:color-mix(in srgb,var(--accent,#B5531B) 32%,transparent);
   --crepe-color-inline-area:color-mix(in srgb,var(--ink,#1B2A4A) 8%,var(--card,#fff));
-  --crepe-font-default:var(--font-ui,system-ui,sans-serif);--crepe-font-title:var(--font-body,Georgia,serif);--crepe-font-code:var(--font-code,ui-monospace,monospace);
+  --crepe-font-default:var(--font-body,Georgia,serif);--crepe-font-title:var(--font-body,Georgia,serif);--crepe-font-code:var(--font-code,ui-monospace,monospace);
   --crepe-shadow-1:0 1px 3px rgb(0 0 0/.28);--crepe-shadow-2:0 8px 24px rgb(0 0 0/.32);
 }
+/* The writing is in the page's font; Crepe's menus and toolbar are in the interface font. */
+.milkdown .milkdown-block-handle,.milkdown .milkdown-slash-menu,.milkdown .milkdown-toolbar,
+.milkdown .milkdown-link-preview,.milkdown .milkdown-link-edit{--crepe-font-default:var(--font-ui,system-ui,sans-serif);font-family:var(--font-ui,system-ui,sans-serif)}
+/* Crepe's / menu is up to 420px of items plus its tabs, which on a laptop fits neither above nor below
+   the line, so it ran off the top of the window. Half the window, less the bars, fits on one side. */
+.milkdown .milkdown-slash-menu .menu-groups{max-height:min(420px,calc(50vh - 8rem))}
+/* Above the in-place editor's bottom bar (60), below the Appearance panel (70) and dialogs (80). */
+.milkdown .milkdown-slash-menu,.milkdown .milkdown-toolbar,.milkdown .milkdown-link-preview,.milkdown .milkdown-link-edit{z-index:65}
