@@ -1,6 +1,6 @@
 # Block specification
 
-This file describes every block that a page on jsaaron.com can contain. The build step in `tools/build.py` and the editor must both follow it. A block is plain text inside a Markdown file, so any text editor can read it.
+This file describes every block that a page on this site can contain. The build step in `tools/build.py` and the editor must both follow it. A block is plain text inside a Markdown file, so any text editor can read it.
 
 ## Rules that apply to every block
 

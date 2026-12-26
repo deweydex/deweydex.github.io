@@ -1,36 +1,43 @@
-# Moving jsaaron.com to this site
+# jsaaron.com
 
-Written 5 December 2026. Until the move, jsaaron.com shows the Superhuman doc "Joshua Aaron's Webpage", and this site lives at deweydex.github.io.
+Written 26 December 2026. The site lives at https://deweydex.github.io/. jsaaron.com forwards to it through Squarespace's domain forwarding. jsaaron.com is not set as a custom domain on GitHub.
 
-## Where things stand
+## Why forwarding and not a custom domain
 
-- jsaaron.com's DNS is managed at Squarespace Domains (the nameservers are the old Google Domains ones, `ns-cloud-d1` to `d4.googledomains.com`).
-- `jsaaron.com` has three A records, 44.240.246.212, 52.27.113.22 and 44.225.108.22. They point at Superhuman's servers.
-- `www.jsaaron.com` is a CNAME to `ext-cust.squarespace.com`, which shows a Squarespace "Coming Soon" page.
-- Email for jsaaron.com runs through Google Workspace (the MX records). Nothing below touches them.
+A custom domain on this repository moves every site on the account with it. This repository is named `deweydex.github.io`, so GitHub treats it as the account's main site, and dewlab, dewcode, dewmark, dewsharp, dewstack and the rest would become jsaaron.com/dewlab and so on. Browsers keep saved data separately for each address, and several of those tools keep students' notes, projects, drafts and exam state in the browser. That work would be left behind at the old address. Forwarding leaves every address as it is.
 
-The repository side is done: the site no longer asks search engines to stay away, the editor's links work on any address, and `404.html` sends old links to Teaching. GitHub publishes this site from the workflow, so it needs no CNAME file; the custom domain is a setting.
+jsaaron.com was briefly set as a custom domain on 26 December and then removed for this reason.
 
-## Steps
+## The forwarding rule
 
-1. **Verify the domain with GitHub.** Your profile's Settings → Pages → Add a domain → `jsaaron.com`. GitHub shows a TXT record named like `_github-pages-challenge-deweydex`. Add it in Squarespace's DNS settings, then press Verify. Nothing visible changes.
-2. **Pick a quiet time.** The change usually takes minutes, and at most about four hours.
-3. **Set the custom domain.** In this repository's Settings → Pages → Custom domain, enter `jsaaron.com` and save. From then on deweydex.github.io redirects to jsaaron.com, which keeps showing Superhuman until step 4 takes effect. GitHub's DNS check fails at first; that is expected.
-4. **Change the records at Squarespace** (domains.squarespace.com → jsaaron.com → DNS):
-   - delete the three A records for `@` listed above;
-   - add four A records for `@`: `185.199.108.153`, `185.199.109.153`, `185.199.110.153`, `185.199.111.153`;
-   - add four AAAA records for `@`: `2606:50c0:8000::153`, `2606:50c0:8001::153`, `2606:50c0:8002::153`, `2606:50c0:8003::153`;
-   - change `www` to a CNAME for `deweydex.github.io` (if Squarespace shows it as a "Squarespace Defaults" preset, delete the preset and add the record by hand);
-   - leave the MX records, the nameservers and the TXT record from step 1 alone.
-5. **Turn on HTTPS.** When GitHub's Pages settings say the DNS check succeeded and the certificate is ready (usually within the hour, sometimes a day), tick Enforce HTTPS.
-6. **Take the domain off Superhuman.** In the doc's publish settings, remove `jsaaron.com` as its custom domain. The doc stays at its docs.superhuman.com address.
-7. **Check** `jsaaron.com`, `www.jsaaron.com` and `jsaaron.com/teaching/` on a phone. Open a page with `?edit` and paste the GitHub token again: a browser keeps the token per address, so the one saved on deweydex.github.io does not carry over.
+In Squarespace Domains → jsaaron.com → Website → Domain Forwarding Rules, one rule:
 
-## What else changes
+- subdomains `@` and `www`;
+- destination `deweydex.github.io`, typed without `https://`;
+- Temporary Redirect (302), so that browsers do not remember it for good if jsaaron.com is ever pointed somewhere else;
+- Maintain paths, so `jsaaron.com/teaching/` lands on `deweydex.github.io/teaching/`. Links to old Superhuman pages land on the site's `404.html`, which points to Teaching;
+- SSL switched on.
 
-- Every site under deweydex.github.io moves with it: dewlab, dewmark, E2E and the rest become jsaaron.com/dewlab and so on. GitHub redirects the old addresses, so existing links keep working.
-- Links to old Superhuman pages under jsaaron.com stop working and land on `404.html`.
+Squarespace will not let you edit DNS records while forwarding is on. To change a record, for example for email, remove the rule, make the change and add the rule again.
 
-## Undoing it
+## The DNS records
 
-Put the three old A records and the `www` record back at Squarespace, clear the custom domain in this repository's Pages settings, and add `jsaaron.com` back to the Superhuman doc.
+Squarespace manages the records for `@` and `www` itself while forwarding is on. Leave the rest alone:
+
+- the five MX records for Google Workspace and the `google._domainkey` TXT record, which carry and sign email;
+- the CNAMEs pointing at `ghs.googlehosted.com` (`calendar`, `docs`, `drive`, `mail` and the others) and `m3ma7l2u7n7b`, which come from Google Workspace;
+- the `emzd2tfzzw9enz72jpcr` CNAME to `verify.squarespace.com`, which proves the domain is yours to Squarespace.
+
+The `_coda` TXT record is left over from the Superhuman doc and can be deleted.
+
+## DNSSEC
+
+DNSSEC was switched off in Squarespace on 26 December. It had been turned on in the Google Domains days, and its signatures no longer matched the record the .com registry held, so lookups of jsaaron.com failed at random. It can be switched on again in Squarespace's DNS settings now that forwarding works.
+
+## Checking it
+
+`jsaaron.com`, `www.jsaaron.com` and `jsaaron.com/teaching/` should all land on the matching page at deweydex.github.io, over http and over https. The certificate for `https://jsaaron.com` comes from Squarespace, which issues it once it sees the domain pointing at its servers; Squarespace allows up to 48 hours.
+
+## Making jsaaron.com the site's own address instead
+
+If the site should one day live at jsaaron.com itself, rename this repository first (for example to `jsaaron.com`), so that it stops being the account's main site and the other tools stay at deweydex.github.io. Then remove the forwarding rule, add GitHub's four A records (`185.199.108.153` to `185.199.111.153`), its four AAAA records (`2606:50c0:8000::153` to `2606:50c0:8003::153`) and a `www` CNAME to `deweydex.github.io`, enter `jsaaron.com` as the custom domain in the renamed repository's Pages settings, change `repo` in `public/edit/edit.json` to the new name, and tick Enforce HTTPS once GitHub offers it.
