@@ -43,7 +43,9 @@ async function run() {
   const save = button("Save", () => void sess.save(), "primary");
   const close = button("Close", () => { if (!sess.dirty() || confirm("Leave without saving?")) leave(); });
   const full = el("a", { href: `${hint.shell}?src=${encodeURIComponent(sourcePath)}`, class: "inplace-link" }, "All files");
-  const bar = el("div", { class: "inplace-bar" }, msg, el("div", { class: "inplace-row" }, el("strong", {}, sourcePath.replace(/^content\//, "")), status, full, close, save));
+  // The same as choosing File from the + handle or typing /file: easier to find.
+  const addFile = button("Add a file", () => void sess.addFile());
+  const bar = el("div", { class: "inplace-bar" }, msg, el("div", { class: "inplace-row" }, el("strong", {}, sourcePath.replace(/^content\//, "")), status, full, addFile, close, save));
   document.body.append(bar);
 
   const sess = await startSession({

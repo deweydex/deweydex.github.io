@@ -31,7 +31,7 @@ A page inside another page (a brief, a template, a cover plan) has a file inside
 
 ## The address
 
-The site is at https://deweydex.github.io/ and is ready to move to jsaaron.com, which still shows the Superhuman doc. The steps, the exact DNS records and how to undo the move are in `docs/domain.md`. Any address the site does not know shows `404.html`, which points to Teaching.
+The site is at https://deweydex.github.io/. jsaaron.com forwards to it through Squarespace's domain forwarding, keeping the rest of the address, so jsaaron.com/teaching/ lands on the Teaching page. Why it is set up that way, the forwarding rule and the DNS records to leave alone are in `docs/domain.md`. Any address the site does not know shows `404.html`, which points to Teaching.
 
 ## The GitLab copy
 

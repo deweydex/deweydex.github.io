@@ -10,10 +10,10 @@ During most classes with me, each of us will generally be learning at our own pa
 Key questions:
 
 1. What will you accomplish over what period of time? It can help to think of a STAR Goal framework:
-- **S**PECIFIC – Define what you want to achieve. This usually is in the form of a certain number of exercises on a specific topic (For example, 20 problems about factoring polynomials, or 8 exercises involving python for-loops.)
-- **T**IMELY – When do you want to achieve the goal? (A specific date/class-period, try to give yourself enough time to get things done, but not too much time that it feels abstract and not urgent.)
-- **A**CTION ORIENTED – How will you achieve the goal? (What specific steps will you take!)
-- **R**EALISTIC – Is the goal attainable? What might stand in your way?
+    - **S**PECIFIC – Define what you want to achieve. This usually is in the form of a certain number of exercises on a specific topic (For example, 20 problems about factoring polynomials, or 8 exercises involving python for-loops.)
+    - **T**IMELY – When do you want to achieve the goal? (A specific date/class-period, try to give yourself enough time to get things done, but not too much time that it feels abstract and not urgent.)
+    - **A**CTION ORIENTED – How will you achieve the goal? (What specific steps will you take!)
+    - **R**EALISTIC – Is the goal attainable? What might stand in your way?
 
 If you need to change the date that you estimated, or run into other issues, that is totally fine, these are guidelines and goals, not written in stone.
 

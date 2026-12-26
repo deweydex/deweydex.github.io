@@ -104,34 +104,67 @@ def blocks(body):
         body = new_body
     return body
 
+# Python-Markdown nests a list only when it is indented four spaces, but the editor writes a list
+# inside a list indented by the width of its parent's marker: two spaces under "- ", three under
+# "1. ". So each level of a list, and the paragraphs that continue an item, are re-indented to
+# four spaces per level before rendering. Files written either way give the same page.
+LIST_ITEM = re.compile(r"^( *)([-*+]|\d+[.)])( +|$)")
+FENCE = re.compile(r"^ *(```+|~~~+)")
+def deepen_lists(md):
+    out, items, fence, shift = [], [], None, 0   # items: (source indent, source content column) per open level
+    for line in md.split("\n"):
+        if fence:   # inside a code fence: move it as far as its opening line moved, nothing else
+            out.append(" " * shift + line if shift >= 0 else line[min(-shift, len(line) - len(line.lstrip(" "))):])
+            f = FENCE.match(line)
+            if f and f.group(1)[0] == fence[0] and len(f.group(1)) >= len(fence): fence = None
+            continue
+        indent = len(line) - len(line.lstrip(" "))
+        m = LIST_ITEM.match(line)
+        if m:
+            while items and indent < items[-1][0]: items.pop()
+            if items and indent < items[-1][1]: items.pop()   # a sibling, not a child, of the last item
+            items.append((indent, indent + len(m.group(2)) + max(1, len(m.group(3)))))
+            new = " " * (4 * (len(items) - 1)) + line.lstrip(" ")
+        elif not line.strip():
+            new = line                      # a blank line leaves the list open
+        elif indent == 0 or not items:
+            items, new = [], line           # anything at the margin ends the list
+        else:                               # a paragraph, fence or quote continuing an item
+            level = sum(1 for _, col in items if indent >= col)
+            new = " " * (4 * level) + line.lstrip(" ") if level else line
+        out.append(new)
+        f = FENCE.match(line)
+        if f:
+            fence, shift = f.group(1), (len(new) - len(new.lstrip(" "))) - indent
+    return "\n".join(out)
+
 def render(body):
-    return markdown.markdown(blocks(body), extensions=["tables", "fenced_code", "md_in_html", "attr_list", "toc", "pymdownx.arithmatex"],
+    return markdown.markdown(deepen_lists(blocks(body)), extensions=["tables", "fenced_code", "md_in_html", "attr_list", "toc", "pymdownx.arithmatex"],
                              extension_configs={"pymdownx.arithmatex": {"generic": True}})
 
 CSS = """
-:root{--ink:#1B2A4A;--accent:#C25A1E;--paper:#fbfaf7;--muted:#5f6b7a;--line:#e5e2da;--card:#fff}
-@media(prefers-color-scheme:dark){:root{--ink:#e8ebf2;--accent:#f08a4b;--paper:#12182a;--muted:#a3adbd;--line:#2a3452;--card:#1a2238}}
+:root{--ink:#1B2A4A;--paper:#fbfaf7;--muted:#5f6b7a;--line:#e5e2da;--card:#fff;--a:#B5531B;--accent:var(--a);--text-size:19px;--leading:1.65;--tracking:normal;--word-gap:normal;--measure:38rem;--font-body:Georgia,"Times New Roman",serif;--font-ui:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;--font-code:ui-monospace,Menlo,Consolas,monospace}
 *{box-sizing:border-box}html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
-body{margin:0;background:var(--paper);color:var(--ink);font:1.08rem/1.65 Georgia,"Times New Roman",serif}
+html{font-size:var(--text-size)}body{margin:0;background:var(--paper);color:var(--ink);font:1rem/var(--leading) var(--font-body);letter-spacing:var(--tracking);word-spacing:var(--word-gap)}
 a{color:var(--accent)}
 header.top{position:sticky;top:0;z-index:10;background:var(--paper);border-bottom:1px solid var(--line)}
 @media(max-width:34rem){header.top{position:static}section{scroll-margin-top:1rem}}
-.wrap{max-width:46rem;margin:0 auto;padding:0 1rem}
-header.top .wrap{display:flex;flex-wrap:wrap;gap:.2rem 1.2rem;align-items:baseline;padding:.7rem 1rem}
-.brand{font-size:1.15rem;color:var(--ink);text-decoration:none;margin-right:auto}
+.wrap{max-width:calc(var(--measure) + 2rem);margin:0 auto;padding:0 1rem}
+header.top .wrap{display:flex;flex-wrap:wrap;gap:.2rem 1.2rem;align-items:center;padding:.7rem 1rem;max-width:max(calc(var(--measure) + 2rem),50rem)}
+.brand{font-size:1.1rem;color:var(--ink);text-decoration:none;margin-right:auto}
 nav{display:flex;flex-wrap:wrap;gap:.1rem 1.1rem}
 nav a{color:var(--ink);text-decoration:none;font-size:.95rem;padding:.15rem 0;border-bottom:2px solid transparent}
 nav a:hover,nav a.on{color:var(--accent);border-bottom-color:var(--accent)}
 section{scroll-margin-top:5.5rem;padding-top:1rem}section+section{border-top:1px solid var(--line);margin-top:2.5rem}
-h1{font-weight:normal;font-size:2.2rem;line-height:1.2;margin:2.2rem 0 .4rem}
-h2{font-weight:normal;font-size:1.7rem;margin:1.2rem 0 .6rem}h3{font-weight:normal;font-size:1.35rem;margin:2rem 0 .3rem;color:var(--accent)}
-h4{font-size:1.1rem;margin:1.6rem 0 .1rem}h4+p em{color:var(--muted)}
-.lede{color:var(--muted);font-size:1.15rem;margin-top:0}
+h1{font-weight:normal;font-size:2rem;line-height:1.2;margin:2.2rem 0 .4rem}
+h2{font-weight:normal;font-size:1.55rem;line-height:1.3;margin:1.2rem 0 .6rem}h3{font-weight:normal;font-size:1.25rem;line-height:1.35;margin:2rem 0 .3rem;color:var(--accent)}
+h4{font-size:1.05rem;margin:1.6rem 0 .1rem}h4+p em{color:var(--muted)}
+.lede{color:var(--muted);font-size:1.1rem;margin-top:0}
 a.card{display:grid;gap:.1rem;background:var(--card);border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:6px;padding:.7rem 1rem;margin:.8rem 0;color:var(--ink);text-decoration:none}
-a.card .k{font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;color:var(--accent)}a.card .n{color:var(--muted);font-size:.95rem}
+a.card .k{font:600 .78rem var(--font-ui);letter-spacing:.08em;text-transform:uppercase;color:var(--accent)}a.card .n{color:var(--muted);font-size:.95rem}
 .callout{border-left:4px solid var(--accent);background:var(--card);padding:.7rem 1rem;margin:1.2rem 0;border-radius:0 6px 6px 0}
-.callout::before{content:"Note";display:block;font:600 .72rem system-ui,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--accent)}
+.callout::before{content:"Note";display:block;font:600 .8rem var(--font-ui);letter-spacing:.08em;text-transform:uppercase;color:var(--accent)}
 .callout.tip{border-left-color:#2f7d4f}.callout.tip::before{content:"Tip";color:#2f7d4f}
 .callout.info{border-left-color:#2b6cb0}.callout.info::before{content:"Information";color:#2b6cb0}
 .callout.warning{border-left-color:#b7791f}.callout.warning::before{content:"Warning";color:#b7791f}
@@ -140,25 +173,130 @@ a.dl-btn{background:var(--accent);color:var(--paper);min-height:2.75rem;padding:
 details{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:.1rem 1rem;margin:1rem 0}summary{cursor:pointer;min-height:2.4rem;display:flex;align-items:center;font-weight:600}
 .pdf iframe{width:100%;height:32rem;border:1px solid var(--line);border-radius:6px;background:#fff}
 table{border-collapse:collapse;width:100%;display:block;overflow-x:auto}td,th{border:1px solid var(--line);padding:.4rem .7rem;text-align:left}
-pre{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:.8rem;overflow:auto;font-size:.88rem}img{max-width:100%;height:auto}
-.find{margin:1rem 0 1.6rem;padding:.8rem 1rem;background:var(--card);border:1px solid var(--line);border-radius:8px}.find label{display:block;font:600 .85rem system-ui,sans-serif;color:var(--muted);margin-bottom:.35rem}.find input{width:100%;font:inherit;font-size:1rem;padding:.55rem .7rem;border:1px solid var(--line);border-radius:6px;background:var(--paper);color:var(--ink)}.find-n{margin:.45rem 0 0;color:var(--muted);font-size:.93rem}.find-n:empty{display:none}.find details{background:none;border:0;padding:0;margin:.5rem 0 0}.find summary{min-height:2.2rem;font-weight:normal;color:var(--accent)}.find ol{margin:.3rem 0 .2rem;padding-left:1.4rem;columns:2 13rem;column-gap:1.5rem}.find li{break-inside:avoid;margin:.15rem 0}mark.hit{background:#ffe58a;color:#1B2A4A;border-radius:2px;padding:0 .1em}[hidden]{display:none!important}
+pre{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:.8rem;overflow:auto;font-family:var(--font-code);font-size:.88rem}img{max-width:100%;height:auto}
+.find{margin:1rem 0 1.6rem;padding:.8rem 1rem;background:var(--card);border:1px solid var(--line);border-radius:8px}.find label{display:block;font:600 .9rem var(--font-ui);color:var(--muted);margin-bottom:.35rem}.find input{width:100%;font:inherit;font-size:1rem;padding:.55rem .7rem;border:1px solid var(--line);border-radius:6px;background:var(--paper);color:var(--ink)}.find-n{margin:.45rem 0 0;color:var(--muted);font-size:.93rem}.find-n:empty{display:none}.find details{background:none;border:0;padding:0;margin:.5rem 0 0}.find summary{min-height:2.2rem;font-weight:normal;color:var(--accent)}.find ol{margin:.3rem 0 .2rem;padding-left:1.4rem;columns:2 13rem;column-gap:1.5rem}.find li{break-inside:avoid;margin:.15rem 0}mark.hit{background:#ffe58a;color:#1B2A4A;border-radius:2px;padding:0 .1em}[hidden]{display:none!important}
 .kids{list-style:none;padding:0;margin:1rem 0 1.6rem;display:grid;gap:.5rem}.kids li{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:6px;padding:.55rem .9rem}.kids a{font-weight:600}.kids .n{display:block;color:var(--muted);font-size:.93rem}
 .sheet{border-top:1px solid var(--line);padding:.2rem 0 .6rem}.sheet h4{margin:1rem 0 .2rem}.sheet p{margin:.2rem 0}.crumb{margin:1.4rem 0 0;font-size:.95rem}
 .file{display:grid;grid-template-columns:auto 1fr;gap:.2rem .8rem;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:.7rem .9rem;margin:.6rem 0}
 .file.compact{padding:.45rem .7rem;margin:.35rem 0}
-.file .ext{grid-row:1;min-width:3.6rem;text-align:center;font:600 .72rem/1 system-ui,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--accent);border:1.5px solid var(--accent);border-radius:6px;padding:.45rem .3rem}
+.file .ext{grid-row:1;min-width:3.6rem;text-align:center;font:600 .76rem/1 var(--font-ui);letter-spacing:.06em;text-transform:uppercase;color:var(--accent);border:1.5px solid var(--accent);border-radius:6px;padding:.45rem .3rem}
 .file .meta{display:grid;min-width:0}.file .meta strong{font-weight:600}.file .n{color:var(--muted);font-size:.9rem}
 .file .acts{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:.5rem}
 .file.compact .acts{grid-column:3;grid-row:1}.file.compact{grid-template-columns:auto 1fr auto}
-a.act,button.act{display:inline-flex;align-items:center;min-height:2.4rem;padding:0 .9rem;border:1px solid var(--accent);border-radius:999px;color:var(--accent);text-decoration:none;font:600 .88rem system-ui,sans-serif}
+a.act,button.act{display:inline-flex;align-items:center;min-height:2.4rem;padding:0 .9rem;border:1px solid var(--accent);border-radius:999px;color:var(--accent);text-decoration:none;font:600 .9rem var(--font-ui)}
 a.act.dl{background:var(--accent);color:var(--paper)}a.act.dl::before{content:"↓ "}a.act.out::after{content:" ↗"}
 a.act:hover,a.act:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
 @media(min-width:34rem){.file .acts{grid-column:3;grid-row:1}.file{grid-template-columns:auto 1fr auto}}
-.src{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:.9rem;overflow:auto;font:.85rem/1.5 ui-monospace,Menlo,Consolas,monospace;white-space:pre;tab-size:4}
+.src{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:.9rem;overflow:auto;font:.85rem/1.5 var(--font-code);white-space:pre;tab-size:4}
 .bar{display:flex;flex-wrap:wrap;gap:.5rem;margin:1rem 0}button.act{background:none;cursor:pointer;color:var(--accent)}
 .katex-display{overflow-x:auto;overflow-y:hidden}
 footer{border-top:1px solid var(--line);margin-top:4rem;padding:1.5rem 0;color:var(--muted);font-size:.9rem}
+.look-btn{display:inline-flex;align-items:center;gap:.4rem;min-height:2.4rem;padding:0 .8rem;border:1px solid var(--line);border-radius:999px;background:var(--card);color:var(--ink);font:600 .85rem var(--font-ui);cursor:pointer}
+.look-btn [aria-hidden]{font:700 1rem Georgia,serif;color:var(--accent)}.look-btn[aria-expanded=true]{border-color:var(--accent)}
+.look{position:fixed;z-index:70;top:4.2rem;right:1rem;width:min(24rem,calc(100vw - 2rem));max-height:calc(100vh - 5.2rem);overflow:auto;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:10px;box-shadow:0 10px 30px rgb(0 0 0/.18);padding:.4rem 1.1rem 1rem;font:.9rem/1.45 var(--font-ui);letter-spacing:normal;word-spacing:normal}
+@media(max-width:34rem){.look{top:.5rem;left:.5rem;right:.5rem;width:auto;max-height:calc(100vh - 1rem)}}
+.look-head{display:flex;align-items:center;justify-content:space-between;position:sticky;top:-.4rem;background:var(--card);padding:.5rem 0 .3rem;margin:0 0 .2rem}
+.look h2{font:600 1.1rem var(--font-ui);margin:0}.look-x{font:1.5rem/1 var(--font-ui);width:2.4rem;height:2.4rem;border:0;border-radius:6px;background:none;color:var(--ink);cursor:pointer}
+.look-note{color:var(--muted);margin:0 0 .4rem}
+.look fieldset{border:0;border-top:1px solid var(--line);margin:0;padding:.6rem 0 .7rem}.look legend{font-weight:600;padding:0 .4rem 0 0}
+.look .seg{display:flex;flex-wrap:wrap;gap:.35rem}.look .seg label,.look .fopt{display:flex;align-items:center;gap:.4rem;min-height:2.4rem;padding:0 .7rem;border:1px solid var(--line);border-radius:8px;cursor:pointer}
+.look .fonts{display:grid;gap:.35rem}.look .fopt span{font-size:1.15rem}
+.look label:has(:checked){border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent)}
+.look input[type=radio]{accent-color:var(--accent);margin:0}
+.look .dot{width:1.1rem;height:1.1rem;border-radius:50%;flex:none}
+.look .rng{display:grid;gap:.3rem;border-top:1px solid var(--line);padding:.6rem 0 .7rem;font-weight:600}.look .rng output{font-weight:normal;color:var(--muted)}.look .rng input{width:100%;accent-color:var(--accent);min-height:2rem}
+.look-reset{width:100%;min-height:2.6rem;margin-top:.3rem;border:1px solid var(--accent);border-radius:999px;background:none;color:var(--accent);font:600 .9rem var(--font-ui);cursor:pointer}
+.look :focus-visible,.look-btn:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+@media print{.look,.look-btn{display:none!important}}
 """
+
+# The Appearance panel. Each choice is kept in the browser under one key, and only when it is not
+# the usual one. The script in each page's <head> puts the choices on <html> before the page draws,
+# as attributes (data-theme, data-font...) and two variables (--text-size, --leading), which the
+# rules below read. The font files are dewcode's, under their own licences in assets/fonts.
+LOOK_ACCENTS = [("", "Orange", "#B5531B", "#f08a4b"), ("ink", "Ink blue", "#2747b5", "#93a9ff"), ("sea", "Sea", "#0b6b72", "#6fd3d8"),
+                ("moss", "Moss", "#2f6b2f", "#8fd18f"), ("heather", "Heather", "#7a3e9d", "#d1a6f0"), ("slate", "Slate", "#44546f", "#b6c2d9")]
+LOOK_FONTS = [("", "Georgia, the usual", "Georgia,serif"), ("literata", "Literata", "Literata,serif"),
+              ("atkinson", "Atkinson Hyperlegible", "'Atkinson Next',sans-serif"), ("lexend", "Lexend", "Lexend,sans-serif"),
+              ("dyslexic", "OpenDyslexic", "OpenDyslexic,sans-serif"), ("system", "This device's own", "system-ui,sans-serif"),
+              ("mono", "Monospace", "'Atkinson Mono',monospace")]
+
+def look_css(prefix):
+    F = prefix + "assets/fonts/"
+    face = lambda fam, file, w, st="normal", extra="": f"@font-face{{font-family:'{fam}';src:url('{F}{file}.woff2') format('woff2');font-weight:{w};font-style:{st};font-display:swap{extra}}}"
+    faces = "".join([
+        face("Literata", "literata-latin-400-normal", 400), face("Literata", "literata-latin-400-italic", 400, "italic"),
+        face("Literata", "literata-latin-700-normal", 700), face("Literata", "literata-latin-700-italic", 700, "italic"),
+        face("Atkinson Next", "atkinson-hyperlegible-next-latin-400-normal", 400), face("Atkinson Next", "atkinson-hyperlegible-next-latin-400-italic", 400, "italic"),
+        face("Atkinson Next", "atkinson-hyperlegible-next-latin-700-normal", 700), face("Atkinson Next", "atkinson-hyperlegible-next-latin-700-italic", 700, "italic"),
+        face("Atkinson Mono", "atkinson-hyperlegible-mono-latin-400-normal", 400), face("Atkinson Mono", "atkinson-hyperlegible-mono-latin-700-normal", 700),
+        face("Lexend", "lexend-latin-400-normal", 400), face("Lexend", "lexend-latin-700-normal", 700),
+        face("OpenDyslexic", "opendyslexic-latin-400-normal", 400, extra=";size-adjust:90%"),
+        face("OpenDyslexic", "opendyslexic-latin-400-italic", 400, "italic", ";size-adjust:90%"),
+        face("OpenDyslexic", "opendyslexic-latin-700-normal", 700, extra=";size-adjust:90%")])
+    dark = "--ink:#e8ebf2;--paper:#12182a;--muted:#a3adbd;--line:#2a3452;--card:#1a2238;--a:#f08a4b"
+    hc_light = "--ink:#000;--paper:#fff;--card:#fff;--muted:#262626;--line:#595959;--accent:color-mix(in srgb,var(--a) 72%,#000)"
+    hc_dark = "--ink:#fff;--paper:#000;--card:#0b0b0b;--muted:#e0e0e0;--line:#a0a0a0;--accent:color-mix(in srgb,var(--a) 72%,#fff)"
+    auto = ":root:not([data-theme=light])"
+    accents = "".join(f":root[data-accent={k}]{{--a:{l}}}" for k, _, l, _ in LOOK_ACCENTS if k)
+    accents_dark = "".join(f":root[data-theme=dark][data-accent={k}]{{--a:{d}}}" for k, _, _, d in LOOK_ACCENTS if k)
+    accents_auto = "".join(f"{auto}[data-accent={k}]{{--a:{d}}}" for k, _, _, d in LOOK_ACCENTS if k)
+    fonts = (":root[data-font=literata]{--font-body:Literata,Georgia,serif}"
+             ":root[data-font=atkinson]{--font-body:'Atkinson Next',system-ui,sans-serif;--font-ui:var(--font-body)}"
+             ":root[data-font=lexend]{--font-body:Lexend,system-ui,sans-serif;--font-ui:var(--font-body)}"
+             ":root[data-font=dyslexic]{--font-body:OpenDyslexic,system-ui,sans-serif;--font-ui:var(--font-body)}"
+             ":root[data-font=system]{--font-body:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif}"
+             ":root[data-font=mono]{--font-body:'Atkinson Mono',ui-monospace,monospace;--font-code:'Atkinson Mono',ui-monospace,monospace}")
+    rest = (":root[data-spacing=wide]{--tracking:.03em;--word-gap:.1em}:root[data-spacing=wider]{--tracking:.06em;--word-gap:.2em}"
+            ":root[data-width=narrow]{--measure:31rem}:root[data-width=wide]{--measure:48rem}")
+    return (faces + accents + f":root[data-theme=dark]{{{dark}}}@media(prefers-color-scheme:dark){{{auto}{{{dark}}}{accents_auto}}}" + accents_dark
+            + f":root[data-contrast=high]{{{hc_light}}}:root[data-contrast=high][data-theme=dark]{{{hc_dark}}}"
+            + f"@media(prefers-color-scheme:dark){{:root[data-contrast=high]:not([data-theme=light]){{{hc_dark}}}}}" + fonts + rest)
+
+LOOK_HEAD = """<script>(function(){var r=document.documentElement,K='deweydex:appearance';
+window.__look={key:K,apply:function(s){['theme','contrast','font','accent','spacing','width'].forEach(function(k){s[k]?r.setAttribute('data-'+k,s[k]):r.removeAttribute('data-'+k)});
+s.size?r.style.setProperty('--text-size',s.size+'px'):r.style.removeProperty('--text-size');s.leading?r.style.setProperty('--leading',s.leading):r.style.removeProperty('--leading')}};
+try{window.__look.apply(JSON.parse(localStorage.getItem(K)||'{}'))}catch(e){}})();</script>"""
+
+def look_panel():
+    def seg(key, legend, options):
+        opts = "".join(f"<label><input type='radio' name='look-{key}' value='{v}'>{esc(t)}</label>" for v, t in options)
+        return f"<fieldset><legend>{legend}</legend><div class='seg'>{opts}</div></fieldset>"
+    fonts = "".join(f"<label class='fopt'><input type='radio' name='look-font' value='{v}'><span style=\"font-family:{fam}\">{esc(t)}</span></label>" for v, t, fam in LOOK_FONTS)
+    swatches = "".join(f"<label><input type='radio' name='look-accent' value='{v}'><span class='dot' style='background:{l}'></span>{esc(t)}</label>" for v, t, l, _ in LOOK_ACCENTS)
+    rng = lambda key, label, lo, hi, step, val, unit: (f"<label class='rng'><span>{label} <output id='look-{key}-o'>{val}{unit}</output></span>"
+                                                       f"<input type='range' name='look-{key}' min='{lo}' max='{hi}' step='{step}' value='{val}'></label>")
+    return ("<div id='look' class='look' role='dialog' aria-labelledby='look-h' hidden>"
+            "<div class='look-head'><h2 id='look-h'>Appearance</h2><button type='button' class='look-x' aria-label='Close'>&times;</button></div>"
+            "<p class='look-note'>Change how every page of this site looks to you. Your choices stay in this browser.</p>"
+            + seg("theme", "Theme", [("", "Auto"), ("light", "Light"), ("dark", "Dark")])
+            + seg("contrast", "Contrast", [("", "Normal"), ("high", "High")])
+            + f"<fieldset><legend>Font</legend><div class='fonts'>{fonts}</div></fieldset>"
+            + rng("size", "Text size", 16, 28, 1, 19, "px")
+            + rng("leading", "Line spacing", 1.3, 2.3, 0.05, 1.65, "")
+            + seg("spacing", "Space between letters and words", [("", "Normal"), ("wide", "Wide"), ("wider", "Wider")])
+            + seg("width", "Line width", [("narrow", "Narrow"), ("", "Medium"), ("wide", "Wide")])
+            + f"<fieldset><legend>Colour of links and headings</legend><div class='seg'>{swatches}</div></fieldset>"
+            + "<button type='button' class='look-reset'>Back to the usual look</button></div>")
+
+LOOK_JS = """(function(){var L=window.__look,b=document.querySelector('.look-btn'),p=document.getElementById('look');if(!L||!b||!p)return;b.hidden=false;
+var D={size:19,leading:1.65},U={size:'px',leading:''};
+function load(){try{return JSON.parse(localStorage.getItem(L.key)||'{}')}catch(e){return{}}}
+function save(s){try{Object.keys(s).length?localStorage.setItem(L.key,JSON.stringify(s)):localStorage.removeItem(L.key)}catch(e){}}
+function show(k,v){p.querySelector('#look-'+k+'-o').textContent=v+U[k]}
+function sync(){var s=load();p.querySelectorAll('input[type=radio]').forEach(function(i){i.checked=(s[i.name.slice(5)]||'')===i.value});
+for(var k in D){var v=s[k]||D[k];p.querySelector('[name=look-'+k+']').value=v;show(k,v)}}
+function set(k,v){var s=load();if(v===''||(k in D&&+v===D[k]))delete s[k];else s[k]=k in D?+v:v;save(s);L.apply(s)}
+p.addEventListener('change',function(e){var i=e.target;if(i.type==='radio')set(i.name.slice(5),i.value)});
+p.addEventListener('input',function(e){var i=e.target;if(i.type==='range'){var k=i.name.slice(5);set(k,i.value);show(k,i.value)}});
+function open(){sync();p.hidden=false;b.setAttribute('aria-expanded','true');p.querySelector('.look-x').focus()}
+function close(back){p.hidden=true;b.setAttribute('aria-expanded','false');if(back)b.focus()}
+b.addEventListener('click',function(){p.hidden?open():close(true)});
+p.querySelector('.look-x').addEventListener('click',function(){close(true)});
+p.querySelector('.look-reset').addEventListener('click',function(){save({});L.apply({});sync()});
+document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!p.hidden)close(true)});
+document.addEventListener('click',function(e){if(!p.hidden&&!p.contains(e.target)&&!b.contains(e.target))close(false)});
+window.addEventListener('storage',function(e){if(e.key===L.key){L.apply(load());if(!p.hidden)sync()}});})();"""
 JS = """
 const links=[...document.querySelectorAll('nav a[href^="#"]')];
 if('IntersectionObserver' in window){
@@ -171,7 +309,8 @@ if('IntersectionObserver' in window){
 
 def prefixed(html_text, prefix):
     if not prefix: return html_text
-    return re.sub(r"(href|src)=(['\"])(?!https?:|mailto:|#|/)([^'\"]*)\2", lambda m: f"{m.group(1)}={m.group(2)}{prefix}{m.group(3)}{m.group(2)}", html_text)
+    # &# starts an email address that Python-Markdown wrote as character codes: never a path.
+    return re.sub(r"(href|src)=(['\"])(?!https?:|mailto:|#|/|&#)([^'\"]*)\2", lambda m: f"{m.group(1)}={m.group(2)}{prefix}{m.group(3)}{m.group(2)}", html_text)
 
 def shell(title, summary, inner, prefix, src=""):
     # a nav entry is either a section of the front page (id) or a page of the site (href, from the site root)
@@ -192,10 +331,10 @@ def shell(title, summary, inner, prefix, src=""):
             "var l=document.createElement('link');l.rel='stylesheet';l.href=u+'inplace.css';document.head.appendChild(l);"
             "var s=document.createElement('script');s.type='module';s.src=u+'inplace.js';document.head.appendChild(s)})();</script>") if src else ""
     return f"""<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-{edit}{robots}<title>{esc(title)}</title><meta name="description" content="{esc(summary)}"><style>{CSS}</style>{kcss}</head>
-<body><header class="top"><div class="wrap"><a class="brand" href="{prefix or ''}#top">{esc(SITE['name'])}</a><nav>{nav}</nav></div></header>
+{LOOK_HEAD}{edit}{robots}<title>{esc(title)}</title><meta name="description" content="{esc(summary)}"><style>{CSS}{look_css(prefix)}</style>{kcss}</head>
+<body><header class="top"><div class="wrap"><a class="brand" href="{prefix or ''}#top">{esc(SITE['name'])}</a><nav>{nav}</nav><button type="button" class="look-btn" aria-expanded="false" aria-controls="look" hidden><span aria-hidden="true">Aa</span>Appearance</button></div></header>{look_panel()}
 <main class="wrap">{inner}</main>
-<footer><div class="wrap">{SITE['footer']}</div></footer><script>{js}</script>{kjs}</body></html>"""
+<footer><div class="wrap">{SITE['footer']}</div></footer><script>{js}{LOOK_JS}</script>{kjs}</body></html>"""
 
 meta, body = parse(CONTENT / "index.md")
 CURRENT[0] = "content/index.md"
@@ -231,7 +370,9 @@ for f in sorted((CONTENT / "pages").rglob("*.md")):
     ALL[slug] = (f, rel, m, b)
 
 def local_links_ok(html_text, where):
-    for href in re.findall(r"(?:href|src)=['\"]([^'\"#?]+)", html_text):
+    # Python-Markdown writes an email address in <angle brackets> as character codes, so decode first.
+    for href in (re.split(r"[#?]", html.unescape(h))[0] for h in re.findall(r"(?:href|src)=['\"]([^'\"]+)", html_text)):
+        if not href: continue
         if href.startswith(("http:", "https:", "mailto:", "javascript:", "/", "#")): continue
         path = href.replace("../", "").lstrip("./")
         if not path or path.startswith("#"): continue

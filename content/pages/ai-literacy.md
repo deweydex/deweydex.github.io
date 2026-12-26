@@ -31,4 +31,4 @@ I also give a talk on AI literacy for the parents of primary school children, ca
 - [The Grownups Must Be Crazy](downloads/ai-literacy/the-grownups-must-be-crazy.html) is the take-stock booklet from the talk. Seven short cards ask about the sentences you say about yourself ("I'm not a maths person"), the layers of literacy, the tools your family uses, six questions to ask of any AI tool, and the concerns those tools raise. At the end it gathers your answers into one page.
 - [Literacy Starts With Me](downloads/ai-literacy/literacy-starts-with-me.html) is a longer reflection tool for parents, teachers and anyone working on their own literacy. Each part asks you to write a little, look back at what you wrote, and ask what follows. A Teacher view adds notes for a facilitator and builds a timed plan for a ninety-minute group session.
 
-If your school or parents' association would like a session, write to [teaching@jsaaron.com](mailto:teaching@jsaaron.com).
+If your school or parents' association would like a session, write to <teaching@jsaaron.com>.

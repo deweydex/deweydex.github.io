@@ -7,6 +7,8 @@ import { dedupe, el, ext, slugOf } from "./util.ts";
 
 export interface Session {
   save(): Promise<void>;
+  /** Adds a file block where the cursor was, after asking which file. */
+  addFile(): Promise<void>;
   dirty(): boolean;
   destroy(): void;
 }
@@ -79,5 +81,6 @@ export async function startSession(o: SessionOptions): Promise<Session> {
     o.onSaving(false);
   }
 
-  return { save, dirty: () => current !== text || S.pending.size > 0, destroy: () => core?.destroy() };
+  const addFile = async () => { if (core && (await core.insertFile())) markDirty(); };
+  return { save, addFile, dirty: () => current !== text || S.pending.size > 0, destroy: () => core?.destroy() };
 }
