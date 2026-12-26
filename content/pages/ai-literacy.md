@@ -1,7 +1,7 @@
 ---
 slug: ai-literacy
 title: AI literacy
-summary: Workshops and handouts that help teachers, and in time parents, understand what large language models are and how students use them.
+summary: Workshops and handouts that help teachers and parents understand what large language models are, how young people use them, and what questions to ask of them.
 ---
 A large language model is a program trained on a great deal of text so that it can write and answer questions in ordinary language. Chatbots such as ChatGPT, Claude and Gemini run on large language models. Most people who use them have never been shown how they work, where they fail, or how a student might use them well. These workshops try to fill that gap, in two forms.
 
@@ -26,4 +26,9 @@ These sessions build machine learning from the bottom, for teachers who want to 
 
 ### Talks for parents
 
-I also give a short talk on AI literacy for the parents of primary school children. The handout is not on this site yet.
+I also give a talk on AI literacy for the parents of primary school children, called *The Grownups Must Be Crazy*. Its argument is that a child's literacy starts with the adults around them, so the evening is about our own habits before it is about any chatbot. Two pages go with it. Both work on a phone, and whatever you type stays in your own browser: nothing is sent to me or to anyone else unless you copy it out and send it yourself.
+
+- [The Grownups Must Be Crazy](downloads/ai-literacy/the-grownups-must-be-crazy.html) is the take-stock booklet from the talk. Seven short cards ask about the sentences you say about yourself ("I'm not a maths person"), the layers of literacy, the tools your family uses, six questions to ask of any AI tool, and the concerns those tools raise. At the end it gathers your answers into one page.
+- [Literacy Starts With Me](downloads/ai-literacy/literacy-starts-with-me.html) is a longer reflection tool for parents, teachers and anyone working on their own literacy. Each part asks you to write a little, look back at what you wrote, and ask what follows. A Teacher view adds notes for a facilitator and builds a timed plan for a ninety-minute group session.
+
+If your school or parents' association would like a session, write to [teaching@jsaaron.com](mailto:teaching@jsaaron.com).

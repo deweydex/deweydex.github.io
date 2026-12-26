@@ -1,0 +1,361 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style><title>The Grownups Must Be Crazy</title></head><body>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gelasio:ital,wght@0,400;0,600;0,700;1,400&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<style>
+/* Layout: one card at a time under a sticky step bar; a summary page at the end. Palette is the booklet's navy, teal, ochre and rust on a cool paper. */
+:root{
+  --bg:#F3F5FA; --surface:#FFFFFF; --fg:#1B2A4A; --mute:#4A5368; --line:#D3D9E7; --tint:#E8ECF4;
+  --accent:#1B2A4A; --on-accent:#FFFFFF;
+  --teal:#1F6F78; --teal-t:#E1F0F1; --ochre:#8A5A0B; --ochre-t:#F6ECD9; --rust:#B4501A; --rust-t:#F9E6DA;
+  --focus:#B4501A;
+  --serif:'Gelasio',Georgia,serif; --sans:'IBM Plex Sans',system-ui,-apple-system,'Segoe UI',sans-serif;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#0F1729; --surface:#18233D; --fg:#E8ECF4; --mute:#AAB3C8; --line:#2C3A5C; --tint:#22304F;
+  --accent:#E8ECF4; --on-accent:#0F1729;
+  --teal:#66BBC4; --teal-t:#17353B; --ochre:#DDA64A; --ochre-t:#3A2E17; --rust:#EE8F5E; --rust-t:#3F2618; --focus:#EE8F5E; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0F1729; --surface:#18233D; --fg:#E8ECF4; --mute:#AAB3C8; --line:#2C3A5C; --tint:#22304F;
+  --accent:#E8ECF4; --on-accent:#0F1729;
+  --teal:#66BBC4; --teal-t:#17353B; --ochre:#DDA64A; --ochre-t:#3A2E17; --rust:#EE8F5E; --rust-t:#3F2618; --focus:#EE8F5E; color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--fg);font:17px/1.55 var(--serif);padding-inline:16px}
+button,input,textarea,select{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+.wrap{max-width:760px;margin:0 auto;padding-block:0 56px}
+/* step bar */
+.bar{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);padding:12px 0 10px;border-bottom:1px solid var(--line);margin-bottom:24px}
+.bar .top{display:flex;justify-content:space-between;align-items:baseline;gap:12px;font:500 13px var(--sans);color:var(--mute);letter-spacing:.04em;text-transform:uppercase}
+.bar .top b{color:var(--fg);font-weight:600}
+.dots{display:flex;gap:6px;margin-top:9px}
+.dots button{flex:1;height:8px;border:0;border-radius:2px;background:var(--line);padding:0;cursor:pointer;min-width:0}
+.dots button.done{background:var(--teal)}
+.dots button.here{background:var(--rust)}
+.dots button:hover{filter:brightness(.9)}
+/* card */
+.card{background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:28px 24px}
+h1{font:700 clamp(32px,7vw,46px)/1.08 var(--serif);margin:0 0 14px;text-wrap:balance}
+h2{font:700 clamp(25px,5vw,31px)/1.15 var(--serif);margin:0 0 12px;text-wrap:balance}
+h3{font:600 14px var(--sans);letter-spacing:.06em;text-transform:uppercase;color:var(--mute);margin:30px 0 10px}
+p{margin:0 0 14px;max-width:62ch}
+.lede{font-size:19px;color:var(--fg)}
+.mute{color:var(--mute)}
+.q{font-weight:600;margin:22px 0 8px;max-width:60ch}
+.eyebrow{font:600 13px var(--sans);letter-spacing:.08em;text-transform:uppercase;color:var(--rust);margin:0 0 8px}
+.rule{height:3px;width:56px;background:var(--rust);margin:0 0 18px;border:0}
+textarea,input[type=text],select{width:100%;background:var(--bg);border:1px solid var(--line);border-radius:4px;padding:10px 12px;font:16px/1.45 var(--serif)}
+textarea{min-height:76px;resize:vertical}
+::placeholder{color:var(--mute);opacity:.75}
+/* buttons */
+.btn{font:600 15px var(--sans);border:1.5px solid var(--accent);background:var(--accent);color:var(--on-accent);border-radius:4px;padding:11px 20px;cursor:pointer}
+.btn.ghost{background:transparent;color:var(--fg);border-color:var(--line)}
+.btn.ghost:hover{border-color:var(--fg)}
+.btn.sm{padding:7px 12px;font-size:14px}
+.nav{display:flex;justify-content:space-between;gap:12px;margin-top:22px;flex-wrap:wrap}
+/* scale */
+.scale{display:grid;grid-template-columns:minmax(70px,auto) 1fr minmax(70px,auto);gap:10px;align-items:center;margin:2px 0 10px;font:500 13px var(--sans);color:var(--mute)}
+.scale .lo{text-align:right}
+.boxes{display:flex;gap:6px}
+.boxes button{flex:1;min-width:0;height:34px;border:1.5px solid var(--line);background:var(--bg);border-radius:3px;cursor:pointer;padding:0}
+.boxes button:hover{border-color:var(--fg)}
+.boxes button[aria-checked=true]{background:var(--c,var(--accent));border-color:var(--c,var(--accent))}
+@media(max-width:520px){.scale{grid-template-columns:1fr 1fr}.scale .boxes{grid-column:1/-1;order:3}.scale .lo{text-align:left}.scale .hi{text-align:right}}
+/* chips */
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{font:500 14px var(--sans);border:1.5px solid var(--line);background:var(--bg);border-radius:999px;padding:7px 14px;cursor:pointer}
+.chip:hover{border-color:var(--fg)}
+.chip[aria-pressed=true]{background:var(--teal);border-color:var(--teal);color:#fff}
+:root[data-theme="dark"] .chip[aria-pressed=true]{color:#0F1729}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .chip[aria-pressed=true]{color:#0F1729}}
+/* literacy blocks */
+.lit{border-left:5px solid var(--c);padding:2px 0 2px 16px;margin:20px 0 6px}
+.lit b{color:var(--c);font-weight:700}
+.l0{--c:var(--fg)}.l1{--c:var(--teal)}.l2{--c:var(--ochre)}.l3{--c:var(--rust)}
+/* swap table */
+.swap{display:grid;grid-template-columns:1fr 1fr;gap:0;border:1px solid var(--line);border-radius:4px;overflow:hidden;margin:8px 0}
+.swap>div{padding:12px 14px;border-bottom:1px solid var(--line);font-size:16px}
+.swap .h{font:600 12px var(--sans);letter-spacing:.06em;text-transform:uppercase;color:var(--mute);background:var(--tint)}
+.swap .try{background:var(--teal-t);cursor:pointer;position:relative;border-left:1px solid var(--line)}
+.swap .try[aria-pressed=true]{box-shadow:inset 4px 0 0 var(--teal)}
+.swap .try small{display:block;font:500 12px var(--sans);color:var(--teal);margin-top:6px}
+@media(max-width:560px){.swap{grid-template-columns:1fr}.swap .try{border-left:0}}
+/* tool rows */
+.tool{border-top:1px solid var(--line);padding:12px 0}
+.tool .row{display:flex;gap:10px 14px;align-items:center;flex-wrap:wrap}
+.tool .nm{flex:1 1 200px;font-weight:600;min-width:0}
+.tool .ex{display:block;font:400 13px var(--sans);color:var(--mute);margin-top:2px}
+.tools-try{margin-top:12px;padding:12px 14px;background:var(--tint);border-radius:4px}
+.tools-try .t{margin:10px 0 6px}
+.tools-try .t:first-child{margin-top:0}
+.tools-try .w{font:600 12px var(--sans);letter-spacing:.06em;text-transform:uppercase;color:var(--mute)}
+.chip.mk[aria-pressed=true]{background:var(--rust);border-color:var(--rust)}
+/* concerns */
+.cgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:10px}
+.cbtn{text-align:left;border:1.5px solid var(--line);background:var(--bg);border-radius:4px;padding:12px 14px;cursor:pointer;display:flex;flex-direction:column;gap:3px;min-width:0}
+.cbtn b{font-family:var(--serif)}
+.cbtn span{font:400 13.5px/1.4 var(--sans);color:var(--mute)}
+.cbtn[aria-pressed=true]{border-color:var(--ochre);background:var(--ochre-t)}
+.cbtn:hover{border-color:var(--fg)}
+.detail{background:var(--ochre-t);border-radius:4px;padding:14px 16px;margin:10px 0}
+.detail h4{margin:0 0 6px;font-size:17px}
+.detail ul{margin:0;padding-left:20px;font:400 14.5px/1.55 var(--sans)}
+.cap{font:500 13px var(--sans);color:var(--mute);margin:10px 0 0}
+/* people */
+.slots{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;margin:8px 0 18px}
+.slot{border:1.5px dashed var(--line);border-radius:4px;padding:12px 14px;background:transparent;text-align:left;cursor:pointer;display:flex;flex-direction:column;gap:4px}
+.slot:hover,.slot.on{border-color:var(--teal);border-style:solid}
+.slot b{font:600 15px var(--sans)}
+.slot span{font:400 13.5px/1.4 var(--sans);color:var(--mute)}
+.slot .n{font:600 12px var(--sans);color:var(--teal)}
+.form{display:grid;grid-template-columns:1fr 1fr;gap:10px;background:var(--tint);border-radius:4px;padding:14px;margin:6px 0 14px}
+.form .full{grid-column:1/-1}
+.form label{font:600 12px var(--sans);letter-spacing:.05em;text-transform:uppercase;color:var(--mute);display:block;margin-bottom:4px}
+@media(max-width:560px){.form{grid-template-columns:1fr}}
+.person{display:flex;gap:12px;justify-content:space-between;align-items:flex-start;border-top:1px solid var(--line);padding:12px 0}
+.person .who{min-width:0}
+.person b{display:block}
+.tag{display:inline-block;font:600 12px var(--sans);letter-spacing:.04em;background:var(--teal-t);color:var(--teal);border-radius:3px;padding:2px 8px;margin-right:6px}
+.person .how,.person .note{font:400 14.5px/1.45 var(--sans);color:var(--mute);overflow-wrap:anywhere}
+/* picture */
+.pic{display:grid;gap:18px}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:20px 22px}
+.panel h2{font-size:22px;margin-bottom:10px}
+.bars{display:grid;gap:12px}
+.brow{display:grid;grid-template-columns:minmax(0,1fr) 112px;gap:6px 14px;align-items:center}
+.brow .l{font:400 15px/1.35 var(--serif);min-width:0}
+.brow .l b{color:var(--c)}
+.meter{display:flex;gap:4px}
+.meter i{flex:1;height:14px;border-radius:2px;background:var(--line)}
+.meter i.f{background:var(--c,var(--accent))}
+.checks{list-style:none;margin:0;padding:0;display:grid;gap:6px;font:500 14.5px var(--sans)}
+.checks li{display:flex;gap:10px;align-items:center}
+.checks .m{width:20px;height:20px;border-radius:50%;border:2px solid var(--line);display:inline-grid;place-items:center;font-size:12px;flex:none}
+.checks .ok .m{background:var(--teal);border-color:var(--teal);color:#fff}
+.checks button{all:unset;cursor:pointer;display:flex;gap:10px;align-items:center}
+.checks button:focus-visible{outline:3px solid var(--focus);outline-offset:3px}
+.ladder{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.ladder li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;align-items:center;font-size:16px}
+.ladder .meter{width:112px}
+.ladder .meter i{--c:var(--teal)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+@media(max-width:620px){.two{grid-template-columns:1fr}}
+.next{border-top:1px solid var(--line);padding:14px 0;display:flex;gap:12px;justify-content:space-between;align-items:center;flex-wrap:wrap}
+.next .t{min-width:0;flex:1 1 220px}
+.handin{background:var(--rust-t);border-radius:6px;padding:20px 22px}
+.handin h2{font-size:22px}
+.mailrow{display:flex;gap:8px;align-items:center;flex-wrap:wrap;font:600 16px var(--sans);margin:6px 0 14px}
+.mailrow code{font:600 16px var(--sans);background:var(--surface);border:1px solid var(--line);border-radius:4px;padding:6px 10px;user-select:all}
+.toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--accent);color:var(--on-accent);font:500 14px var(--sans);padding:10px 16px;border-radius:4px;opacity:0;pointer-events:none;transition:opacity .2s;max-width:90vw}
+.toast.on{opacity:1}
+footer{font:400 13.5px/1.6 var(--sans);color:var(--mute);margin-top:28px;border-top:1px solid var(--line);padding-top:14px}
+footer a{color:var(--mute)}
+.themebtn{all:unset;cursor:pointer;font:500 13px var(--sans);color:var(--mute);text-decoration:underline}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+.layer{border-top:1px solid var(--line);padding:14px 0 6px}.layer h4{margin:0 0 6px;font:700 19px var(--serif)}
+</style>
+<div class="wrap"><div class="bar" id="bar"></div><main id="app"></main>
+<footer><div>Everything you type stays in this browser. Nothing is sent anywhere unless you choose to copy it and send it yourself.</div>
+<div>Questions, comments, complaints, or concerns? I am all ears! <a href="mailto:teaching@jsaaron.com">teaching@jsaaron.com</a> or <a href="https://jsaaron.com" target="_blank" rel="noopener">jsaaron.com</a></div>
+<div>© 2026 Joshua Aaron. All rights reserved.</div></footer></div><div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script>
+(function(){
+var KEY='count-me-in-booklet-v1';
+var SWAP=[
+ ['“I’m not a maths person.”','“I struggled with maths and had a bad experience. With the right tools and the right teacher, I think I could learn it deeply.”'],
+ ['“I’m no good with technology.”','“Everyone can learn how to use a new tool, whether on their own or with some help. I’m sure I can save myself a lot of time and effort.”'],
+ ['“That’s not for people like me.”','“Who made this, and who is it for? I could find out what it would take for it to be for me too.”'],
+ ['“I’m not a creative person.”','“Making something can be just about the joy of making. Everyone can create something, whether it’s for sharing or just for themselves.”'],
+ ['“Computers are too complicated.”','“Computers felt complicated when I first met them. If I learn one small part at a time, they could become something I use with confidence.”']];
+var TOOLS=[
+ ['Newspapers, blogs and sites','I find out who owns one paper or site I read often.','We compare what two reports of one story leave out.','I ask where they last read something they trusted, and why.','RTÉ, BBC, The Irish Times, Substack'],
+ ['Radio and music streaming','I notice what the app plays next and ask who chose it.','We swap a playlist and each name one track we didn’t know.','I ask them to play me a song and say what they like.','RTÉ Radio, Spotify, Apple Music'],
+ ['Television and streaming','I compare the home screen with what I came to watch.','We compare what each of our home screens recommends.','I watch one episode they like and ask what they’d change.','RTÉ Player, Netflix, Disney+'],
+ ['Work software and office','I find one feature I never use in a tool I use weekly.','I ask a colleague how they do a task that takes me too long.','I ask them to show me something they do on a computer.','Microsoft Office, Google Docs'],
+ ['Email and messaging','I notice which messages I answer without thinking.','We compare how we each handle a busy group chat.','I ask what they like about messaging their friends.','Gmail, Outlook, WhatsApp'],
+ ['Search engines','I find which results on the page are marked as adverts.','We search the same question and compare our first results.','I ask where they go first when they want to know something.','Google, Bing, DuckDuckGo'],
+ ['Phones, apps and games','I switch off notifications from one app and see what changes.','We swap one setting that has helped each of us.','My family agrees on one time or place to put phones away.','Roblox, Minecraft, Fortnite'],
+ ['Social networks and feeds','Of my first ten posts, I count those from people I know.','We compare what our feeds show us on first open.','I ask how they keep in touch with friends, and on which app.','Facebook, Instagram, LinkedIn'],
+ ['Video feeds','I use “why am I seeing this” where an app offers it.','We compare what our feeds show us on the same topic.','I ask which accounts they follow and why they like them.','TikTok, YouTube, Snapchat'],
+ ['AI chatbots and assistants','I ask something I know the answer to, then check sources.','We ask the same question twice and compare the answers.','I ask what they think a chatbot is, and I listen first.','ChatGPT, Claude, Gemini, Copilot'],
+ ['AI images, video and voices','I look at one online picture and ask if a tool made it.','We each guess whether a picture is real, then check.','I ask what they’ve seen that looked real and wasn’t.','Midjourney, Sora, ElevenLabs'],
+ ['AI inside tools I use','I find one AI feature switched on in my phone.','We compare which AI features we each have switched on.','I ask which AI features they notice in the apps they use.','Copilot in Word, Gemini in Gmail']];
+var TGROUPS=[['Reading, listening and watching',0,3],['Work, communication and search',3,6],['Phones, apps and feeds',6,9],['AI tools',9,12]];
+var TL=['On my own','With a friend or partner','With my child'];
+var MK=['I can try that','Already a habit','I’m skeptical'];
+var CONC=[
+ ['Corporate taxes','Where do the company’s profits and taxes go?',['Ireland’s 15% rate for large firms','Apple’s €13bn Irish tax case','Free services paid for by ads','Profits booked in low-tax places','EU global minimum tax rules','Tax paid vs profit made']],
+ ['Attention and time','What do they ask of my attention?',['Autoplay and streaks','Notification summaries','Ireland’s right to disconnect code','Schools limiting phones','Phone-free times at home','Infinite scroll']],
+ ['Privacy and security','Who can see what I share, and could these be used to scam or hack us?',['GDPR: see and delete your data','Smart speakers and cameras','Voice-cloning scams','Phishing texts posing as An Post','The HSE ransomware attack','Passkeys and two-factor sign-in']],
+ ['Concentration of power','Who or what holds power and controls platforms?',['A few firms run the cloud','Two firms run the app stores','EU Digital Markets Act','Governments blocking services','A handful of AI labs','Terms you can’t negotiate']],
+ ['Bias and fairness','Who’s left out or misrepresented?',['Face recognition and skin tone','Voice assistants and accents','Hiring tools that copy the past','EU AI Act high-risk rules','Image tools and stereotypes','Accessibility gaps in apps']],
+ ['Impact on children','What might they do to a child’s day, friendships, learning or self-image?',['PEGI age ratings on games','Webwise.ie and CyberSafeKids','Instagram teen accounts','Online Safety Code (Ireland)','Strangers in game chats','Age checks on sign-up']],
+ ['Environmental costs','What energy, materials, infrastructure and water do they use or require?',['Data centres and Irish electricity','AI training energy','Phone upgrade cycles','EU right to repair','Greenwashing','Climate misinformation']],
+ ['Accuracy and misinformation','How would I know if they were wrong or meant to mislead?',['Confident but wrong chatbots','Deepfake ads of public figures','Fake reviews','TheJournal.ie FactCheck','EU AI Act labels for AI content','AI summaries that skip sources']],
+ ['Advertising','Who’s trying to sell me something, and how?',['Sponsored search results','Influencer posts and ASAI rules','Ads tuned to your data','EU limits on ads to children','In-game purchases','Ads that look like content']],
+ ['Labour practices and jobs','Who does the work behind them, and what happens to jobs?',['Content moderators in Dublin','People labelling data for AI','Delivery riders on apps','Translators losing work','Trade unions','Self-checkouts and automation']],
+ ['Education and training','How might these change how my child learns and is taught?',['AI tutors and homework help','Performing vs understanding','Handwriting vs typing','The digital native myth','School policies on AI use','Training for teachers and parents']],
+ ['Social impacts','How do they change the way we treat each other?',['Group chats at school','Coco’s Law on harmful messages','Phones at the dinner table','Support for isolated people','Cyberbullying','Friendship over distance']]];
+
+var LAYERS=[
+ ['Functional literacy','Decoding text so that we can navigate a written world. Society expects it of everyone and funds schools, tutors and adult literacy services to build it. On its own it makes a person productive and dependable, but not troublesome.','When did you last feel that decoding was not enough?'],
+ ['Powerful literacy','The kind that leads to positions of power and authority. It means creating meaning, not only decoding it. A complaint to a phone company, a letter to a councillor, a newspaper article, or a workplace policy is a way of changing other minds.','When did you last write something to change someone’s mind?'],
+ ['Media literacy','Newspapers, books, plays, photography, film, radio, television, podcasts and video. Many sharp people struggle to say what they think about the world because no one ever asked, and they do not know which formats are possible.','Which format would you use to say what you think about the world?'],
+ ['Digital literacy','Taking media onto the internet and onto phones and platforms. It means using them to generate things, not only to tap and click, and recognising what makes a good source.','How do you decide whether a source is a good one?'],
+ ['Algorithm and attention literacy','The literacy of feeds and the attention economy. Why does my feed look different from yours? What consent did I give? Who benefits when an advert looks like an article?','What is one thing in your feed that you never asked for?'],
+ ['AI literacy','Asking a few key questions of any AI tool. It adds to the other literacies and does not replace them, and it gives us new lenses and new contexts for new tools.','Which of the six questions on card 5 would you ask first?']];
+var AIQ=['What is it?','Who made it?','What are its limits and behaviours?','Who benefits?','What happens to what I put in?','How does it fail?'];
+var STEPS=[['Start','welcome'],['Identity','identity'],['Layers','layers'],['Tools','tools'],['AI questions','ai'],['Concerns','match'],['Your stock-take','take']];
+function blank(){return {step:0,seen:[],month:'',idq:['','',''],say:'',swap:[],layers:[0,0,0,0,0,0],tools:{},aiTool:'',aiq:[0,0,0,0,0,0],map:{},cur:0,openC:-1,name:''}}
+var S=load();
+function tool(i){return S.tools[i]||(S.tools[i]={me:0,kid:0,t:[0,0,0],open:0})}
+function mapOf(i){return S.map[i]||(S.map[i]=[])}
+function covered(i){switch(STEPS[i][1]){
+ case 'welcome':return true;
+ case 'identity':return S.idq.some(Boolean)||S.swap.length>0||!!S.say;
+ case 'layers':return S.layers.some(Boolean);
+ case 'tools':return Object.keys(S.tools).some(function(k){var t=S.tools[k];return t.me||t.kid||t.t.some(Boolean)});
+ case 'ai':return S.aiq.some(Boolean)||!!S.aiTool;
+ case 'match':return Object.keys(S.map).some(function(k){return S.map[k].length});
+ case 'take':return !!S.month}}
+var V={
+welcome:function(){return '<div class="card"><p class="eyebrow">A session on AI literacy by Joshua Aaron</p><h1>The Grownups Must Be Crazy</h1><hr class="rule">'+
+ '<p class="lede">Literacy for our community’s children starts with us, and with the quality of our own literacy.</p>'+
+ '<p>This is the take-stock part of the evening. Seven short cards ask you to look at the sentences you say about yourself, the layers of literacy, the tools your family uses, and the questions those tools raise. Nothing here teaches you to use a chatbot better. It helps you notice how each tool fits into a larger set of contexts, which is the habit of mind that literacy is.</p>'+
+ '<p class="mute">The route follows the talk. Everything you type stays in this browser, and your answers will be here if you come back.</p>'+
+ '<div class="nav"><span></span><button class="btn" data-act="go" data-i="1">Start</button></div></div>'},
+identity:function(){var h='<div class="card"><p class="eyebrow">Subject identities</p><h2>Which subject did you decide, a long time ago, was not for you?</h2>'+
+ '<p>A subject identity is the picture we hold of ourselves in relation to a subject, such as “I’m a maths person” or “I’m not a computer person.” The idea comes from Robert Moses and the Algebra Project, where students shut themselves off from whole futures because they believed a subject was not for them.</p>'+
+ '<p>A statement about your ability is often a temporary description of what you can do in the context you happen to be in. A gap in skill is different from your identity and your relationship to the tool. Two people can have the same facility with Word, and one of them feels useless every time they touch it.</p>'+
+ '<p class="q">Who or what shaped that decision, and when?</p>'+ta('idq.0','A teacher, a bad exam, something someone said…',S.idq[0])+
+ '<p class="q">What might your child have noticed about the way you speak about that subject?</p>'+ta('idq.1','',S.idq[1])+
+ '<p class="q">Which subject would you like to feel more at home in?</p>'+ta('idq.2','',S.idq[2])+
+ '<h3>What we often hear, and what we could try</h3><p class="mute">Tap any reply you would like to try saying.</p><div class="swap"><div class="h">What we often hear</div><div class="h">What we could try</div>';
+ SWAP.forEach(function(r,i){h+='<div>'+esc(r[0])+'</div><div class="try" role="button" tabindex="0" data-act="swap" data-i="'+i+'" aria-pressed="'+has(S.swap,i)+'">'+esc(r[1])+(has(S.swap,i)?'<small>I’d try this</small>':'')+'</div>'});
+ return h+'</div><p class="q">What do you often say about a subject, and what could you try saying instead?</p>'+ta('say','',S.say)+nav()+'</div>'},
+layers:function(){var h='<div class="card"><p class="eyebrow">Layers of literacy</p><h2>Which layers would you like to understand better?</h2>'+
+ '<p>Finn separates education that leads to powerful literacy from education that leads to functional literacy. Most of our resources go to decoding and far fewer to the literacies that give people power. The layers below are not levels in a video game. You can work on many at once, because they are interconnected.</p>';
+ LAYERS.forEach(function(l,i){var v=S.layers[i];h+='<div class="layer"><h4>'+esc(l[0])+'</h4><p>'+esc(l[1])+'</p><p class="q" style="margin:8px 0">'+esc(l[2])+'</p><div class="chips">'+
+  '<button class="chip" aria-pressed="'+(v===1)+'" data-act="lay" data-i="'+i+'" data-v="1">I feel on solid ground</button><button class="chip mk" aria-pressed="'+(v===2)+'" data-act="lay" data-i="'+i+'" data-v="2">I would like to understand this better</button></div></div>'});
+ return h+nav()+'</div>'},
+tools:function(){var h='<div class="card"><p class="eyebrow">Your tools</p><h2>Which of these do you and your child use?</h2>'+
+ '<p>Twelve media and tools sit in four groups. Mark who uses each one. Open “Try something” to pick a small step you could take on your own, with a friend or partner, or with your child.</p>';
+ TGROUPS.forEach(function(g){h+='<h3>'+esc(g[0])+'</h3>';
+  for(var i=g[1];i<g[2];i++){var t=tool(i),T=TOOLS[i];
+   h+='<div class="tool"><div class="row"><div class="nm">'+esc(T[0])+'<span class="ex">'+esc(T[4])+'</span></div>'+
+    '<button class="chip" aria-pressed="'+!!t.me+'" data-act="tme" data-i="'+i+'">I use it</button><button class="chip" aria-pressed="'+!!t.kid+'" data-act="tkid" data-i="'+i+'">My child uses it</button>'+
+    '<button class="btn ghost sm" data-act="topen" data-i="'+i+'" aria-expanded="'+!!t.open+'">'+(t.open?'Hide':'Try something')+'</button></div>';
+   if(t.open){h+='<div class="tools-try">';for(var k=0;k<3;k++)h+='<div class="t"><div class="w">'+TL[k]+'</div><div>'+esc(T[k+1])+'</div><div class="chips" style="margin-top:6px">'+MK.map(function(m,mi){return '<button class="chip mk" aria-pressed="'+(t.t[k]===mi+1)+'" data-act="tmk" data-i="'+i+'" data-k="'+k+'" data-v="'+(mi+1)+'">'+m+'</button>'}).join('')+'</div></div>';h+='</div>'}
+   h+='</div>'}});
+ return h+nav()+'</div>'},
+ai:function(){var h='<div class="card"><p class="eyebrow">AI literacy</p><h2>Six questions to ask of any AI tool</h2>'+
+ '<p>You do not need to understand very much about a tool to understand how it functions in its setting. We can plan towns without knowing how to build the batteries in our cars, but we should know how charging works and how fast the cars go.</p>'+
+ '<p class="q">Pick one AI tool you or your child has used.</p><input type="text" id="ait" data-bind="aiTool" value="'+esc(S.aiTool)+'" placeholder="A chatbot, an image tool, a voice assistant…" autocomplete="off">'+
+ '<h3>Could you answer these about it?</h3>';
+ AIQ.forEach(function(q,i){var v=S.aiq[i];h+='<div class="tool" style="display:flex;gap:10px 14px;align-items:center;flex-wrap:wrap"><div class="nm" style="flex:1 1 220px;font-weight:600">'+(i+1)+'. '+esc(q)+'</div><div class="chips"><button class="chip" aria-pressed="'+(v===1)+'" data-act="aiq" data-i="'+i+'" data-v="1">I could answer</button><button class="chip mk" aria-pressed="'+(v===2)+'" data-act="aiq" data-i="'+i+'" data-v="2">I would find out</button></div></div>'});
+ h+='<div class="detail" style="margin-top:22px;background:var(--teal-t)"><h4>The question every child will ask</h4><p style="margin:0 0 8px">“Why did you say that?” A chatbot’s answer is the most plausible response given its training. It is not a report on its own processes, so asking for its reasons assumes a faculty it does not have.</p><p style="margin:0">A more useful question goes to the people who built it. What data, instructions and design choices made this answer likely?</p></div>';
+ return h+nav()+'</div>'},
+match:function(){var c=S.cur,m=mapOf(c);
+ var h='<div class="card"><p class="eyebrow">Concerns</p><h2>Which issues come to mind for each tool?</h2>'+
+ '<p>Pick a tool, then tap the issues that you care about, worry about, or think matter for it. Move through as many tools as you like. The last card turns your taps into a map.</p><div class="chips" style="margin-bottom:18px">';
+ TOOLS.forEach(function(t,i){var n=(S.map[i]||[]).length;h+='<button class="chip" aria-pressed="'+(i===c)+'" data-act="cur" data-i="'+i+'">'+esc(t[0])+(n?' · '+n:'')+'</button>'});
+ h+='</div><h3 style="margin-top:6px">'+esc(TOOLS[c][0])+'</h3><div class="cgrid">';
+ CONC.forEach(function(x,i){h+='<button class="cbtn" aria-pressed="'+has(m,i)+'" data-act="cc" data-i="'+i+'"><b>'+esc(x[0])+'</b><span>'+esc(x[1])+'</span></button>'});
+ h+='</div>';
+ if(S.openC>-1){var x=CONC[S.openC];h+='<div class="detail"><h4>'+esc(x[0])+': some places to start</h4><ul>'+x[2].map(function(e){return '<li>'+esc(e)+'</li>'}).join('')+'</ul></div>'}
+ return h+nav()+'</div>'},
+take:function(){var n=0;STEPS.slice(0,-1).forEach(function(s,i){if(covered(i))n++});
+ var h='<div class="pic"><div class="panel"><p class="eyebrow">Your stock-take</p><h2>Here is where you are</h2><p>You have answered something on '+n+' of '+(STEPS.length-1)+' cards. Tap a card to add more.</p><ul class="checks">';
+ STEPS.slice(0,-1).forEach(function(s,i){var ok=covered(i);h+='<li class="'+(ok?'ok':'')+'"><button data-act="go" data-i="'+i+'"><span class="m">'+(ok?'✓':'')+'</span>'+esc(s[0])+'</button></li>'});
+ h+='</ul></div>';
+ /* layers */
+ var solid=[],want=[];S.layers.forEach(function(v,i){if(v===1)solid.push(LAYERS[i][0]);if(v===2)want.push(LAYERS[i][0])});
+ h+='<div class="panel"><h2>Your layers</h2>'+(solid.length||want.length?'<div class="two"><div><h3 style="margin-top:0">On solid ground</h3>'+(solid.length?'<ul style="margin:0;padding-left:20px">'+solid.map(function(x){return '<li>'+esc(x)+'</li>'}).join('')+'</ul>':'<p class="mute">None marked.</p>')+'</div><div><h3 style="margin-top:0">To understand better</h3>'+(want.length?'<ul style="margin:0;padding-left:20px">'+want.map(function(x){return '<li>'+esc(x)+'</li>'}).join('')+'</ul>':'<p class="mute">None marked.</p>')+'</div></div>':'<p class="mute">Mark the layers on card 3 and they appear here.</p>')+'</div>';
+ /* tools + AI */
+ var me=0,kid=0,tries=[];Object.keys(S.tools).forEach(function(k){var t=S.tools[k];if(t.me)me++;if(t.kid)kid++;for(var j=0;j<3;j++)if(t.t[j]===1)tries.push(TOOLS[k][j+1])});
+ var know=S.aiq.filter(function(v){return v===1}).length,find=S.aiq.filter(function(v){return v===2}).length;
+ h+='<div class="two"><div class="panel"><h2>Tools</h2><p>You use <b>'+me+'</b> of 12. Your child uses <b>'+kid+'</b>.</p>'+(tries.length?'<p class="mute" style="font:400 14.5px var(--sans)">Small steps you chose:</p><ul style="margin:0;padding-left:20px;font:400 14.5px/1.5 var(--sans)">'+tries.slice(0,4).map(function(t){return '<li>'+esc(t)+'</li>'}).join('')+(tries.length>4?'<li>and '+(tries.length-4)+' more</li>':'')+'</ul>':'')+'</div>'+
+ '<div class="panel"><h2>AI questions</h2>'+(know+find?'<p>'+(S.aiTool?'For <b>'+esc(S.aiTool)+'</b>, you':'You')+' could answer <b>'+know+'</b> of six and would find out <b>'+find+'</b>.</p>'+(find?'<ul style="margin:0;padding-left:20px;font:400 14.5px/1.5 var(--sans)">'+S.aiq.map(function(v,i){return v===2?'<li>'+esc(AIQ[i])+'</li>':''}).join('')+'</ul>':''):'<p class="mute">Answer card 5 and they appear here.</p>')+'</div></div>';
+ /* map */
+ var cnt=CONC.map(function(_,i){return 0}),tt=[];Object.keys(S.map).forEach(function(k){var a=S.map[k];a.forEach(function(ci){cnt[ci]++});if(a.length)tt.push([+k,a.length])});
+ var top=cnt.map(function(c,i){return [i,c]}).filter(function(x){return x[1]>0}).sort(function(a,b){return b[1]-a[1]}).slice(0,5);var mx=top.length?top[0][1]:1;
+ tt.sort(function(a,b){return b[1]-a[1]});
+ h+='<div class="panel"><h2>Your concern map</h2>';
+ if(top.length){h+='<h3 style="margin-top:0">Issues you raised most often</h3><div class="bars">'+top.map(function(x){var w=Math.max(8,Math.round(x[1]/mx*100));return '<div class="brow" style="grid-template-columns:minmax(0,1fr) 140px"><div class="l">'+esc(CONC[x[0]][0])+'</div><div style="display:flex;align-items:center;gap:8px"><div style="height:14px;border-radius:2px;background:var(--ochre);width:'+w+'%"></div><span style="font:600 13px var(--sans)">'+x[1]+'</span></div></div>'}).join('')+'</div>'+
+  '<h3>Tools that raised the most</h3><p>'+tt.slice(0,3).map(function(x){return '<b>'+esc(TOOLS[x[0]][0])+'</b> ('+x[1]+')'}).join(', ')+'.</p>'}
+ else h+='<p class="mute">Tap issues on card 6 and your map appears here.</p>';
+ h+='</div>';
+ h+='<div class="panel"><h2>One small thing in the next month</h2>'+ta('month','What is one small thing you could do?',S.month)+'</div>';
+ h+='<div class="handin"><h2>Where this goes next</h2><p>Literacy works only in community. The way forward is small groups, a dozen or so adults, who engage with these tools, systems and their implications together. It is not a checklist. It is a never-ending process, and education is a process of living and not a preparation for future living.</p>'+
+ '<p>If you would like to be part of a group, or know someone who should be, tell me. Copy your stock-take and send it with your name.</p>'+
+ '<label for="nm" style="font:600 12px var(--sans);letter-spacing:.05em;text-transform:uppercase;color:var(--mute)">Your name (optional)</label><input type="text" id="nm" data-bind="name" value="'+esc(S.name)+'" autocomplete="name" style="margin:6px 0 14px">'+
+ '<div class="mailrow"><span>Send it to</span><code>teaching@jsaaron.com</code><button class="btn ghost sm" data-act="copymail">Copy address</button></div>'+
+ '<div style="display:flex;gap:10px;flex-wrap:wrap"><button class="btn" data-act="copyall">Copy my stock-take</button><a class="btn ghost" style="text-decoration:none;display:inline-block" href="mailto:teaching@jsaaron.com?subject=My%20stock-take">Open an email</a></div></div>'+
+ '<div class="nav"><button class="btn ghost" data-act="go" data-i="'+(STEPS.length-2)+'">Back</button><button class="themebtn" data-act="reset">Clear my answers</button></div></div>';
+ return h}};
+function summary(){var L=['STOCK-TAKE: The Grownups Must Be Crazy','Name: '+(S.name||'(not given)'),''];
+ if(S.idq.some(Boolean)||S.say){L.push('SUBJECT IDENTITIES');S.idq.forEach(function(x,i){if(x)L.push(['Who or what shaped it: ','What my child may have noticed: ','Subject I would like to feel at home in: '][i]+x)});if(S.say)L.push('Phrase to change: '+S.say);S.swap.forEach(function(i){L.push('- I would try replacing '+SWAP[i][0])});L.push('')}
+ var solid=[],want=[];S.layers.forEach(function(v,i){if(v===1)solid.push(LAYERS[i][0]);if(v===2)want.push(LAYERS[i][0])});
+ if(solid.length||want.length){L.push('LAYERS OF LITERACY');if(solid.length)L.push('- On solid ground: '+solid.join(', '));if(want.length)L.push('- To understand better: '+want.join(', '));L.push('')}
+ var me=[],kid=[];Object.keys(S.tools).forEach(function(k){var t=S.tools[k];if(t.me)me.push(TOOLS[k][0]);if(t.kid)kid.push(TOOLS[k][0])});
+ if(me.length||kid.length){L.push('TOOLS');if(me.length)L.push('- I use: '+me.join(', '));if(kid.length)L.push('- My child uses: '+kid.join(', '));L.push('')}
+ if(S.aiq.some(Boolean)){L.push('AI QUESTIONS'+(S.aiTool?' ('+S.aiTool+')':''));AIQ.forEach(function(q,i){if(S.aiq[i])L.push('- '+q+' '+(S.aiq[i]===1?'I could answer.':'I would find out.'))});L.push('')}
+ var rows=[];Object.keys(S.map).forEach(function(k){if(S.map[k].length)rows.push('- '+TOOLS[k][0]+': '+S.map[k].map(function(i){return CONC[i][0]}).join(', '))});
+ if(rows.length){L.push('CONCERNS BY TOOL');L=L.concat(rows);L.push('')}
+ if(S.month){L.push('ONE SMALL THING IN THE NEXT MONTH',S.month,'')}
+ return L.join('\n').trim()}
+var H={
+ swap:function(el,i){toggle(S.swap,i)},
+ lay:function(el,i,v){S.layers[i]=S.layers[i]===+v?0:+v},
+ aiq:function(el,i,v){S.aiq[i]=S.aiq[i]===+v?0:+v},
+ tme:function(el,i){tool(i).me=tool(i).me?0:1},tkid:function(el,i){tool(i).kid=tool(i).kid?0:1},topen:function(el,i){tool(i).open=tool(i).open?0:1},
+ tmk:function(el,i,v){var t=tool(i),k=+el.dataset.k;t.t[k]=t.t[k]===+v?0:+v},
+ cur:function(el,i){S.cur=i;S.openC=-1},
+ cc:function(el,i){var m=mapOf(S.cur);toggle(m,i);S.openC=has(m,i)?i:-1},
+ copyall:function(){copy(summary(),'Stock-take copied. Paste it into an email.');return false}};
+
+function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+function $(s,r){return (r||document).querySelector(s)}
+function has(a,v){return a.indexOf(v)>-1}
+function toggle(a,v){var i=a.indexOf(v);if(i>-1)a.splice(i,1);else a.push(v)}
+function toast(m){var t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(toast.h);toast.h=setTimeout(function(){t.classList.remove('on')},2200)}
+function load(){var b=blank();try{var r=JSON.parse(localStorage.getItem(KEY)||'null');if(r&&typeof r==='object'){for(var k in b)if(k in r)b[k]=r[k]}}catch(e){}return b}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+function bar(){
+  var h='<div class="top"><span><b>'+esc(STEPS[S.step][0])+'</b></span><span>Card '+(S.step+1)+' of '+STEPS.length+'</span></div><div class="dots" role="list">';
+  STEPS.forEach(function(s,i){var c=i===S.step?'here':(has(S.seen,i)?'done':'');
+    h+='<button class="'+c+'" data-act="go" data-i="'+i+'" aria-label="Go to '+esc(s[0])+'"'+(i===S.step?' aria-current="step"':'')+'></button>'});
+  $('#bar').innerHTML=h+'</div>';
+}
+function go(i){if(!has(S.seen,S.step))S.seen.push(S.step);S.step=Math.max(0,Math.min(STEPS.length-1,i));save();render();window.scrollTo({top:0})}
+function nav(){var last=S.step===STEPS.length-1;
+  return '<div class="nav">'+(S.step>0?'<button class="btn ghost" data-act="go" data-i="'+(S.step-1)+'">Back</button>':'<span></span>')+
+  (last?'':'<button class="btn" data-act="go" data-i="'+(S.step+1)+'">'+(S.step===STEPS.length-2?'See my picture':'Next')+'</button>')+'</div>'}
+function ta(path,ph,val){return '<textarea data-bind="'+path+'" placeholder="'+esc(ph||'')+'">'+esc(val)+'</textarea>'}
+function scale(act,idx,val,lo,hi){var b='';for(var n=1;n<=5;n++)b+='<button role="radio" aria-checked="'+(val===n)+'" aria-label="'+n+' of 5" data-act="'+act+'" data-i="'+idx+'" data-v="'+n+'"></button>';
+  return '<div class="scale"><span class="lo">'+esc(lo)+'</span><div class="boxes" role="radiogroup">'+b+'</div><span class="hi">'+esc(hi)+'</span></div>'}
+function chips(items,sel,act){return '<div class="chips">'+items.map(function(t){return '<button class="chip" aria-pressed="'+has(sel,t)+'" data-act="'+act+'" data-v="'+esc(t)+'">'+esc(t)+'</button>'}).join('')+'</div>'}
+function meter(n){var s='<div class="meter" aria-label="'+n+' out of 5">';for(var i=1;i<=5;i++)s+='<i class="'+(i<=n?'f':'')+'"></i>';return s+'</div>'}
+function copy(text,msg){
+  function fb(){var a=document.createElement('textarea');a.value=text;a.style.cssText='position:fixed;opacity:0';document.body.appendChild(a);a.select();var ok=false;try{ok=document.execCommand('copy')}catch(e){}a.remove();toast(ok?msg:'Select the text and copy it by hand.')}
+  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(text).then(function(){toast(msg)},fb)}else fb()}
+function render(){bar();$('#app').innerHTML=V[STEPS[S.step][1]]()}
+function setPath(p,v){var k=p.split('.');if(k.length===2)S[k[0]][+k[1]]=v;else S[k[0]]=v}
+document.addEventListener('input',function(e){var t=e.target;
+  if(t.dataset.bind){setPath(t.dataset.bind,t.value);save()}
+  else if(t.dataset.draft){S.draft[t.dataset.draft]=t.value;save()}});
+document.addEventListener('keydown',function(e){var t=e.target;
+  if((e.key==='Enter'||e.key===' ')&&t.getAttribute&&t.getAttribute('role')==='button'&&t.dataset.act){e.preventDefault();t.click()}
+  if(e.key==='Enter'&&t.dataset&&t.dataset.draft){e.preventDefault();var b=$('[data-act=addp]');if(b)b.click()}});
+document.addEventListener('click',function(e){
+  var el=e.target.closest('[data-act]');if(!el)return;
+  var a=el.dataset.act,i=+el.dataset.i,v=el.dataset.v,r=true;
+  if(a==='go'){go(i);return}
+  if(a==='reset'){if(el.dataset.sure){S=blank();save();go(0);toast('Cleared')}else{el.dataset.sure=1;el.textContent='Tap again to clear everything'}return}
+  if(a==='copymail'){copy('teaching@jsaaron.com','Address copied');return}
+  if(H[a])r=H[a](el,i,v);
+  if(r!==false){save();var y=window.scrollY;render();window.scrollTo({top:y})}});
+
+render();
+})();
+</script>
+
+</body></html>
