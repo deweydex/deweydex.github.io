@@ -10,13 +10,13 @@ jsaaron.com was briefly set as a custom domain on 26 December and then removed f
 
 ## The forwarding rule
 
-In Squarespace Domains → jsaaron.com → Website → Domain Forwarding Rules, one rule:
+In Squarespace Domains → jsaaron.com → Website → Domain forwarding, one rule:
 
 - subdomains `@` and `www`;
 - destination `deweydex.github.io`, typed without `https://`;
 - Temporary Redirect (302), so that browsers do not remember it for good if jsaaron.com is ever pointed somewhere else;
-- Maintain paths, so `jsaaron.com/teaching/` lands on `deweydex.github.io/teaching/`. Links to old Superhuman pages land on the site's `404.html`, which points to Teaching;
-- SSL switched on.
+- path forwarding set to Forward path, so `jsaaron.com/teaching/` lands on `deweydex.github.io/teaching/`. Links to old Superhuman pages land on the site's `404.html`, which points to Teaching;
+- no SSL setting to change: Squarespace makes and renews the certificate itself.
 
 Squarespace will not let you edit DNS records while forwarding is on. To change a record, for example for email, remove the rule, make the change and add the rule again.
 
@@ -36,7 +36,7 @@ DNSSEC was switched off in Squarespace on 26 December. It had been turned on in 
 
 ## Checking it
 
-`jsaaron.com`, `www.jsaaron.com` and `jsaaron.com/teaching/` should all land on the matching page at deweydex.github.io, over http and over https. The certificate for `https://jsaaron.com` comes from Squarespace, which issues it once it sees the domain pointing at its servers; Squarespace allows up to 48 hours.
+`jsaaron.com`, `www.jsaaron.com` and `jsaaron.com/teaching/` should all land on the matching page at deweydex.github.io, over http and over https. The certificate for `https://jsaaron.com` comes from Squarespace, which issues it once it sees the domain pointing at its servers; Squarespace allows up to 48 hours. If it is still missing after that, contact Squarespace support.
 
 ## Making jsaaron.com the site's own address instead
 
