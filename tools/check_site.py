@@ -86,6 +86,26 @@ def mail_records():
     return f"{len(names)} Google mail servers"
 
 
+def resolvers_agree(name):
+    """Google's and Cloudflare's public DNS should give the same addresses for `name`, every time.
+    Google answers from many caches, so it is asked several times. A "server failure" there, or a
+    cache still holding old addresses, is what visitors whose devices use 8.8.8.8 run into."""
+    def addresses(url, headers={}):
+        request = urllib.request.Request(url, headers={"User-Agent": "deweydex-site-check", **headers})
+        with urllib.request.urlopen(request, timeout=30) as response:
+            data = json.load(response)
+        if data.get("Status") != 0:
+            raise AssertionError(f"{urllib.parse.urlsplit(url).hostname} says 'server failure' for {name} (DNS status {data.get('Status')})")
+        return frozenset(a["data"] for a in data.get("Answer", []) if a["type"] == 1)
+    def run():
+        cloudflare = addresses(f"https://cloudflare-dns.com/dns-query?name={name}&type=A", {"accept": "application/dns-json"})
+        google = {addresses(f"https://dns.google/resolve?name={name}&type=A") for _ in range(4)}
+        if not cloudflare or google != {cloudflare}:
+            raise AssertionError(f"Cloudflare gives {sorted(cloudflare)}, Google gives {[sorted(g) for g in google]}")
+        return f"both give {', '.join(sorted(cloudflare))}"
+    return run
+
+
 CHECKS = [
     ("The site's front page", lands_on(f"https://{SITE}/", "/", "Joshua Aaron")),
     ("The Teaching page", lands_on(f"https://{SITE}/teaching/", "/teaching/")),
@@ -95,6 +115,8 @@ CHECKS = [
     ("https://www.jsaaron.com forwards", lands_on("https://www.jsaaron.com/", "/")),
     ("http://jsaaron.com forwards", lands_on("http://jsaaron.com/", "/")),
     ("jsaaron.com keeps the path", lands_on("https://jsaaron.com/teaching/", "/teaching/")),
+    ("jsaaron.com: Google and Cloudflare DNS agree", resolvers_agree("jsaaron.com")),
+    ("www.jsaaron.com: Google and Cloudflare DNS agree", resolvers_agree("www.jsaaron.com")),
     ("Email records for jsaaron.com", mail_records),
 ]
 
