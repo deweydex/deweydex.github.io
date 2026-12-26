@@ -105,7 +105,7 @@ def blocks(body):
     return body
 
 def render(body):
-    return markdown.markdown(blocks(body), extensions=["tables", "fenced_code", "md_in_html", "attr_list", "pymdownx.arithmatex"],
+    return markdown.markdown(blocks(body), extensions=["tables", "fenced_code", "md_in_html", "attr_list", "toc", "pymdownx.arithmatex"],
                              extension_configs={"pymdownx.arithmatex": {"generic": True}})
 
 CSS = """
@@ -141,6 +141,7 @@ details{background:var(--card);border:1px solid var(--line);border-radius:8px;pa
 .pdf iframe{width:100%;height:32rem;border:1px solid var(--line);border-radius:6px;background:#fff}
 table{border-collapse:collapse;width:100%;display:block;overflow-x:auto}td,th{border:1px solid var(--line);padding:.4rem .7rem;text-align:left}
 pre{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:.8rem;overflow:auto;font-size:.88rem}img{max-width:100%;height:auto}
+.find{margin:1rem 0 1.6rem;padding:.8rem 1rem;background:var(--card);border:1px solid var(--line);border-radius:8px}.find label{display:block;font:600 .85rem system-ui,sans-serif;color:var(--muted);margin-bottom:.35rem}.find input{width:100%;font:inherit;font-size:1rem;padding:.55rem .7rem;border:1px solid var(--line);border-radius:6px;background:var(--paper);color:var(--ink)}.find-n{margin:.45rem 0 0;color:var(--muted);font-size:.93rem}.find-n:empty{display:none}.find details{background:none;border:0;padding:0;margin:.5rem 0 0}.find summary{min-height:2.2rem;font-weight:normal;color:var(--accent)}.find ol{margin:.3rem 0 .2rem;padding-left:1.4rem;columns:2 13rem;column-gap:1.5rem}.find li{break-inside:avoid;margin:.15rem 0}mark.hit{background:#ffe58a;color:#1B2A4A;border-radius:2px;padding:0 .1em}[hidden]{display:none!important}
 .kids{list-style:none;padding:0;margin:1rem 0 1.6rem;display:grid;gap:.5rem}.kids li{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:6px;padding:.55rem .9rem}.kids a{font-weight:600}.kids .n{display:block;color:var(--muted);font-size:.93rem}
 .sheet{border-top:1px solid var(--line);padding:.2rem 0 .6rem}.sheet h4{margin:1rem 0 .2rem}.sheet p{margin:.2rem 0}.crumb{margin:1.4rem 0 0;font-size:.95rem}
 .file{display:grid;grid-template-columns:auto 1fr;gap:.2rem .8rem;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:.7rem .9rem;margin:.6rem 0}
@@ -247,6 +248,32 @@ def children_of(slug):
     kids = [(m.get("order", 99), m["title"], s, m) for s, (_, _, m, _) in ALL.items() if m.get("up") == slug and m.get("listed", True)]
     return [k[2:] for k in sorted(kids, key=lambda k: (k[0], k[1]))]
 
+# A class page keeps every week on one page. When it has four weeks or more, a box at the top
+# filters the page to the weeks that mention what a student types, and a list jumps to any week.
+def find_box(body_html):
+    weeks = re.findall(r'<h2 id="([^"]+)">(.*?)</h2>', body_html, re.S)
+    if len(weeks) < 4: return ""
+    items = "".join(f"<li><a href='#{i}'>{esc(re.sub(r'<[^>]+>', '', html.unescape(t)).strip().rstrip(':'))}</a></li>" for i, t in weeks)
+    return ("<div class='find' data-find><label for='find-q'>Search this page</label>"
+            "<input id='find-q' type='search' placeholder='A word, a date or a file name' autocomplete='off'>"
+            "<p class='find-n' aria-live='polite'></p>"
+            f"<details class='weeks'><summary>Weeks and sections ({len(weeks)})</summary><ol>{items}</ol></details></div>")
+
+FIND_JS = """(function(){var box=document.querySelector('[data-find]');if(!box)return;
+if(/[?&]edit(=|&|$)/.test(location.search)){box.hidden=true;return}
+var root=box.parentNode,kids=[].slice.call(root.children),groups=[],cur=null;
+kids.slice(kids.indexOf(box)+1).forEach(function(el){if(el.tagName==='SCRIPT')return;
+if(el.tagName==='H2'||!cur){cur={els:[]};groups.push(cur)}cur.els.push(el)});
+var input=box.querySelector('input'),note=box.querySelector('.find-n');
+function clear(){[].slice.call(root.querySelectorAll('mark.hit')).forEach(function(m){m.replaceWith(document.createTextNode(m.textContent))});root.normalize()}
+function mark(el,q){var w=document.createTreeWalker(el,NodeFilter.SHOW_TEXT,null),list=[],n;while((n=w.nextNode()))list.push(n);
+list.forEach(function(t){var i=t.data.toLowerCase().indexOf(q);if(i<0||!t.parentNode||t.parentNode.closest('script,style,mark'))return;
+var r=document.createRange();r.setStart(t,i);r.setEnd(t,i+q.length);var m=document.createElement('mark');m.className='hit';r.surroundContents(m)})}
+input.addEventListener('input',function(){var raw=input.value.trim(),q=raw.toLowerCase(),shown=0;clear();
+groups.forEach(function(g){var hit=!q||g.els.some(function(e){return e.textContent.toLowerCase().indexOf(q)>=0});
+g.els.forEach(function(e){e.hidden=!hit});if(hit&&q){shown++;g.els.forEach(function(e){mark(e,q)})}});
+note.textContent=!q?'':shown?(shown+(shown===1?' part of this page mentions':' parts of this page mention')+' “'+raw+'”.'):'Nothing on this page mentions “'+raw+'”.'})})();"""
+
 pages = 0
 for slug, (f, rel, m, b) in ALL.items():
     CURRENT[0] = f"content/pages/{rel}"
@@ -262,8 +289,10 @@ for slug, (f, rel, m, b) in ALL.items():
                  + (f"<span class='n'>{esc(km.get('summary',''))}</span>" if km.get("summary") else "") + "</li>" for s, km in kids) + "</ul>") if kids else ""
     body_html = render(b)
     local_links_ok(body_html, CURRENT[0])
+    find_html = find_box(body_html) if m.get("up") == "teaching" and m.get("listed", True) else ""
     inner = (f"<section id='top' data-src='content/pages/{rel}'><p class='crumb'>{crumb}</p>"
-             f"<h1>{esc(m['title'])}</h1><p class='lede'>{esc(m.get('summary',''))}</p>{kids_html}{prefixed(body_html, prefix)}</section>")
+             f"<h1>{esc(m['title'])}</h1><p class='lede'>{esc(m.get('summary',''))}</p>{kids_html}{find_html}{prefixed(body_html, prefix)}</section>"
+             + (f"<script>{FIND_JS}</script>" if find_html else ""))
     d = PUBLIC / slug; d.mkdir(parents=True, exist_ok=True)
     (d / "index.html").write_text(shell(m["title"] + " | " + SITE['name'], m.get('summary',''), inner, prefix, f"content/pages/{rel}"), encoding="utf-8")
     pages += 1
