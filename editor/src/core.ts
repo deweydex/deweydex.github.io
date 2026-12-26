@@ -106,7 +106,9 @@ export function hardBreaksAsSpaces(markdown: string): string {
       if (/^\|(\s*:?-+:?\s*\|)+\s*$/.test(line)) {
         return line.replace(/:?-+:?/g, (c) => (c.startsWith(":") ? ":" : "") + "---" + (c.endsWith(":") && c.length > 1 ? ":" : ""));
       }
-      const unescaped = line.replace(/\\:/g, ":");   // the directive plugin escapes a colon before a letter or digit; Python-Markdown would print the backslash
+      const unescaped = line
+        .replace(/\\:/g, ":")    // the directive plugin escapes a colon before a letter or digit; Python-Markdown would print the backslash
+        .replace(/\\&/g, "&");   // the serialiser escapes & where it could start a character reference, as in a mailto link's ?subject=…&body=…; Python-Markdown would print the backslash and break the link
       return /(?<!\\)\\$/.test(unescaped) ? unescaped.slice(0, -1) + "  " : unescaped;
     })
     .join("\n");
@@ -124,6 +126,8 @@ export interface CoreOptions {
 
 export interface Core {
   markdown(): string;
+  /** Asks for a file, as `/file` does, and puts its block where the cursor was. */
+  insertFile(): Promise<boolean>;
   destroy(): void;
 }
 
@@ -169,6 +173,13 @@ export async function mountCore(root: HTMLElement, options: CoreOptions): Promis
 
   return {
     markdown: () => asSaved(crepe.getMarkdown()),
+    insertFile: async () => {
+      if (!options.pickFile) return false;
+      const f = await options.pickFile();
+      if (!f) return false;
+      crepe.editor.action((c) => insertBlock(c, "file", f));
+      return true;
+    },
     destroy: () => crepe.destroy(),
   };
 }
