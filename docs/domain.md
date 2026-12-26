@@ -36,7 +36,9 @@ DNSSEC was switched off in Squarespace on 26 December. It had been turned on in 
 
 ## Checking it
 
-`jsaaron.com`, `www.jsaaron.com` and `jsaaron.com/teaching/` should all land on the matching page at deweydex.github.io, over http and over https. The certificate for `https://jsaaron.com` comes from Squarespace, which issues it once it sees the domain pointing at its servers; Squarespace allows up to 48 hours. If it is still missing after that, contact Squarespace support.
+`jsaaron.com`, `www.jsaaron.com` and `jsaaron.com/teaching/` should all land on the matching page at deweydex.github.io, over http and over https. The certificate for `https://jsaaron.com` comes from Squarespace, which makes and renews it itself; the first one arrived on 26 December, about an hour after forwarding was set up.
+
+`tools/check_site.py` checks all of this: the site's front page and Teaching page, dewlab, dewcode, dewmark, dewmath, dewnote, dewsharp and dewstack at their own addresses, jsaaron.com forwarding over http and https with and without `www`, the path being kept, and the Google mail records. The "Check the site" workflow (`.github/workflows/check-site.yml`) runs it at 06:17 and 18:17 UTC every day. When a check fails, the run fails, GitHub sends an email, and the run's page lists which check failed and where the address ended up. To run it by hand, open the Actions tab, choose "Check the site" and press "Run workflow". GitHub pauses scheduled workflows in a repository that has had no commits for 60 days; the Actions tab then offers to turn it back on.
 
 ## Making jsaaron.com the site's own address instead
 
