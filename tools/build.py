@@ -408,12 +408,31 @@ def octo(name, label=True):
     return OCTO_CACHE[(name, label)]
 OCTO_CSS = re.search(r"<style>(.*?)</style>", (OCTO_DIR / "head.svg").read_text(), re.S).group(1)
 
+def octo_pieces(theme):
+    """Apply the studio's optional per-part colours to all inline poses."""
+    rules = []
+    root = ":root" if theme == "light" else ":root[data-theme=dark]"
+    for piece, values in OCTO_SET.get("pieces", {}).get(theme, {}).items():
+        if not re.fullmatch(r"[a-z0-9-]+", piece) or not isinstance(values, dict):
+            continue
+        props = []
+        for prop in ("fill", "stroke"):
+            colour = values.get(prop)
+            if isinstance(colour, str) and re.fullmatch(r"#[a-fA-F0-9]{6}", colour):
+                props.append(f"{prop}:{colour}")
+                if prop == "stroke" and "-glint-" in piece:
+                    props.append("opacity:.75")
+        if props:
+            rules.append(f'{root} .octo [data-piece="{piece}"]' + "{" + ";".join(props) + "}")
+    return "".join(rules)
+
 def dark_auto(css):
     # Every rule written for the dark theme also applies when the reader left the theme on Auto and the device is dark.
     rules = re.findall(r"([^{}]*:root\[data-theme=dark\][^{}]*)\{([^{}]*)\}", css)
     return css + "@media(prefers-color-scheme:dark){" + "".join(s.replace(":root[data-theme=dark]", ":root:not([data-theme=light])").strip() + "{" + b + "}" for s, b in rules) + "}"
 DESIGN = dark_auto(re.sub(r"\s*\n\s*", "", re.sub(r"/\*.*?\*/", "", (ROOT / "tools" / "design.css").read_text(), flags=re.S))
-                   + OCTO_CSS + f":root{{{octo_vars(OCTO_SET['light'])}}}:root[data-theme=dark]{{{octo_vars(OCTO_SET['dark'])}}}")
+                   + OCTO_CSS + f":root{{{octo_vars(OCTO_SET['light'])}}}:root[data-theme=dark]{{{octo_vars(OCTO_SET['dark'])}}}"
+                   + octo_pieces("light") + octo_pieces("dark"))
 
 # Long pages close into parts that open with a round toggle: a class page into its weeks (the newest
 # open), the front page and Projects each project to its name and first sentence. The text stays in

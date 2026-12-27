@@ -21,7 +21,7 @@ for (const name of run("POSES")) {
   assert.equal((source.match(/data-long="1"/g)||[]).length,name==='head'?0:1);
   for (const [pattern] of run('PATTERNS')) {
     context.pattern = pattern;
-    run('S = merge(DEFAULTS); S.keys = {pattern,paint:{"1-0":3}}; closeUp = true');
+    run('S = merge(DEFAULTS); S.keys = {pattern,paint:{"1-0":3}}');
     for (const theme of ['light','dark']) {
       context.theme = theme;
       const svg = run('bakedSVG(theme)');
@@ -42,3 +42,36 @@ for (const name of run("POSES")) {
   }
   console.log(name, 'passed');
 }
+
+// Give every available channel a distinct colour, then reload the saved design.
+// Check the actual exported paths, including pieces shared between poses.
+const parts = run("PIECES");
+const paint = {light:{},dark:{}};
+let number = 0;
+for (const theme of ["light","dark"]) {
+  for (const [id,part] of Object.entries(parts)) {
+    const props = paint[theme][id] = {};
+    for (const channel of part.channels) props[channel] = "#"+(0x430000+number++).toString(16);
+  }
+}
+context.saved = JSON.stringify({pieces:paint});
+run("S = merge(JSON.parse(saved))");
+for (const name of run("POSES")) {
+  context.name = name;
+  for (const theme of ["light","dark"]) {
+    context.theme = theme;
+    const svg = run("pose = name; bakedSVG(theme)");
+    const seen = new Set();
+    for (const [path,id] of svg.matchAll(/<path [^>]+data-piece="([^"]+)"[^>]*>/g)) {
+      assert(!seen.has(id));
+      seen.add(id);
+      for (const [key,value] of Object.entries(paint[theme][id])) {
+        assert(path.includes(key+'="'+value+'"'),name+" "+theme+" "+id+" "+key);
+      }
+    }
+    assert.deepEqual([...seen],Array.from(run("IDS[name]")));
+  }
+}
+assert.equal(number,440);
+assert(run('designCSS().includes(\'[data-piece="eyes-eye-1"]\')'));
+console.log(number,"individual colours passed");

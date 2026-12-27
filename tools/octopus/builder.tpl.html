@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Octopus colours</title>
+<title>Octopus studio</title>
 <style>
 :root{--bg:#1E1726;--panel:#292133;--line:#41355A;--ink:#F2EBE7;--muted:#BDB0C8;--a:#9CC3E0;color-scheme:dark}
 *{box-sizing:border-box}
@@ -51,10 +51,9 @@ legend{font-weight:650;margin-bottom:.45rem;padding:0}
 .out .seg{margin:.4rem 0}
 .note{font-size:13px;color:var(--muted);min-height:1.2em;margin:.3rem 0 0}
 .view,.stage,.stages,.app>*{min-width:0}
-.view{align-content:center;min-height:calc(100vh - 6rem)}
+.view{align-content:safe center;min-height:calc(100vh - 6rem)}
 .tools{display:flex;flex-wrap:wrap;gap:.5rem;align-items:center;justify-content:space-between}
 #selection{margin:0;color:var(--muted)}
-#detail:disabled{opacity:.5;cursor:default}
 button:focus-visible{outline:3px solid currentColor;outline-offset:3px}
 @media(max-width:68rem){.stages{grid-template-columns:1fr}.stage:not(.editing){display:none}}
 @media(max-width:56rem){
@@ -69,14 +68,26 @@ button:focus-visible{outline:3px solid currentColor;outline-offset:3px}
   .row{grid-template-columns:2.1rem minmax(0,1fr) auto}
   .row select{font-size:.85rem;max-width:8rem}
 }
+
+#piecePanel{background:var(--panel);padding:.8rem;border-radius:.9rem;min-width:0}
+#piecePanel[hidden]{display:none}
+#piecePanel select,#pieceHex{min-width:0;color:var(--ink);background:var(--bg);border:1px solid var(--line);font:inherit;padding:.45rem;border-radius:.45rem}
+#piecePanel select{width:100%;margin-bottom:.55rem}
+#pieceColour{width:2.6rem;height:2.4rem;background:none;border:0;padding:0}
+#pieceHex{max-width:7rem}
+#piecePanel .seg{align-items:center;margin-top:.35rem}
+#piecePanel button:disabled{opacity:.42;cursor:default}
+#individualCount:empty{display:none}
+#fileStatus{margin:0;color:var(--a)}
+@media(max-width:56rem){.view{gap:.5rem}.top{gap:.5rem}.stage .big svg{max-height:35vh}.stage .small{max-width:18rem}.tools .seg button{padding:.35rem .5rem;font-size:14px}.top h1{font-size:1.12rem}}
 /* the octopus */
 __OCTO_CSS__
 </style>
 </head>
 <body>
 <header class="top">
-  <h1>Octopus colours</h1>
-  <p>Choose a part on the octopus, then a colour. Each theme has its own palette. The keyboard pattern is shared.</p>
+  <h1>Octopus studio</h1>
+  <p>Theme colours change matching parts together. Individual parts can have their own colours in each theme.</p>
   <div class="seg" role="group" aria-label="Which version to edit">
     <button type="button" data-edit="light" aria-pressed="true">Edit light</button>
     <button type="button" data-edit="dark" aria-pressed="false">Edit dark</button>
@@ -85,15 +96,22 @@ __OCTO_CSS__
 <div class="app">
   <div class="controls">
     <fieldset>
-      <legend>Start from</legend>
+      <legend>Designs</legend>
+      <div class="seg"><button class="btn" id="saveDesign">Save design</button><button class="btn" id="openDesign">Open design</button></div>
+      <input type="file" id="designFile" accept=".json,application/json" hidden>
+      <p class="hint">A design file keeps both themes, all poses and the keyboard pattern.</p>
+      <p id="fileStatus" role="status"></p>
+    </fieldset>
+    <fieldset>
+      <legend>Presets</legend>
       <div class="seg" id="presets"></div>
     </fieldset>
     <fieldset>
-      <legend>Site colours</legend>
-      <p class="hint">Changes are saved in this browser.</p>
+      <legend id="swatchLabel">Theme colours</legend>
+      <p class="hint">Changes are saved in this browser. Picking a preset starts a new palette.</p>
       <div class="swatches" id="swatches"></div>
     </fieldset>
-    <div id="parts"></div>
+    <p class="hint" id="individualCount"></p><div id="parts"></div>
     <fieldset>
       <legend>Keyboard pattern</legend>
       <div class="seg" id="patterns"></div>
@@ -114,9 +132,9 @@ __OCTO_CSS__
   </div>
   <div class="view">
     <div class="tools">
-      <div class="seg" role="group" aria-label="Preview area">
-        <button type="button" id="full" aria-pressed="true">Full logo</button>
-        <button type="button" id="detail" aria-pressed="false">Left keys</button>
+      <div class="seg" role="group" aria-label="Colour selection">
+        <button type="button" id="paletteMode" aria-pressed="true">Theme</button>
+        <button type="button" id="pieceMode" aria-pressed="false">Individual part</button>
       </div>
       <button type="button" class="btn main" id="svg">Download SVG</button>
     </div>
@@ -125,13 +143,27 @@ __OCTO_CSS__
       <div class="stage" data-theme="dark"><p class="tag">Dark</p><div class="big"></div><div class="small"></div></div>
     </div>
     <p id="selection" aria-live="polite"></p>
+    <section id="piecePanel" hidden>
+      <label for="pieceList">Part in this pose</label>
+      <select id="pieceList"></select>
+      <div class="seg">
+        <button data-channel="fill">Fill</button><button data-channel="stroke">Outline</button>
+        <input type="color" id="pieceColour" aria-label="Individual colour">
+        <input id="pieceHex" maxlength="7" aria-label="Individual hex colour" spellcheck="false">
+        <button class="btn" id="inherit">Use theme colour</button>
+      </div>
+      <p class="hint">Select a shape on the octopus or choose it above. The same part changes across poses in this theme. A custom colour takes priority over a pattern or theme colour.</p>
+    </section>
   </div>
 </div>
 <script>
 const SVG = __SVGS__;
+const PIECES = __PIECES__;
+const IDS = __IDS__;
 const PALETTE = __PALETTE__;
 let DEFAULTS = __DEFAULTS__;
 const PRESETS = __PRESETS__;
+PRESETS["Original colours"] = {"v":1,"light":{"page":"#EEE7ED","line":"#261D31","frame":"#266186","lens":"#D7E9F6","glint":"#FFFFFF","glintOn":true,"eye":"#261D31","brow":"#261D31","browRim":"#F2EBE7","browRimOn":false,"body":"#EEA275","sucker":"#F5E2D6","suckerMode":"own","band":"#9CC3E0","cup":"#CDBC93","badge":"#CDBC93","key":"#9CC3E0","keyEdge":"#261D31","keyEdgeMode":"line","face":"#E2D8E1","k1":"#EEAE82","k2":"#C6B5DC","k3":"#9ECAB1","k4":"#E0AFB6"},"dark":{"page":"#1E1726","line":"#F2EBE7","frame":"#9CC3E0","lens":"#D7E9F6","glint":"#FFFFFF","glintOn":true,"eye":"#261D31","brow":"#261D31","browRim":"#F2EBE7","browRimOn":true,"body":"#EEA275","sucker":"#F5E2D6","suckerMode":"own","band":"#9CC3E0","cup":"#CDBC93","badge":"#CDBC93","key":"#9CC3E0","keyEdge":"#F2EBE7","keyEdgeMode":"line","face":"#3A2F48","k1":"#EEAE82","k2":"#C6B5DC","k3":"#9ECAB1","k4":"#E0AFB6"},"keys":{"pattern":"space","paint":{}}};
 const POSES = ["basis", "surprise", "thinking", "wave", "head"];
 const POSE_NAMES = { basis: "Typing", surprise: "Surprised", thinking: "Thinking", wave: "Waving", head: "Head" };
 // each part: the setting it uses, its name, and an optional extra control
@@ -165,7 +197,92 @@ const PATTERNS = [
   ["paint", "By hand", "Click keys on the octopus to step each through keys, accent 1 to 4."],
 ];
 const KEY = "octopus-colours";
-let closeUp = false;
+let single = false, picked = '', channel = 'fill';
+const byId=id=>document.getElementById(id);
+function piecePaint(t,id) {
+  const values = S.pieces?.[t]?.[id] || {};
+  if (values.stroke && PIECES[id]?.part === "glint") return {...values,opacity:".75"};
+  return values;
+}
+function applyPieces(svg,t) {
+  for (const shape of svg.querySelectorAll("path[data-piece]")) {
+    const values=piecePaint(t,shape.dataset.piece);
+    for (const k of ["fill","stroke","opacity"]) {
+      if (values[k]) shape.style.setProperty(k, values[k]);
+      else shape.style.removeProperty(k);
+    }
+  }
+}
+function pieceColour() {
+  const item=PIECES[picked], v=vars(editing);
+  const own=piecePaint(editing,picked)[channel];
+  if (own) return own;
+  if (channel==="stroke") {
+    if (item.part==="brow") return S[editing].browRim;
+    if (["key","face"].includes(item.part)) return v["--o-key-edge"]==="none" ? S[editing].keyEdge : v["--o-key-edge"];
+    if (["frame","glint"].includes(item.part)) return S[editing][item.part];
+    return v["--o-line"];
+  }
+  if (item.part==="key") {
+    const slot=keySlot(item.key,item.long);
+    return S[editing][slot ? "k"+slot : "key"];
+  }
+  return v["--o-"+item.part];
+}
+function updatePieceUI() {
+  byId("paletteMode").setAttribute("aria-pressed",!single);
+  byId("pieceMode").setAttribute("aria-pressed",single);
+  byId("piecePanel").hidden=!single;
+  byId("swatchLabel").textContent=single ? "Colour for this part" : "Theme colours";
+  const count=Object.keys(S.pieces?.[editing]||{}).length;
+  byId("individualCount").textContent=count ? count+" individual "+(count===1?"part has":"parts have")+" a custom colour in this theme." : "";
+  if(!single) return;
+  const ids=IDS[pose];
+  if(!ids.includes(picked)) { picked=ids[0]; channel="fill"; }
+  if(!PIECES[picked].channels.includes(channel)) channel=PIECES[picked].channels[0];
+  const list=byId("pieceList");
+  if(list.dataset.pose!==pose) {
+    list.innerHTML=ids.map(id=>'<option value="'+id+'">'+PIECES[id].name+'</option>').join("");
+    list.dataset.pose=pose;
+  }
+  for(const opt of list.options) if(opt.value===picked) { opt.selected=true; break; }
+  for(const btn of document.querySelectorAll("[data-channel]")) {
+    btn.disabled=!PIECES[picked].channels.includes(btn.dataset.channel);
+    btn.setAttribute("aria-pressed",btn.dataset.channel===channel);
+  }
+  byId("pieceColour").value=pieceColour();
+  if(document.activeElement!==byId("pieceHex")) byId("pieceHex").value=pieceColour();
+  byId("inherit").disabled=!piecePaint(editing,picked)[channel];
+}
+function editPiece(value) {
+  if(value!==null && !/^#[0-9a-f]{6}$/i.test(value)) return;
+  const custom = ((S.pieces ||= {})[editing] ||= {});
+  if(value!==null) (custom[picked] ||= {})[channel]=value.toUpperCase();
+  else if(custom[picked]) {
+    delete custom[picked][channel];
+    if(!Object.keys(custom[picked]).length) delete custom[picked];
+  }
+  save();render();
+}
+function loadDesign(raw) {
+  const data=JSON.parse(raw);
+  if (!data?.light || !data?.dark) throw Error("Choose a design with light and dark colours.");
+  S=merge(data);
+  save();drawControls();render();
+}
+function designCSS() {
+  const rules=[];
+  for(const theme of ["light","dark"]) {
+    const root=theme==="light"?":root":":root[data-theme=dark]";
+    for(const id of Object.keys(S.pieces?.[theme]||{})) {
+      const props=piecePaint(theme,id);
+      const paint=Object.entries(props).map(([k,val])=>k+":"+val).join(";");
+      rules.push(root+' .octo [data-piece="'+id+'"]{'+paint+'}');
+    }
+  }
+  return rules.join("\n");
+}
+
 let S = load(), editing = "light", pose = "basis", selected = "body";
 
 function clone(o) { return JSON.parse(JSON.stringify(o)); }
@@ -176,6 +293,7 @@ function load() {
 }
 function merge(s) {
   const d = clone(DEFAULTS);
+  delete d.pieces; // A new design starts without overrides from the site preset.
   for (const t of ["light", "dark"]) {
     for (const [k, def] of Object.entries(d[t])) {
       const val = s?.[t]?.[k];
@@ -192,6 +310,16 @@ function merge(s) {
     d.keys.paint = {};
     for (const [id,v] of Object.entries(s.keys.paint || {}))
       if (/^[0-2]-([0-9]|10)$/.test(id) && Number.isInteger(v) && v >= 0 && v <= 4) d.keys.paint[id] = v;
+  }
+  for (const t of ["light","dark"]) {
+    for(const [id,paint] of Object.entries(s?.pieces?.[t]||{})) {
+      if (!Object.hasOwn(PIECES,id)) continue;
+      for(const ch of PIECES[id].channels) {
+        const value=paint?.[ch];
+        if(typeof value==="string" && /^#[0-9a-f]{6}$/i.test(value))
+          (((d.pieces ||= {})[t] ||= {})[id] ||= {})[ch]=value;
+      }
+    }
   }
   return d;
 }
@@ -231,16 +359,12 @@ function applyKeys(svg) {
   for (const k of svg.querySelectorAll(".o-key")) { k.classList.remove("o-k1", "o-k2", "o-k3", "o-k4"); if (s[k.dataset.key]) k.classList.add("o-k" + s[k.dataset.key]); }
 }
 function showSelection() {
-  const name = PARTS.find(([k]) => k === selected)[1];
-  document.getElementById("selection").textContent = POSE_NAMES[pose] + " · " + editing + " · " + name +
-    (closeUp ? " · Downloads include the full logo." : "");
+  updatePieceUI();
+  const name = single ? PIECES[picked].name : PARTS.find(([k])=>k===selected)[1];
+  byId("selection").textContent = POSE_NAMES[pose]+" · "+editing+" · "+name;
 }
 function render() {
-  if (pose === "head") closeUp = false;
-  document.getElementById("full").setAttribute("aria-pressed", !closeUp);
-  document.getElementById("detail").setAttribute("aria-pressed", closeUp);
-  document.getElementById("detail").disabled = pose === "head";
-  document.getElementById("svg").textContent = "Download " + editing + " SVG";
+  byId("svg").textContent="Download "+editing+" SVG";
   showSelection();
   for (const st of document.querySelectorAll(".stage")) {
     const t = st.dataset.theme, v = vars(t);
@@ -250,12 +374,10 @@ function render() {
     const big = st.querySelector(".big");
     if (big.dataset.pose !== pose) { big.innerHTML = SVG[pose]; big.dataset.pose = pose; }
     const main = big.querySelector("svg");
-    if (!main.dataset.full) main.dataset.full = main.getAttribute("viewBox");
-    main.setAttribute("viewBox", closeUp ? "0 448 344 288" : main.dataset.full);
     const small = st.querySelector(".small");
     if (!small.childElementCount) small.innerHTML = POSES.map((p) => `<button type="button" aria-label="${POSE_NAMES[p]}" class="${p === "head" ? "head" : ""}" data-pose="${p}" title="${POSE_NAMES[p]}">${SVG[p]}</button>`).join("");
     for (const d of small.children) d.setAttribute("aria-pressed", d.classList.toggle("on", d.dataset.pose === pose));
-    for (const svg of st.querySelectorAll("svg")) applyKeys(svg);
+    for (const svg of st.querySelectorAll("svg")) { applyKeys(svg); applyPieces(svg,t); }
   }
   document.body.classList.toggle("painting", S.keys.pattern === "paint");
 }
@@ -333,6 +455,7 @@ function bakedSVG(t) {
     const slot = part === "o-key" && keySlot(attrs.match(/data-key="([^"]+)"/)[1], attrs.includes('data-long="1"'));
     const accent = slot ? "o-k" + slot : "";
     const props = {...rules["octo path"], ...rules[part], ...rules[accent]};
+    Object.assign(props,piecePaint(t,attrs.match(/data-piece="([^"]+)"/)[1]));
     const paint = Object.entries(props).map(([k,val]) => ' ' + k + '="' + val + '"').join("");
     return '<path class="' + part + (slot ? " " + accent : "") + '"' + attrs + paint + '/>';
   });
@@ -342,20 +465,34 @@ const OCTO_CSS = document.querySelector("style").textContent.split("/* the octop
 
 document.addEventListener("input", (e) => {
   const el = e.target;
+  if(el.id==="pieceColour" || el.id==="pieceHex"){editPiece(el.value.startsWith("#")?el.value:"#"+el.value);return}
   if (el.matches("input[type=color][data-part]")) set(el.dataset.part, el.value);
   if (el.matches("input.hex")) set(el.dataset.hex, el.value.trim().startsWith("#") ? el.value.trim() : "#" + el.value.trim());
 });
 document.addEventListener("change", (e) => {
   const el = e.target;
+  if(el.id==="pieceList"){picked=el.value;channel="fill";showSelection();return}
+  if(el.id==="designFile" && el.files[0]){
+    const f=el.files[0];el.value="";
+    f.text().then(text=>{loadDesign(text);byId("fileStatus").textContent="Opened "+f.name}).catch(()=>byId("fileStatus").textContent="Unable to open this design. Choose a saved JSON file.");
+    return;
+  }
   if (el.dataset.flag) { S[editing][el.dataset.flag] = el.checked; save(); render(); drawControls(); }
   if (el.dataset.mode) { S[editing][el.dataset.mode] = el.value; save(); render(); drawControls(); }
 });
 document.addEventListener("click", (e) => {
   const el = e.target;
-  if (el.id === "detail" || el.id === "full") { closeUp = el.id === "detail"; render(); return; }
+  if(el.id==="pieceMode"||el.id==="paletteMode"){single=el.id==="pieceMode";showSelection();return}
+  if(el.dataset.channel){channel=el.dataset.channel;showSelection();return}
+  if(el.id==="inherit"){editPiece(null);return}
+  if(el.id==="saveDesign"){
+    const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([JSON.stringify(S,null,2)],{type:"application/json"}));
+    a.download="Octopus-design.json";a.click();setTimeout(()=>URL.revokeObjectURL(a.href),3000);return;
+  }
+  if(el.id==="openDesign"){byId("designFile").click();return}
   const row = el.closest(".row"); if (row && !el.matches("input,select,label")) select(row.dataset.part);
   if (row && el.matches("input")) select(row.dataset.part);
-  if (el.dataset.swatch) { set(selected, el.dataset.swatch); }
+  if (el.dataset.swatch) { if(single)editPiece(el.dataset.swatch);else set(selected,el.dataset.swatch); }
   if (el.dataset.edit) { editing = el.dataset.edit; drawControls(); render(); }
   if (el.dataset.preset) { const keepPattern = S.keys; S = merge(PRESETS[el.dataset.preset]); if (!PRESETS[el.dataset.preset].keys) S.keys = keepPattern; save(); drawControls(); render(); note("Started from " + el.dataset.preset + "."); }
   if (el.dataset.pattern) {
@@ -372,9 +509,11 @@ document.addEventListener("click", (e) => {
   if (stage && el.closest("svg")) {
     if (stage.dataset.theme !== editing) { editing = stage.dataset.theme; drawControls(); render(); }
     const shape = el.closest("path");
-    if (!shape) { select("page", true); return; }
+    if (!shape) { single=false;select("page", true); return; }
     const point = new DOMPoint(e.clientX, e.clientY).matrixTransform(shape.getScreenCTM().inverse());
-    if (shape.isPointInStroke?.(point) && getComputedStyle(shape).stroke !== "none") {
+    const onEdge = shape.isPointInStroke?.(point) && getComputedStyle(shape).stroke !== "none";
+    if(single){picked=shape.dataset.piece;channel=onEdge?"stroke":"fill";showSelection();return}
+    if (onEdge) {
       const part = shape.classList[0];
       if (["o-key","o-face"].includes(part) && S.keys.pattern !== "paint") return select("keyEdge", true);
       if (["o-body","o-sucker","o-band","o-cup","o-badge"].includes(part)) return select("line", true);
@@ -387,9 +526,9 @@ document.addEventListener("click", (e) => {
   }
   if (el.id === "copy") copy(JSON.stringify(S), "Settings");
   if (el.id === "link") copy(HOME + "#" + btoa(encodeURIComponent(JSON.stringify(S))), "Link");
-  if (el.id === "css") copy(cssText(), "CSS");
+  if (el.id === "css") copy(cssText()+designCSS(), "CSS");
   if (el.id === "svg") saveSVG(`octopus-${pose}-${editing}.svg`, bakedSVG(editing));
-  if (el.id === "use") { try { S = merge(JSON.parse(document.getElementById("paste").value)); save(); drawControls(); render(); note("Loaded those settings."); } catch (err) { note("Those settings could not be read: " + err.message); } }
+  if (el.id === "use") { try { loadDesign(document.getElementById("paste").value); note("Loaded those settings."); } catch (err) { note("Those settings could not be read: " + err.message); } }
   if (el.id === "reset") { S = clone(DEFAULTS); save(); drawControls(); render(); note("Back to the site's colours."); }
 });
 drawControls(); render(); save(false);

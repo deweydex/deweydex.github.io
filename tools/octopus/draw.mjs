@@ -8,7 +8,17 @@ const css = readFileSync(new URL('octo.css', import.meta.url), 'utf8').trim();
 const out = process.argv[2] || fileURLToPath(new URL('../../content/assets/octopus/', import.meta.url));
 mkdirSync(out, {recursive:true});
 
-const group = (name, ...parts) => '<g data-layer="' + name + '">' + parts.join('') + '</g>';
+// Instance names are shared across poses and persisted in saved designs.
+// Keep IDs from nested groups (including keys) when wrapping a larger layer.
+function group(name, ...parts) {
+  const count = {};
+  const children = parts.join('').replace(/<path class="o-(\w+)"[^>]*?\/>/g, (tag, kind) => {
+    if (tag.includes(' data-piece=')) return tag;
+    count[kind] = (count[kind] || 0) + 1;
+    return tag.slice(0,-2) + ' data-piece="' + name + '-' + kind + '-' + count[kind] + '"/>';
+  });
+  return '<g data-layer="' + name + '">' + children + '</g>';
+}
 function path(part, d, attrs='') {
   return '<path class="o-' + part + '"' + attrs + ' d="' + d + '"/>';
 }
