@@ -69,15 +69,52 @@ button:focus-visible{outline:3px solid currentColor;outline-offset:3px}
   .row select{font-size:.85rem;max-width:8rem}
 }
 
-#piecePanel{background:var(--panel);padding:.8rem;border-radius:.9rem;min-width:0}
-#piecePanel[hidden]{display:none}
-#piecePanel select,#pieceHex{min-width:0;color:var(--ink);background:var(--bg);border:1px solid var(--line);font:inherit;padding:.45rem;border-radius:.45rem}
-#piecePanel select{width:100%;margin-bottom:.55rem}
-#pieceColour{width:2.6rem;height:2.4rem;background:none;border:0;padding:0}
-#pieceHex{max-width:7rem}
-#piecePanel .seg{align-items:center;margin-top:.35rem}
-#piecePanel button:disabled{opacity:.42;cursor:default}
+.top small{display:inline-block;font:500 .72rem system-ui;color:var(--muted);vertical-align:middle}
+[hidden]{display:none!important}
+#piecePanel{background:var(--panel);padding:.75rem;border-radius:.9rem;min-width:0;display:grid;gap:.55rem}
+#piecePanel select,#pieceHex{min-width:0;color:var(--ink);background:var(--bg);border:1px solid var(--line);font:1rem system-ui;padding:.45rem;border-radius:.45rem}
+#piecePanel select{width:100%}
+#pieceColour{width:2.5rem;height:2.5rem;background:none;border:0;padding:0;cursor:pointer}
+#pieceHex{width:6.1rem;font-family:ui-monospace,monospace}
+#piecePanel .seg,.paintRow{align-items:center}
+.paintRow{display:flex;flex-wrap:wrap;gap:.45rem;justify-content:space-between}
+#piecePanel .hint{margin:0}
+#piecePanel .seg button{border-color:#5e506f;font-size:.88rem;padding:.45rem .7rem}
+.modes{display:flex;background:var(--bg);border:1px solid var(--line);border-radius:.7rem;padding:.2rem;gap:.18rem}
+.modes button{flex:1;display:grid;justify-items:center;align-content:center;gap:.25rem;font:600 .81rem/1.2 system-ui;color:var(--muted);background:none;border:0;border-radius:.5rem;padding:.45rem .2rem;cursor:pointer}
+.modes button:hover{background:#393045}
+.modes [aria-pressed=true]{color:var(--ink);background:#41355A;box-shadow:inset 0 0 0 1.5px var(--a)}
+.modes button:before,[data-channel]:before{content:"";display:inline-block;width:1.05rem;height:1.05rem;border-radius:50%;box-sizing:border-box;background:var(--sample-fill);border:3px solid var(--sample-edge);box-shadow:0 0 0 1px #ffffff50}
+.modes [data-outline=match]:before{border-color:transparent}
+.modes [data-outline=none]:before,.transparent:before{border:0;background:linear-gradient(135deg,transparent 45%,#da6565 46% 54%,transparent 55%),repeating-conic-gradient(#eee 0 25%,#9f99aa 0 50%) 0 0/9px 9px}
+.modes [data-outline=custom]:before{border:0;background:conic-gradient(#eea275,#edd670,#9ecab1,#9cc3e0,#c6b5dc,#e0afb6,#eea275)}
+[data-channel]:before{vertical-align:-.18rem;margin-right:.38rem;background:var(--current);border:1px solid #ffffff80}
+[data-channel=stroke]:not(.transparent):before{border:4px solid var(--current);background:var(--sample-fill)}
+@media(max-width:27rem){#piecePanel{padding:.58rem}.modes button{font-size:.75rem}#piecePanel .seg button{padding:.45rem .55rem}.top .seg button{font-size:.86rem;padding:.4rem .55rem}}
+#keyboardEditor{min-width:0}
+#keyMap{display:grid;grid-template-columns:repeat(11,minmax(0,1fr));gap:clamp(3px,.5vw,7px);margin:.1rem 0 .75rem}
+#keyMap button{min-width:0;height:clamp(2rem,4vw,2.7rem);border-radius:5px;border:1px solid #ffffff50;cursor:pointer;background:linear-gradient(var(--cap) 74%,var(--side) 74%);padding:0}
+#keyMap button.long{grid-column:span 3;font:600 .76rem system-ui;white-space:nowrap;position:relative}
+#keyMap button.long[aria-pressed=true]:after{display:none}
+#keyMap button.long[aria-pressed=true]{outline:1px solid var(--bg)}
+#keyboardEditor .patternLine{display:flex;gap:.45rem;align-items:center;margin-bottom:.75rem}
+#keyboardEditor .patternLine label{font-size:.87rem;font-weight:600}
+#keyboardEditor .patternLine button{font-size:.86rem}
+#keyboardEditor select{flex:1}
+.quickKeys{display:flex;flex-wrap:wrap;gap:.4rem 1rem;margin-top:.6rem;justify-content:center}
+.quickKeys label{display:flex;gap:.35rem;align-items:center;font-size:.84rem;cursor:pointer}
+.quickKeys input{width:2.1rem;height:2.1rem;border:none;background:none;padding:0;cursor:pointer}
+#keyMap button[aria-pressed=true]{box-shadow:0 0 0 2px var(--bg),0 0 0 4px var(--ink);position:relative}
+#keyMap button[aria-pressed=true]:after{content:"";display:inline-block;width:.55rem;height:.55rem;border-radius:50%;background:#261D31;border:2px solid white}
+#keyMap button:hover{border-color:white}
+#keyboardEditor .seg{justify-content:center}
 #individualCount:empty{display:none}
+@media(max-width:36rem){
+  .tools .seg{width:100%}.tools .seg button{flex:auto}
+  .tools #svg{order:2;font-size:.81rem;padding:.24rem .65rem}
+  .view:has(#keyboardEditor:not([hidden])) .stage .big svg{max-height:27vh}
+  .view:has(#keyboardEditor:not([hidden])) .stage .small{display:none}
+}
 #fileStatus{margin:0;color:var(--a)}
 @media(max-width:56rem){.view{gap:.5rem}.top{gap:.5rem}.stage .big svg{max-height:35vh}.stage .small{max-width:18rem}.tools .seg button{padding:.35rem .5rem;font-size:14px}.top h1{font-size:1.12rem}}
 /* the octopus */
@@ -86,7 +123,7 @@ __OCTO_CSS__
 </head>
 <body>
 <header class="top">
-  <h1>Octopus studio</h1>
+  <h1>Octopus studio <small>v2.1</small></h1>
   <p>Theme colours change matching parts together. Individual parts can have their own colours in each theme.</p>
   <div class="seg" role="group" aria-label="Which version to edit">
     <button type="button" data-edit="light" aria-pressed="true">Edit light</button>
@@ -107,16 +144,27 @@ __OCTO_CSS__
       <div class="seg" id="presets"></div>
     </fieldset>
     <fieldset>
+      <legend id="outlineLabel">Outlines</legend>
+      <div class="modes" id="outlines" role="group" aria-labelledby="outlineLabel">
+        <button data-outline="theme">Original</button>
+        <button data-outline="match">Match fill</button>
+        <button data-outline="none">Transparent</button>
+      </div>
+      <p class="hint">Applies to this theme. Glasses, pupils and individual outline choices stay as they are.</p>
+    </fieldset>
+    <fieldset>
       <legend id="swatchLabel">Theme colours</legend>
       <p class="hint">Changes are saved in this browser. Picking a preset starts a new palette.</p>
       <div class="swatches" id="swatches"></div>
     </fieldset>
-    <p class="hint" id="individualCount"></p><div id="parts"></div>
     <fieldset>
       <legend>Keyboard pattern</legend>
       <div class="seg" id="patterns"></div>
       <p class="hint" id="pattern-hint"></p>
+      <button class="btn" id="reshuffle" hidden>Shuffle again</button>
+      <div id="spaceControl"></div>
     </fieldset>
+    <p class="hint" id="individualCount"></p><div id="parts"></div>
     <fieldset class="out">
       <legend>Keep or share</legend>
       <div class="seg">
@@ -135,6 +183,7 @@ __OCTO_CSS__
       <div class="seg" role="group" aria-label="Colour selection">
         <button type="button" id="paletteMode" aria-pressed="true">Theme</button>
         <button type="button" id="pieceMode" aria-pressed="false">Individual part</button>
+        <button type="button" id="keyMode" aria-pressed="false">Keyboard</button>
       </div>
       <button type="button" class="btn main" id="svg">Download SVG</button>
     </div>
@@ -144,15 +193,40 @@ __OCTO_CSS__
     </div>
     <p id="selection" aria-live="polite"></p>
     <section id="piecePanel" hidden>
-      <label for="pieceList">Part in this pose</label>
-      <select id="pieceList"></select>
-      <div class="seg">
-        <button data-channel="fill">Fill</button><button data-channel="stroke">Outline</button>
-        <input type="color" id="pieceColour" aria-label="Individual colour">
-        <input id="pieceHex" maxlength="7" aria-label="Individual hex colour" spellcheck="false">
-        <button class="btn" id="inherit">Use theme colour</button>
+      <div id="keyboardEditor" hidden>
+        <div class="patternLine">
+          <label for="keyPattern">Pattern</label>
+          <select id="keyPattern"></select>
+          <button class="btn" id="mix" hidden>Shuffle</button>
+        </div>
+        <div id="keyMap" role="group" aria-label="Choose a key"></div>
+        <div class="seg" role="group" aria-label="Key surface">
+          <button data-surface="key">Key top</button>
+          <button data-surface="face">Side</button>
+        </div>
+        <div class="quickKeys" id="endpoints" hidden>
+          <label><input type="color" data-stop="key">Gradient start</label>
+          <label><input type="color" data-stop="k1">Gradient end</label>
+        </div>
       </div>
-      <p class="hint">Select a shape on the octopus or choose it above. The same part changes across poses in this theme. A custom colour takes priority over a pattern or theme colour.</p>
+      <select id="pieceList" aria-label="Part in this pose"></select>
+      <div class="paintRow">
+        <div class="seg" role="group" aria-label="Edit part">
+          <button data-channel="fill">Fill</button><button data-channel="stroke">Outline</button>
+        </div>
+        <div class="seg" id="paintValues">
+          <input type="color" id="pieceColour" aria-label="Individual colour">
+          <input id="pieceHex" maxlength="7" aria-label="Individual hex colour" spellcheck="false">
+          <button class="btn" id="inherit">Use theme</button>
+        </div>
+      </div>
+      <div class="modes" id="outlineChoices" role="group" aria-label="Outline for this part">
+        <button data-outline="theme">Theme</button>
+        <button data-outline="match">Match fill</button>
+        <button data-outline="none">Transparent</button>
+        <button data-outline="custom">Custom</button>
+      </div>
+      <p class="hint" id="paintHint"></p>
     </section>
   </div>
 </div>
@@ -182,6 +256,7 @@ const PARTS = [
   ["cup", "Ear cups"],
   ["badge", "Badge"],
   ["key", "Keys"],
+  ["spaceBar", "Space bar"],
   ["k1", "Accent key 1"], ["k2", "Accent key 2"], ["k3", "Accent key 3"], ["k4", "Accent key 4"],
   ["keyEdge", "Key outlines", null, "keyEdgeMode"],
   ["face", "Sides of the keys"],
@@ -189,20 +264,119 @@ const PARTS = [
 const CLASS_TO_PART = { "o-line": "line", "o-frame": "frame", "o-lens": "lens", "o-glint": "glint", "o-eye": "eye", "o-brow": "brow", "o-body": "body", "o-skin": "body", "o-sucker": "sucker", "o-band": "band", "o-cup": "cup", "o-badge": "badge", "o-face": "face", "o-key": "key" };
 const PATTERNS = [
   ["one", "One colour", "Every key the same."],
-  ["space", "Long key", "The long key in accent 1, the rest plain."],
+  ["space", "Space bar", "Set the ordinary keys and the space bar separately."],
   ["rows", "Rows", "Each row its own colour: keys, accent 1, accent 2."],
   ["checker", "Checks", "Keys and accent 1, alternating."],
   ["scatter", "A few", "A handful of keys picked out in the four accents."],
   ["rainbow", "All colours", "Keys and all four accents in diagonal stripes."],
-  ["paint", "By hand", "Click keys on the octopus to step each through keys, accent 1 to 4."],
+  ["gradient", "Gradient", "A blend from Keys to Accent 1. The space bar keeps its own colour."],
+  ["shuffle", "Shuffled rainbow", "Keys and all four accents, six of each. The space bar keeps its own colour."],
+  ["paint", "By hand", "In Theme mode, tap a key to cycle through Keys and the four accents. Individual colours take priority."],
 ];
 const KEY = "octopus-colours";
 let single = false, picked = '', channel = 'fill';
 const byId=id=>document.getElementById(id);
-function piecePaint(t,id) {
-  const values = S.pieces?.[t]?.[id] || {};
-  if (values.stroke && PIECES[id]?.part === "glint") return {...values,opacity:".75"};
-  return values;
+const KEY_PARTS = ["key", "k1", "k2", "k3", "k4", "spaceBar"];
+const SPACE_ID = Object.keys(PIECES).find(id => PIECES[id].long);
+const SPACE_KEY = PIECES[SPACE_ID].key;
+// Map both surfaces directly to the exported IDs. Never infer a key from
+// colour, its visible area, or its position under a tentacle.
+const keyboard = {};
+for(const id of IDS.basis) {
+  const {key,part}=PIECES[id];
+  if(key) (keyboard[key] ||= {})[part]=id;
+}
+let lastKey=SPACE_KEY;
+function chooseKey(key,surface) {
+  single=true;
+  picked=keyboard[key][surface];
+  channel="fill";
+  showSelection();
+}
+function updateMap() {
+  const item=PIECES[picked], active=single && !!item?.key && pose!=="head";
+  byId("keyMode").hidden=pose==="head";
+  byId("keyMode").setAttribute("aria-pressed",active);
+  byId("pieceMode").setAttribute("aria-pressed",single && !active);
+  byId("keyboardEditor").hidden=!active;
+  byId("pieceList").hidden=active;
+  if(!active) return;
+  lastKey=item.key;
+  const map=byId("keyMap");
+  if(!map.childElementCount) {
+    for (const [key,pair] of Object.entries(keyboard)) {
+      const button=document.createElement("button"), cap=PIECES[pair.key];
+      button.dataset.keyId=key;
+      button.title=cap.name.replace(/ top$/,"");
+      button.setAttribute("aria-label",button.title);
+      if(cap.long) {
+        button.className="long";
+        button.textContent="Space bar";
+      }
+      map.append(button);
+    }
+  }
+  for(const button of map.children) {
+    const key=button.dataset.keyId, pair=keyboard[key];
+    const colour=fillColour(editing,pair.key);
+    button.style.setProperty("--cap",colour);
+    if(key===SPACE_KEY) {
+      const [r,g,b]=colour.slice(1).match(/../g).map(x=>parseInt(x,16));
+      button.style.color=(299*r+587*g+114*b)>145000 ? "#1E1726" : "white";
+    }
+    button.style.setProperty("--side",fillColour(editing,pair.face));
+    button.setAttribute("aria-pressed",key===item.key);
+  }
+  for(const btn of document.querySelectorAll("[data-surface]"))
+    btn.setAttribute("aria-pressed",btn.dataset.surface===item.part);
+}
+const paired = {};
+for(const [id,item] of Object.entries(PIECES)) if(item.source) paired[item.source]=id;
+function edgeId(id) {
+  return PIECES[id].channels.includes("stroke") ? id : paired[id];
+}
+function fillId(id) {
+  return PIECES[id].source || (PIECES[id].channels.includes("fill") ? id : null);
+}
+function overrides(t,id) {
+  return S.pieces?.[t]?.[id] || {};
+}
+function fillColour(t,id) {
+  const item=PIECES[id], own=overrides(t,id).fill;
+  if (own) return own;
+  if (item.part==="key") {
+    if (S.keys.pattern==="gradient" && !item.long) return gradient(t,item.key);
+    return S[t][KEY_PARTS[keySlot(item.key,item.long)]];
+  }
+  return vars(t)["--o-"+item.part];
+}
+function defaultEdge(t,id) {
+  const part=PIECES[id].part, v=vars(t);
+  if(part==="brow") return v["--o-brow-rim"];
+  if(part==="eye") return "none";
+  if(part==="key" || part==="face") return v["--o-key-edge"];
+  if(part==="glint") return S[t].glintOn ? S[t].glint : "none";
+  if(part==="frame") return S[t].frame;
+  return v["--o-line"];
+}
+function piecePaint(t,id,ignoreStroke=false) {
+  const item=PIECES[id], own=overrides(t,id), paint={};
+  if(own.fill) paint.fill=own.fill;
+  if(item.part==="key" && S.keys.pattern==="gradient") paint.fill=fillColour(t,id);
+  let stroke=ignoreStroke ? null : own.stroke;
+  // A returning line is part of the same tentacle unless edited separately.
+  if (!stroke && item.source && edgeId(item.source)===item.source)
+    stroke=overrides(t,item.source).stroke;
+  if (!stroke && item.contour) stroke=S[t].outlineMode;
+  if (stroke==="match") {
+    const source=fillId(id);
+    stroke=source ? fillColour(t,source) : "none";
+  }
+  if (stroke && stroke!=="theme") {
+    paint.stroke=stroke;
+    if (item.part==="glint" && stroke!=="none") paint.opacity=".75";
+  }
+  return paint;
 }
 function applyPieces(svg,t) {
   for (const shape of svg.querySelectorAll("path[data-piece]")) {
@@ -214,55 +388,110 @@ function applyPieces(svg,t) {
   }
 }
 function pieceColour() {
-  const item=PIECES[picked], v=vars(editing);
-  const own=piecePaint(editing,picked)[channel];
-  if (own) return own;
-  if (channel==="stroke") {
-    if (item.part==="brow") return S[editing].browRim;
-    if (["key","face"].includes(item.part)) return v["--o-key-edge"]==="none" ? S[editing].keyEdge : v["--o-key-edge"];
-    if (["frame","glint"].includes(item.part)) return S[editing][item.part];
-    return v["--o-line"];
+  if(channel==="fill") return fillColour(editing,picked);
+  const id=edgeId(picked);
+  const edge=piecePaint(editing,id).stroke || defaultEdge(editing,id);
+  return edge==="none" ? S[editing].line : edge;
+}
+function modeButtons(group,mode,fill,edge) {
+  group.style.setProperty("--sample-fill",fill || "transparent");
+  group.style.setProperty("--sample-edge",edge==="none" ? "transparent" : edge);
+  for(const btn of group.querySelectorAll("button")) {
+    btn.setAttribute("aria-pressed",btn.dataset.outline===mode);
+    btn.hidden=btn.dataset.outline==="match" && !fill;
+    btn.classList.toggle("transparent",btn.dataset.outline==="theme" && edge==="none");
   }
-  if (item.part==="key") {
-    const slot=keySlot(item.key,item.long);
-    return S[editing][slot ? "k"+slot : "key"];
-  }
-  return v["--o-"+item.part];
 }
 function updatePieceUI() {
+  const t=editing;
   byId("paletteMode").setAttribute("aria-pressed",!single);
-  byId("pieceMode").setAttribute("aria-pressed",single);
+  const ids=IDS[pose];
+  if(single && !ids.includes(picked)) { picked=ids[0]; channel="fill"; }
+  updateMap();
   byId("piecePanel").hidden=!single;
   byId("swatchLabel").textContent=single ? "Colour for this part" : "Theme colours";
-  const count=Object.keys(S.pieces?.[editing]||{}).length;
-  byId("individualCount").textContent=count ? count+" individual "+(count===1?"part has":"parts have")+" a custom colour in this theme." : "";
+  byId("outlineLabel").textContent="Outlines · "+t;
+  modeButtons(byId("outlines"),S[t].outlineMode,S[t].body,S[t].line);
+  const count=Object.keys(S.pieces?.[t]||{}).length;
+  byId("individualCount").textContent=count ? count+" individual "+(count===1?"part has":"parts have")+" custom settings in this theme." : "";
   if(!single) return;
-  const ids=IDS[pose];
-  if(!ids.includes(picked)) { picked=ids[0]; channel="fill"; }
-  if(!PIECES[picked].channels.includes(channel)) channel=PIECES[picked].channels[0];
+  if(!PIECES[picked].channels.includes("fill")) channel="stroke";
   const list=byId("pieceList");
   if(list.dataset.pose!==pose) {
     list.innerHTML=ids.map(id=>'<option value="'+id+'">'+PIECES[id].name+'</option>').join("");
     list.dataset.pose=pose;
   }
   for(const opt of list.options) if(opt.value===picked) { opt.selected=true; break; }
+  const id=edgeId(picked), source=fillId(id), fill=source && fillColour(t,source);
+  const base=piecePaint(t,id,true).stroke || defaultEdge(t,id);
+  const edge=piecePaint(t,id).stroke || base, own=overrides(t,id).stroke;
+  const mode=own?.startsWith("#") ? "custom" : own || "theme";
+  const outline=channel==="stroke";
+  byId("piecePanel").style.setProperty("--sample-fill",fill || "transparent");
   for(const btn of document.querySelectorAll("[data-channel]")) {
-    btn.disabled=!PIECES[picked].channels.includes(btn.dataset.channel);
+    const colour=btn.dataset.channel==="fill" ? fill : edge;
+    btn.hidden=!colour;
+    btn.style.setProperty("--current",colour || "transparent");
+    btn.classList.toggle("transparent",colour==="none");
     btn.setAttribute("aria-pressed",btn.dataset.channel===channel);
   }
+  modeButtons(byId("outlineChoices"),mode,fill,base);
+  byId("outlineChoices").hidden=!outline;
+  byId("paintValues").hidden=outline && mode!=="custom";
+  byId("inherit").hidden=outline || !overrides(t,picked).fill;
+  byId("inherit").textContent=PIECES[picked].part==="key" ? "Use pattern" : "Use theme";
   byId("pieceColour").value=pieceColour();
   if(document.activeElement!==byId("pieceHex")) byId("pieceHex").value=pieceColour();
-  byId("inherit").disabled=!piecePaint(editing,picked)[channel];
+  byId("paintHint").textContent=outline ? {
+    theme:"Follows the outline settings for this theme.",
+    match:"The outline follows the fill, even when the colour changes.",
+    none:fill ? "The outline is hidden. The fill stays the same." : "This line is hidden. Choose Theme to bring it back.",
+    custom:"Choose a colour for this outline in the "+t+" theme."
+  }[mode] : PIECES[picked].key ? "Pick a key on the map, then edit its top or side. Only this surface changes." :
+    "Tap a part or choose it above. Changes carry across poses in this theme.";
+}
+function writePiece(id,prop,value) {
+  const keyword=prop==="stroke" && (value==="none" || (value==="match" && fillId(id)));
+  if(value!==null && !keyword && !/^#[0-9a-f]{6}$/i.test(value)) return;
+  const custom = ((S.pieces ||= {})[editing] ||= {});
+  if(value!==null) (custom[id] ||= {})[prop]=keyword ? value : value.toUpperCase();
+  else if(custom[id]) {
+    delete custom[id][prop];
+    if(!Object.keys(custom[id]).length) delete custom[id];
+  }
 }
 function editPiece(value) {
-  if(value!==null && !/^#[0-9a-f]{6}$/i.test(value)) return;
-  const custom = ((S.pieces ||= {})[editing] ||= {});
-  if(value!==null) (custom[picked] ||= {})[channel]=value.toUpperCase();
-  else if(custom[picked]) {
-    delete custom[picked][channel];
-    if(!Object.keys(custom[picked]).length) delete custom[picked];
-  }
+  writePiece(channel==="stroke" ? edgeId(picked) : picked,channel,value);
   save();render();
+}
+function syncKeyControls() {
+  const blend=S.keys.pattern==="gradient";
+  byId("endpoints").hidden=!blend;
+  byId("mix").hidden=byId("reshuffle").hidden=S.keys.pattern!=="shuffle";
+  for(const stop of document.querySelectorAll("[data-stop]")) stop.value=S[editing][stop.dataset.stop];
+  const counts=Object.fromEntries(KEY_PARTS.map(k=>[k,0]));
+  for(const id of IDS.basis) {
+    const item=PIECES[id];
+    if(item.part==="key" && !overrides(editing,id).fill)
+      counts[KEY_PARTS[keySlot(item.key,item.long)]]++;
+  }
+  for(const part of KEY_PARTS) {
+    const row=document.querySelector('.row[data-part="'+part+'"]');
+    const hint=row.querySelector(".sub");
+    if(part!=="spaceBar") {
+      const n=counts[part];
+      hint.textContent=n===0 ? "Unused in this pattern" : n+" "+(n===1?"key":"keys");
+      if(blend && (part==="key" || part==="k1")) hint.textContent=part==="key" ? "Gradient start" : "Gradient end";
+      continue;
+    }
+    const value=fillColour(editing,SPACE_ID), hex=row.querySelector(".hex");
+    row.querySelector("input[type=color]").value=value;
+    if(document.activeElement!==hex) hex.value=value;
+    const custom=!!overrides(editing,SPACE_ID).fill;
+    byId("followPattern").hidden=!custom;
+    hint.textContent=custom ? "Individual colour" :
+      keySlot(SPACE_KEY,true)===5 ? "Independent colour" : "Follows the pattern until edited";
+  }
 }
 function loadDesign(raw) {
   const data=JSON.parse(raw);
@@ -273,9 +502,11 @@ function loadDesign(raw) {
 function designCSS() {
   const rules=[];
   for(const theme of ["light","dark"]) {
-    const root=theme==="light"?":root":":root[data-theme=dark]";
-    for(const id of Object.keys(S.pieces?.[theme]||{})) {
+    const root=theme==="light"?":root:not([data-theme=dark])":":root[data-theme=dark]";
+    for(const id of Object.keys(PIECES)) {
       const props=piecePaint(theme,id);
+      if(PIECES[id].part==="key") props.fill=fillColour(theme,id);
+      if(!Object.keys(props).length) continue;
       const paint=Object.entries(props).map(([k,val])=>k+":"+val).join(";");
       rules.push(root+' .octo [data-piece="'+id+'"]{'+paint+'}');
     }
@@ -298,25 +529,43 @@ function merge(s) {
     for (const [k, def] of Object.entries(d[t])) {
       const val = s?.[t]?.[k];
       if (val === undefined) continue;
-      const modes = { suckerMode: ["own","body","page"], keyEdgeMode: ["own","line","none"] };
+      const modes = { outlineMode:["theme","match","none"], suckerMode: ["own","body","page"], keyEdgeMode: ["own","line","none"] };
       const valid = modes[k] ? modes[k].includes(val) : typeof def === "boolean" ?
         typeof val === "boolean" : typeof val === "string" && /^#[0-9a-f]{6}$/i.test(val);
       if (!valid) throw new Error("Check " + t + " " + k + ".");
       d[t][k] = val;
     }
   }
+  // Old designs used Accent 1 for the space bar. Repair the exact old
+  // Ink only preset without changing a customised accent palette.
+  for (const t of ["light","dark"]) {
+    const old=s?.[t], ink=PRESETS["Ink only"][t];
+    if(!old || old.spaceBar!==undefined) continue;
+    const originalInk=Object.keys(ink).every(k=>k==="spaceBar" || k==="outlineMode" ||
+      old[k]===(/^k[1-4]$/.test(k) ? PRESETS["Original colours"][t][k] : ink[k]));
+    if(originalInk) Object.assign(d[t],ink);
+    else d[t].spaceBar=d[t].k1;
+  }
   if (s?.keys) {
     if (PATTERNS.some(([k]) => k === s.keys.pattern)) d.keys.pattern = s.keys.pattern;
     d.keys.paint = {};
     for (const [id,v] of Object.entries(s.keys.paint || {}))
-      if (/^[0-2]-([0-9]|10)$/.test(id) && Number.isInteger(v) && v >= 0 && v <= 4) d.keys.paint[id] = v;
+      if (/^[0-2]-([0-9]|10)$/.test(id) && Number.isInteger(v) && v >= 0 && v <= (id===SPACE_KEY ? 5 : 4)) d.keys.paint[id] = v;
+    if (s.keys.shuffle) {
+      d.keys.shuffle={};
+      for (const key of Object.keys(keyboard)) {
+        const v=s.keys.shuffle[key];
+        if (Number.isInteger(v) && v>=0 && v<=4) d.keys.shuffle[key]=v;
+      }
+    }
   }
   for (const t of ["light","dark"]) {
     for(const [id,paint] of Object.entries(s?.pieces?.[t]||{})) {
       if (!Object.hasOwn(PIECES,id)) continue;
       for(const ch of PIECES[id].channels) {
         const value=paint?.[ch];
-        if(typeof value==="string" && /^#[0-9a-f]{6}$/i.test(value))
+        const keyword=ch==="stroke" && (value==="none" || (value==="match" && fillId(id)));
+        if(keyword || (typeof value==="string" && /^#[0-9a-f]{6}$/i.test(value)))
           (((d.pieces ||= {})[t] ||= {})[id] ||= {})[ch]=value;
       }
     }
@@ -325,12 +574,41 @@ function merge(s) {
 }
 function save(touched) { try { localStorage.setItem(KEY, JSON.stringify(S)); if (touched !== false) localStorage.setItem(KEY + ":touched", "1"); } catch (e) {} document.getElementById("paste").value = JSON.stringify(S, null, 1); }
 
-// which slot (0 plain, 1-4 accents) each key gets
+// Blend across the actual columns. The space bar occupies three positions.
+function gradient(t,key) {
+  const [row,c]=key.split("-").map(Number);
+  const i=row===0 && c>4 ? c+2 : c;
+  return "#"+[1,3,5].map(j=>{
+    const a=parseInt(S[t].key.slice(j,j+2),16), b=parseInt(S[t].k1.slice(j,j+2),16);
+    return Math.round((a*(10-i)+b*i)/10).toString(16).padStart(2,"0");
+  }).join("").toUpperCase();
+}
+function shuffleKeys() {
+  const keys=Object.keys(keyboard).filter(k=>k!==SPACE_KEY);
+  const bag=keys.map((_,i)=>i%5);
+  for(let i=bag.length-1;i>0;i--) {
+    const j=Math.floor(Math.random()*(i+1));
+    [bag[i],bag[j]]=[bag[j],bag[i]];
+  }
+  S.keys.shuffle=Object.fromEntries(keys.map((k,i)=>[k,bag[i]]));
+}
+function changePattern(pattern) {
+  if(pattern==="shuffle" && !S.keys.shuffle) shuffleKeys();
+  if(pattern==="paint") {
+    single=false;
+    if(S.keys.pattern!=="paint") S.keys.paint=slots(document.querySelector('.small [data-pose="basis"] svg'));
+  }
+  S.keys.pattern=pattern;
+  save();drawControls();render();
+}
+// which slot (0 plain, 1-4 accents, 5 space bar) each key gets
 function keySlot(id, long) {
     const [r, c] = id.split("-").map(Number);
     let s = 0;
     switch (S.keys.pattern) {
-      case "space": s = long ? 1 : 0; break;
+      case "shuffle": s=long ? 5 : S.keys.shuffle?.[id] || 0; break;
+      case "gradient":
+      case "space": s = long ? 5 : 0; break;
       case "rows": s = r % 3; break;
       case "checker": s = (r + c) % 2; break;
       case "scatter": s = [7, 13, 19, 26, 3].includes(r * 11 + c) ? 1 + ((r * 11 + c) % 4) : 0; break;
@@ -351,12 +629,12 @@ function vars(t) {
     "--o-body": v.body, "--o-sucker": v.suckerMode === "page" ? page : v.suckerMode === "body" ? v.body : v.sucker,
     "--o-band": v.band, "--o-cup": v.cup, "--o-badge": v.badge, "--o-key": v.key,
     "--o-key-edge": v.keyEdgeMode === "none" ? "none" : v.keyEdgeMode === "own" ? v.keyEdge : line,
-    "--o-face": v.face, "--o-k1": v.k1, "--o-k2": v.k2, "--o-k3": v.k3, "--o-k4": v.k4,
+    "--o-face": v.face, "--o-space-bar": v.spaceBar, "--o-k1": v.k1, "--o-k2": v.k2, "--o-k3": v.k3, "--o-k4": v.k4,
   };
 }
 function applyKeys(svg) {
   const s = slots(svg);
-  for (const k of svg.querySelectorAll(".o-key")) { k.classList.remove("o-k1", "o-k2", "o-k3", "o-k4"); if (s[k.dataset.key]) k.classList.add("o-k" + s[k.dataset.key]); }
+  for (const k of svg.querySelectorAll(".o-key")) { k.classList.remove("o-k1", "o-k2", "o-k3", "o-k4", "o-k5"); if (s[k.dataset.key]) k.classList.add("o-k" + s[k.dataset.key]); }
 }
 function showSelection() {
   updatePieceUI();
@@ -364,6 +642,7 @@ function showSelection() {
   byId("selection").textContent = POSE_NAMES[pose]+" · "+editing+" · "+name;
 }
 function render() {
+  syncKeyControls();
   byId("svg").textContent="Download "+editing+" SVG";
   showSelection();
   for (const st of document.querySelectorAll(".stage")) {
@@ -373,7 +652,6 @@ function render() {
     st.classList.toggle("editing", t === editing);
     const big = st.querySelector(".big");
     if (big.dataset.pose !== pose) { big.innerHTML = SVG[pose]; big.dataset.pose = pose; }
-    const main = big.querySelector("svg");
     const small = st.querySelector(".small");
     if (!small.childElementCount) small.innerHTML = POSES.map((p) => `<button type="button" aria-label="${POSE_NAMES[p]}" class="${p === "head" ? "head" : ""}" data-pose="${p}" title="${POSE_NAMES[p]}">${SVG[p]}</button>`).join("");
     for (const d of small.children) d.setAttribute("aria-pressed", d.classList.toggle("on", d.dataset.pose === pose));
@@ -389,11 +667,14 @@ function rowsHTML() {
     if (extra === "suckerMode") { more = `<select data-mode="suckerMode" aria-label="Suckers are"><option value="own"${v.suckerMode === "own" ? " selected" : ""}>own colour</option><option value="page"${v.suckerMode === "page" ? " selected" : ""}>page colour</option><option value="body"${v.suckerMode === "body" ? " selected" : ""}>same as body</option></select>`; off = v.suckerMode !== "own"; }
     if (extra === "keyEdgeMode") { more = `<select data-mode="keyEdgeMode" aria-label="Key outlines are"><option value="line"${v.keyEdgeMode === "line" ? " selected" : ""}>outline colour</option><option value="own"${v.keyEdgeMode === "own" ? " selected" : ""}>own colour</option><option value="none"${v.keyEdgeMode === "none" ? " selected" : ""}>none</option></select>`; off = v.keyEdgeMode !== "own"; }
     if (!more) more = `<input class="hex" data-hex="${k}" value="${v[k]}" aria-label="${name}, hex">`;
-    return `<div class="row${k === selected ? " sel" : ""}${off ? " off" : ""}" data-part="${k}"><input type="color" data-part="${k}" value="${v[k]}" aria-label="${name}"><span>${name}${sub ? `<span class="sub">${sub}</span>` : ""}</span>${more}</div>`;
+    return `<div class="row${k === selected ? " sel" : ""}${off ? " off" : ""}" data-part="${k}"><input type="color" data-part="${k}" value="${v[k]}" aria-label="${name}"><span>${name}${sub || KEY_PARTS.includes(k) ? `<span class="sub">${sub || ""}</span>` : ""}</span>${more}</div>` + (k === "spaceBar" ? '<button hidden class="btn" type="button" id="followPattern">Use pattern for space bar</button>' : "");
   }).join("") + "</fieldset>";
 }
 function drawControls() {
   document.getElementById("parts").innerHTML = rowsHTML();
+  const space=byId("parts").querySelector('[data-part="spaceBar"]');
+  byId("spaceControl").replaceChildren(space,byId("parts").querySelector("#followPattern"));
+  byId("keyPattern").innerHTML=PATTERNS.map(([k,n])=>'<option value="'+k+'"'+(S.keys.pattern===k?' selected':'')+'>'+n+'</option>').join("");
   document.getElementById("presets").innerHTML = Object.keys(PRESETS).map((p) => `<button type="button" data-preset="${p}">${p}</button>`).join("");
   document.getElementById("swatches").innerHTML = PALETTE.map(([n, c]) => `<button type="button" data-swatch="${c}" title="${n} ${c}" aria-label="${n}" style="background:${c}"></button>`).join("");
   document.getElementById("patterns").innerHTML = PATTERNS.map(([k, n]) => `<button type="button" data-pattern="${k}" aria-pressed="${S.keys.pattern === k}">${n}</button>`).join("");
@@ -402,6 +683,13 @@ function drawControls() {
 }
 function set(part, val) {
   if (!/^#[0-9a-f]{6}$/i.test(val)) return;
+  if(part==="spaceBar") {
+    if(keySlot(SPACE_KEY,true)===5) {
+      S[editing].spaceBar=val.toUpperCase();
+      if(overrides(editing,SPACE_ID).fill) writePiece(SPACE_ID,"fill",null);
+    } else writePiece(SPACE_ID,"fill",val);
+    save();render();return;
+  }
   S[editing][part] = val.toUpperCase();
   if (part === "browRim") S[editing].browRimOn = true;
   if (part === "glint") S[editing].glintOn = true;
@@ -465,12 +753,15 @@ const OCTO_CSS = document.querySelector("style").textContent.split("/* the octop
 
 document.addEventListener("input", (e) => {
   const el = e.target;
+  if(el.dataset.stop){set(el.dataset.stop,el.value);return}
   if(el.id==="pieceColour" || el.id==="pieceHex"){editPiece(el.value.startsWith("#")?el.value:"#"+el.value);return}
+  if(el.closest(".row")) { single=false; select(el.closest(".row").dataset.part); }
   if (el.matches("input[type=color][data-part]")) set(el.dataset.part, el.value);
   if (el.matches("input.hex")) set(el.dataset.hex, el.value.trim().startsWith("#") ? el.value.trim() : "#" + el.value.trim());
 });
 document.addEventListener("change", (e) => {
   const el = e.target;
+  if(el.id==="keyPattern"){changePattern(el.value);return}
   if(el.id==="pieceList"){picked=el.value;channel="fill";showSelection();return}
   if(el.id==="designFile" && el.files[0]){
     const f=el.files[0];el.value="";
@@ -482,23 +773,41 @@ document.addEventListener("change", (e) => {
 });
 document.addEventListener("click", (e) => {
   const el = e.target;
-  if(el.id==="pieceMode"||el.id==="paletteMode"){single=el.id==="pieceMode";showSelection();return}
-  if(el.dataset.channel){channel=el.dataset.channel;showSelection();return}
+  if(el.id==="keyMode"){chooseKey(lastKey,"key");return}
+  if(el.dataset.keyId){chooseKey(el.dataset.keyId,PIECES[picked].part);return}
+  if(el.dataset.surface){chooseKey(lastKey,el.dataset.surface);return}
+  if(el.id==="pieceMode"||el.id==="paletteMode"){
+    single=el.id==="pieceMode";
+    if(single && PIECES[picked]?.key) picked="";
+    showSelection();return;
+  }
+  if(el.dataset.channel){
+    channel=el.dataset.channel;
+    if(channel==="fill") picked=fillId(picked);
+    showSelection();return;
+  }
+  if(el.dataset.outline){
+    const mode=el.dataset.outline;
+    if(el.closest("#outlines")){
+      S[editing].outlineMode=mode;
+      save();render();
+    } else editPiece(mode==="theme" ? null : mode==="custom" ? pieceColour() : mode);
+    return;
+  }
+  if(el.id==="followPattern"){writePiece(SPACE_ID,"fill",null);save();render();return}
   if(el.id==="inherit"){editPiece(null);return}
   if(el.id==="saveDesign"){
     const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([JSON.stringify(S,null,2)],{type:"application/json"}));
     a.download="Octopus-design.json";a.click();setTimeout(()=>URL.revokeObjectURL(a.href),3000);return;
   }
   if(el.id==="openDesign"){byId("designFile").click();return}
-  const row = el.closest(".row"); if (row && !el.matches("input,select,label")) select(row.dataset.part);
-  if (row && el.matches("input")) select(row.dataset.part);
+  const row = el.closest(".row");
+  if(row){single=false;select(row.dataset.part)}
   if (el.dataset.swatch) { if(single)editPiece(el.dataset.swatch);else set(selected,el.dataset.swatch); }
   if (el.dataset.edit) { editing = el.dataset.edit; drawControls(); render(); }
   if (el.dataset.preset) { const keepPattern = S.keys; S = merge(PRESETS[el.dataset.preset]); if (!PRESETS[el.dataset.preset].keys) S.keys = keepPattern; save(); drawControls(); render(); note("Started from " + el.dataset.preset + "."); }
-  if (el.dataset.pattern) {
-    if (el.dataset.pattern === "paint" && S.keys.pattern !== "paint") { const svg = document.querySelector('.small [data-pose="basis"] svg'); S.keys.paint = slots(svg); }
-    S.keys.pattern = el.dataset.pattern; save(); drawControls(); render();
-  }
+  if(el.id==="mix" || el.id==="reshuffle"){shuffleKeys();save();render();return}
+  if(el.dataset.pattern){changePattern(el.dataset.pattern);return}
   const small = el.closest(".small > button");
   if (small) {
     pose = small.dataset.pose;
@@ -512,17 +821,21 @@ document.addEventListener("click", (e) => {
     if (!shape) { single=false;select("page", true); return; }
     const point = new DOMPoint(e.clientX, e.clientY).matrixTransform(shape.getScreenCTM().inverse());
     const onEdge = shape.isPointInStroke?.(point) && getComputedStyle(shape).stroke !== "none";
+    if(overrides(editing,shape.dataset.piece)[onEdge?"stroke":"fill"]) single=true;
     if(single){picked=shape.dataset.piece;channel=onEdge?"stroke":"fill";showSelection();return}
     if (onEdge) {
       const part = shape.classList[0];
+      if(part==="o-brow") return select("browRim",true);
       if (["o-key","o-face"].includes(part) && S.keys.pattern !== "paint") return select("keyEdge", true);
       if (["o-body","o-sucker","o-band","o-cup","o-badge"].includes(part)) return select("line", true);
     }
     if (S.keys.pattern === "paint" && shape.classList.contains("o-key")) {
-      const id = shape.dataset.key; S.keys.paint[id] = ((S.keys.paint[id] || 0) + 1) % 5; save(); render(); select(S.keys.paint[id] ? "k" + S.keys.paint[id] : "key", true); return;
+      const id = shape.dataset.key; S.keys.paint[id] = (S.keys.paint[id] || 0) >= 4 ? 0 : (S.keys.paint[id] || 0) + 1; save(); render(); select(S.keys.paint[id] ? "k" + S.keys.paint[id] : "key", true); return;
     }
-    const cls = [...shape.classList].find((c) => CLASS_TO_PART[c]);
-    if (cls) { let p = CLASS_TO_PART[cls]; if (p === "key") { const k = [...shape.classList].find((c) => /^o-k\d$/.test(c)); if (k) p = "k" + k.slice(3); } select(p, true); }
+    if(shape.dataset.long) return select("spaceBar",true);
+    if(S.keys.pattern==="gradient" && shape.classList.contains("o-key")) return chooseKey(shape.dataset.key,"key");
+    const cls = [...shape.classList].find(c => CLASS_TO_PART[c]);
+    if(cls) select(cls==="o-key" ? KEY_PARTS[keySlot(shape.dataset.key,false)] : CLASS_TO_PART[cls],true);
   }
   if (el.id === "copy") copy(JSON.stringify(S), "Settings");
   if (el.id === "link") copy(HOME + "#" + btoa(encodeURIComponent(JSON.stringify(S))), "Link");

@@ -11,10 +11,10 @@ BODY = "#EEA275"
 PALETTE = [["Octopus orange", BODY]] + [[f"{n}", v[0]] for n, v in P.items()] + [[f"Pale {n.lower()}", v[1]] for n, v in P.items()] + \
     [[f"Deep {n.lower()}", v[2]] for n, v in P.items()] + [["Plum ink", "#261D31"], ["Paper", "#EEE7ED"], ["Card", "#F7F2F6"],
     ["Night", "#1E1726"], ["Night card", "#292133"], ["Cream", "#F2EBE7"], ["White", "#FFFFFF"], ["Black", "#000000"]]
-LIGHT = dict(page="#EEE7ED", line="#261D31", frame=P["Sky"][2], lens=P["Sky"][1], glint="#FFFFFF", glintOn=True,
+LIGHT = dict(outlineMode="theme", page="#EEE7ED", line="#261D31", frame=P["Sky"][2], lens=P["Sky"][1], glint="#FFFFFF", glintOn=True,
              eye="#261D31", brow="#261D31", browRim="#F2EBE7", browRimOn=False, body=BODY, sucker=P["Tangerine"][1], suckerMode="own",
              band=P["Sky"][0], cup=P["Straw"][0], badge=P["Straw"][0], key=P["Sky"][0], keyEdge="#261D31", keyEdgeMode="line",
-             face="#E2D8E1", k1=P["Tangerine"][0], k2=P["Lilac"][0], k3=P["Sage"][0], k4=P["Rose"][0])
+             face="#E2D8E1", spaceBar=P["Tangerine"][0], k1=P["Tangerine"][0], k2=P["Lilac"][0], k3=P["Sage"][0], k4=P["Rose"][0])
 DARK = dict(LIGHT, page="#1E1726", line="#F2EBE7", frame=P["Sky"][0], browRimOn=True, browRim="#F2EBE7", keyEdge="#F2EBE7", face="#3A2F48")
 DEFAULTS = {"v": 1, "light": LIGHT, "dark": DARK, "keys": {"pattern": "space", "paint": {}}}
 def variant(**kw):
@@ -32,5 +32,9 @@ PRESETS = {
                         face=("#FFFFFF", "#1E1726"), eye=("#261D31", "#F2EBE7"), brow=("#261D31", "#F2EBE7"), browRimOn=False, glintOn=False,
                         page=("#FFFFFF", "#1E1726")),
     "Brighter": variant(body="#F29A5C", sucker="#FAD3B4", lens="#D7EAF8", band="#93C6EE", cup="#F0CF70", badge="#F0CF70", key="#93C6EE",
-                        k1="#F29A5C", k2="#C9A8F0", k3="#8ED6B2", k4="#F2A7BA"),
+                        spaceBar="#F29A5C", k1="#F29A5C", k2="#C9A8F0", k3="#8ED6B2", k4="#F2A7BA"),
 }
+# Retaining a pattern must never introduce a coloured key in Ink only.
+for theme in PRESETS["Ink only"].values():
+    for part in ("spaceBar", "k1", "k2", "k3", "k4"):
+        theme[part] = theme["key"]

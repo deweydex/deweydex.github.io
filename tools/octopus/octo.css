@@ -7,7 +7,7 @@
 .o-cup{fill:var(--o-cup,#EDD670)}
 .o-badge{fill:var(--o-badge,#EDD670);stroke-width:5}
 .o-frame{fill:none;stroke:var(--o-frame,#266186);stroke-width:10}
-.o-eye{fill:var(--o-eye,#261D31)}
+.o-eye{fill:var(--o-eye,#261D31);stroke-width:5;paint-order:stroke}
 .o-brow{fill:var(--o-brow,#261D31);stroke:var(--o-brow-rim,none);stroke-width:8;paint-order:stroke}
 .o-lens{fill:var(--o-lens,#D7E9F6)}
 .o-glint{fill:none;stroke:var(--o-glint,#fff);stroke-width:10;opacity:var(--o-glint-o,.75)}
@@ -18,3 +18,4 @@
 .o-k2{fill:var(--o-k2,#C6B5DC)}
 .o-k3{fill:var(--o-k3,#9ECAB1)}
 .o-k4{fill:var(--o-k4,#E0AFB6)}
+.o-k5{fill:var(--o-space-bar,#EEAE82)}
