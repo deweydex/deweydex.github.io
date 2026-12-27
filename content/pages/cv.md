@@ -7,6 +7,8 @@ parent_title: Home
 ---
 <jsaaron@jsaaron.com> · [github.com/deweydex](https://github.com/deweydex) · he/they
 
+::file{title="CV as a Word document" path="downloads/cv/Joshua_Aaron_CV.docx"}
+
 ## Profile
 
 I am an educator, researcher, and AI pedagogy specialist with just over a decade of professional experience across further education, secondary teaching, workforce development programme management, educational content development, and academic research — in Ireland, Canada, Germany, and the United States. My practice is grounded in critical pedagogy, subject integration, and a consistent commitment to individualized learning that meets learners where they are.
@@ -45,7 +47,7 @@ Since 2025 I have also built a family of open-source teaching platforms, publish
 
 **Edwin Educator** · Nelson Education Ltd., Toronto *2022 – 2023*
 
-- Created Mathematics and Coding content for Edwin, a curriculum-based ed-tech platform; shaped strategy for STEM-oriented content above and beyond role responsibilities
+- Created Mathematics and Coding content for a curriculum-based ed-tech platform; shaped strategy for STEM-oriented content above and beyond role responsibilities
 - Educated teachers on platform capabilities, tailoring presentations to specific stakeholder needs
 
 **Programme Director** · Archetyp Berlin, Prenzlauer Berg *2018 – 2021*
@@ -57,14 +59,14 @@ Since 2025 I have also built a family of open-source teaching platforms, publish
 
 **Mathematics Teacher (Residency)** · Nelson Mandela School, Wilmersdorf, Berlin *2017 – 2018*
 
-- Created and taught complete Mathematics units and lesson plans for Grades 8, 11–13 and the IB Study Hall programme at Nelson Mandela School, Wilmersdorf
+- Created and taught complete units and lesson plans for Grades 8, 11–13 and the IB Study Hall programme
 - Received an 'outstanding' independent observation rating and faculty support for a permanent teaching post
 - Developed self-directed, multi-level worksheets and projects in a highly heterogeneous classroom, leading to above-grade-level improvement in over 95% of students across Grades 8 and 11
 
 **Partner Teacher & Mathematics Coordinator** · City Year Los Angeles, California *2014 – 2015*
 
 - Created the most successful high school mathematics intervention plan among 120+ teachers at Santee Education Complex, South Los Angeles, based on standardised performance data from eight months of individualized work with at-risk students
-- Provided targeted academic and socio-emotional support to underserved 9th and 10th-grade students as mathematics and English partner teacher
+- Provided targeted academic and socio-emotional support in mathematics and English to underserved 9th and 10th-grade students
 - Led a team of 16 and developed best practices, guidelines, and resource lists for mathematics instruction
 
 **Technical Programme Manager – User Insights Team** · Microsoft Corporation, Seattle *2013*
@@ -119,18 +121,18 @@ These open-source teaching platforms are public at [github.com/deweydex](https:/
 
 ## Training, Talks and Publications
 
-**From ML to AI for Teachers** · Teacher training, [github.com/deweydex/FromMLtoAI](https://github.com/deweydex/FromMLtoAI) *May 2026*
+**From ML to AI for Teachers** · [github.com/deweydex/FromMLtoAI](https://github.com/deweydex/FromMLtoAI) *May 2026*
 
 - Designed and led a three-day course for computer science and mathematics teachers that builds from fitting a line and a single artificial neuron to neural networks on MNIST, then connects them to attention and modern LLMs
 
 **AI in Education Lunch-and-Learn Series** · Dublin College Dundrum *2025 – 2026*
 
-- Wrote nine professional development handouts on LLMs and AI in education for staff lunch-and-learn sessions
+- Wrote nine professional development handouts on LLMs for staff
 - Contributed to an Erasmus professional development course on AI in media and education
 
 **“The Grownups Must Be Crazy”** · Talk on AI literacy for a primary school parent association *October 2026*
 
-- Gave a talk with a printed four-page workbook arguing that AI literacy for children starts with the adults around them
+- Argued that children's AI literacy starts with the adults around them, with a printed four-page workbook
 
 **“What We Say About Ourselves”** · Paper on AI literacy and adults' subject identities *Submitted 2026*
 
