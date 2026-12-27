@@ -12,6 +12,8 @@ import { bulletListSchema, codeBlockSchema, remarkPreserveEmptyLinePlugin } from
 import { extendListItemSchemaForTask } from "@milkdown/kit/preset/gfm";
 import { $nodeSchema, $prose, $remark, insert, replaceAll } from "@milkdown/kit/utils";
 import { Plugin, PluginKey } from "@milkdown/kit/prose/state";
+import { pictureBlocks, setPictureSource } from "./pictures.ts";
+import { isPicture } from "./util.ts";
 import { uploadPlugin } from "@milkdown/kit/plugin/upload";
 import type { EditorView } from "@milkdown/kit/prose/view";
 import { commandsCtx, editorViewCtx, remarkStringifyOptionsCtx } from "@milkdown/kit/core";
@@ -120,11 +122,11 @@ export function hardBreaksAsSpaces(markdown: string): string {
 export interface CoreOptions {
   markdown: string;
   onChange?(markdown: string): void;
-  /** Called by `/file`, and for each file dropped on the page. Resolves to the file block's fields, or null if cancelled. */
-  pickFile?(dropped?: File): Promise<{ title: string; path: string; note: string } | null>;
-  /** Turns an image path into something a browser can draw. */
-  resolveImage?(src: string): Promise<string | null>;
-  saveImage?(file: File): Promise<string>;
+  /** Called by `/file` and `/picture`, and for each file dropped on the page. Resolves to the block's
+   * fields (for a picture: title is the description, note the caption), or null if cancelled. */
+  pickFile?(dropped?: File, opts?: { picture?: boolean }): Promise<Picked | null>;
+  /** Turns a picture's path into an address a browser can load: from the site first, or from the repository. */
+  resolveImage?(src: string, via?: "site" | "store"): Promise<string | null>;
 }
 
 export interface Core {
@@ -160,8 +162,13 @@ function dropPoint(view: EditorView, e: DragEvent): { pos: number; y: number } {
   if (pos === 0 && /front/i.test(doc.firstChild?.type.name ?? "")) pos = doc.firstChild!.nodeSize;
   return { pos, y: r ? (after ? r.bottom : r.top) : e.clientY };
 }
-function placeFile(view: EditorView, pos: number, attrs: { title: string; path: string; note: string }): number {
-  const node = view.state.schema.nodes["site_file"]?.createAndFill(attrs);
+export type Picked = { title: string; path: string; note: string; as?: "picture" | "file" };
+/** The block for what was picked: a picture, or a file card. */
+const blockFor = (p: Picked): [string, Record<string, string>] =>
+  p.as === "picture" ? ["picture", { src: p.path, alt: p.title, caption: p.note }] : ["file", { title: p.title, path: p.path, note: p.note }];
+function placeFile(view: EditorView, pos: number, picked: Picked): number {
+  const [name, attrs] = blockFor(picked);
+  const node = view.state.schema.nodes[`site_${name}`]?.createAndFill(attrs);
   if (!node) return pos;
   const at = Math.min(pos, view.state.doc.content.size);
   try { view.dispatch(view.state.tr.insert(at, node).scrollIntoView()); return at + node.nodeSize; }
@@ -170,6 +177,7 @@ function placeFile(view: EditorView, pos: number, attrs: { title: string; path: 
 const niceTitle = (p: string) => p.split("/").pop()!.replace(/\.[^.]+$/, "").replace(/[-_]+/g, " ");
 
 export async function mountCore(root: HTMLElement, options: CoreOptions): Promise<Core> {
+  setPictureSource(options.resolveImage);
   const line = document.createElement("div"); line.className = "site-drop-line"; line.hidden = true; document.body.append(line);
   const hideLine = () => { line.hidden = true; document.body.classList.remove("site-dragging"); };
   const dropFiles = $prose(() => new Plugin({
@@ -194,17 +202,19 @@ export async function mountCore(root: HTMLElement, options: CoreOptions): Promis
           if (!files.length && !linked) return false;
           e.preventDefault();
           let { pos } = dropPoint(view, e);
-          if (linked) { placeFile(view, pos, { title: niceTitle(linked), path: linked, note: "" }); return true; }
+          if (linked) { placeFile(view, pos, isPicture(linked) ? { title: "", path: linked, note: "", as: "picture" } : { title: niceTitle(linked), path: linked, note: "" }); return true; }
           if (!options.pickFile) return true;
           void (async () => { for (const f of files) { const picked = await options.pickFile!(f); if (picked) pos = placeFile(view, pos, picked); } })();
           return true;
         },
       },
       handlePaste: (_view, e) => {
-        const files = [...((e as ClipboardEvent).clipboardData?.files ?? [])];
+        // A screenshot pasted from the clipboard is called image.png: give it a name of its own.
+        const stamp = () => new Date().toISOString().slice(0, 16).replace(/[-:]/g, "").replace("T", "-");
+        const files = [...((e as ClipboardEvent).clipboardData?.files ?? [])].map((f) => (/^image\.\w+$/i.test(f.name) ? new File([f], `pasted-${stamp()}.${f.name.split(".").pop()}`, { type: f.type }) : f));
         if (!files.length || !options.pickFile) return false;
         e.preventDefault();
-        void (async () => { for (const f of files) { const picked = await options.pickFile!(f); if (picked) crepe.editor.action((c) => insertBlock(c, "file", picked)); } })();
+        void (async () => { for (const f of files) { const picked = await options.pickFile!(f); if (picked) crepe.editor.action((c) => insertBlock(c, ...blockFor(picked))); } })();
         return true;
       },
     },
@@ -228,7 +238,11 @@ export async function mountCore(root: HTMLElement, options: CoreOptions): Promis
             group.addItem(key, { label, icon: ICON, onRun: (ctx: any) => { ctx.get(commandsCtx).call(clearTextInCurrentBlockCommand.key); run(ctx); } });
           add("file", "File", (ctx) => {
             if (!options.pickFile) { insertBlock(ctx, "file"); return; }
-            void options.pickFile().then((f) => { if (f) crepe.editor.action((c) => insertBlock(c, "file", f)); });
+            void options.pickFile().then((f) => { if (f) crepe.editor.action((c) => insertBlock(c, ...blockFor(f))); });
+          });
+          add("picture", "Picture", (ctx) => {
+            if (!options.pickFile) { insertBlock(ctx, "picture"); return; }
+            void options.pickFile(undefined, { picture: true }).then((f) => { if (f) crepe.editor.action((c) => insertBlock(c, ...blockFor(f))); });
           });
           for (const t of CALLOUT_TYPES) add(`callout-${t}`, t === "info" ? "Information" : t[0]!.toUpperCase() + t.slice(1), (ctx) => insertBlock(ctx, "callout", { type: t }));
           add("button", "Button", (ctx) => insertBlock(ctx, "button", { label: "Label", url: "https://" }));
@@ -239,7 +253,7 @@ export async function mountCore(root: HTMLElement, options: CoreOptions): Promis
     },
   });
 
-  crepe.editor.config(keepMarkers).use(dropFiles).use(codeBlockWithMeta).use(frontMatterRemark).use(frontMatterSchema).use(frontMatterView).use(plainDollars).use(tightBulletLists).use(tightListItems).use(siteBlocks);
+  crepe.editor.config(keepMarkers).use(dropFiles).use(codeBlockWithMeta).use(frontMatterRemark).use(frontMatterSchema).use(frontMatterView).use(plainDollars).use(tightBulletLists).use(tightListItems).use(siteBlocks).use(pictureBlocks);
   await crepe.editor.remove(remarkPreserveEmptyLinePlugin);
   // Milkdown's own upload plugin takes every dropped or pasted file and keeps only pictures, as data
   // in the page. Files here go through pickFile instead, so they are uploaded and checked. Its
@@ -260,11 +274,11 @@ export async function mountCore(root: HTMLElement, options: CoreOptions): Promis
       let any = false;
       for (const dropped of files?.length ? files : [undefined]) {
         const f = await options.pickFile(dropped);
-        if (f) { crepe.editor.action((c) => insertBlock(c, "file", f)); any = true; }
+        if (f) { crepe.editor.action((c) => insertBlock(c, ...blockFor(f))); any = true; }
       }
       return any;
     },
-    linkFile: (path, title) => crepe.editor.action((c) => insertBlock(c, "file", { title, path, note: "" })),
+    linkFile: (path, title) => crepe.editor.action((c) => insertBlock(c, ...blockFor(isPicture(path) ? { title: "", path, note: "", as: "picture" } : { title, path, note: "" }))),
     setMarkdown: (md) => crepe.editor.action(replaceAll(canonicaliseDisplayMath(md))),
     destroy: () => { line.remove(); crepe.destroy(); },
   };

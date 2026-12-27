@@ -220,6 +220,107 @@ if (existsSync(join(REPO, "public/files.json"))) {
   ok(commits.length === before + 1 && files.get("content/pages/ai-literacy.md")!.toString().includes("01b_fractions_wild.pdf") && files.get("content/pages/ai-literacy.md")!.toString().includes("downloads/ai-literacy/grownups-talk.html"), "the page saves after a rename without a conflict, and keeps the new link");
 }
 
+// Pictures: one already in a page shows; a dropped picture is shown with its description and
+// caption, and can be made narrower; a resized copy of a picture already there is recognised by
+// how it looks.
+{
+  await page.goto(base + "teaching/compsci-and-ml-l5/?edit");
+  await page.locator(".inplace-editor .site-picture img").first().waitFor({ state: "attached" });
+  await page.waitForFunction(() => { const i = document.querySelector(".inplace-editor .site-picture img") as HTMLImageElement | null; return !!i && i.complete && i.naturalWidth > 0; }, null, { timeout: 15000 });
+  ok(true, "a picture already in the page shows in the editor");
+  ok((await page.locator(".inplace-editor .site-picture img").first().getAttribute("alt")) === "DCU year 1 and 2", "with its description as its alt text");
+
+  const target = page.locator(".inplace-editor .ProseMirror > p").first(), tb = (await target.boundingBox())!;
+  const firstWords = (await target.innerText()).slice(0, 25);
+  const png = await page.evaluateHandle(async () => {
+    const c = document.createElement("canvas"); c.width = 320; c.height = 200; const g = c.getContext("2d")!;
+    g.fillStyle = "#2a6"; g.fillRect(0, 0, 320, 200); g.fillStyle = "#fff"; g.fillRect(40, 40, 120, 80);
+    const b: Blob = await new Promise((r) => c.toBlob((x) => r(x!), "image/png"));
+    const d = new DataTransfer(); d.items.add(new File([b], "whiteboard-timeline.png", { type: "image/png" })); return d;
+  });
+  await target.dispatchEvent("drop", { dataTransfer: png, clientX: tb.x + 20, clientY: tb.y + tb.height - 3 });
+  await page.locator(".modal .fd-card", { hasText: "whiteboard-timeline.png" }).waitFor();
+  ok(await page.locator(".modal input[name=fd-as][value=picture]").isChecked(), "a dropped picture goes in as a picture unless a download card is chosen");
+  ok((await page.locator(".modal").innerText()).includes("Description, for people who cannot see it"), "the dialog asks for a description");
+  await page.screenshot({ path: "/tmp/rt/pic-dialog.png" });
+  await page.locator(".modal input[type=text]").nth(0).fill("A timeline of the web drawn on the whiteboard");
+  await page.locator(".modal input[type=text]").nth(1).fill("Week 3, halfway through");
+  await page.getByRole("button", { name: "Add the picture" }).click();
+  await page.locator(".modal").waitFor({ state: "detached" });
+  const added = page.locator(".inplace-editor .site-picture", { has: page.locator('img[alt="A timeline of the web drawn on the whiteboard"]') });
+  ok((await added.count()) === 1, "the picture appears in the page");
+  ok((await added.locator(".site-picture-caption").inputValue()) === "Week 3, halfway through", "with its caption under it");
+  await added.scrollIntoViewIfNeeded();
+  await page.screenshot({ path: "/tmp/rt/pic-block.png" });
+
+  // the handle on its right edge sets the width; a double click goes back to the picture's own size
+  const shot = added.locator(".site-picture-frame img"), handle = added.locator(".site-picture-handle");
+  const w0 = (await shot.boundingBox())!.width;
+  await added.hover();
+  const hb = (await handle.boundingBox())!;
+  await page.mouse.move(hb.x + hb.width / 2, hb.y + hb.height / 2);
+  await page.mouse.down();
+  await page.mouse.move(hb.x + hb.width / 2 - 30, hb.y + hb.height / 2, { steps: 4 });
+  await page.mouse.move(hb.x + hb.width / 2 - 60, hb.y + hb.height / 2, { steps: 4 });
+  const during = await added.locator(".site-picture-size").innerText();
+  await page.screenshot({ path: "/tmp/rt/pic-resize.png" });
+  await page.mouse.up();
+  const w1 = (await shot.boundingBox())!.width;
+  ok(Math.round(w0) === 320 && Math.round(w1) === 200 && during === "200 px", `dragging the handle makes the picture narrower, and says how wide it is: ${Math.round(w0)} to ${Math.round(w1)}, "${during}"`);
+  await added.getByRole("button", { name: "Description" }).click();
+  ok((await added.locator(".site-fields input").nth(1).inputValue()) === "200", "the width shows in the Width field");
+  await added.locator(".site-fields input").nth(1).fill("2OO");
+  ok((await added.locator(".site-fields input.bad").count()) === 1 && Math.round((await shot.boundingBox())!.width) === 200, "a width that is not a number is marked and changes nothing");
+  await added.locator(".site-fields input").nth(1).fill("");
+  ok(Math.round((await shot.boundingBox())!.width) === 320, "an empty width puts the picture back at its own size");
+  await added.locator(".site-fields input").nth(1).fill("240 px");
+  ok(Math.round((await shot.boundingBox())!.width) === 240, "a width can be typed, with or without px");
+  await added.getByRole("button", { name: "Done" }).click();
+  await added.hover();
+  await handle.dblclick();
+  ok(Math.round((await shot.boundingBox())!.width) === 320, "a double click on the handle goes back to the picture's own size");
+  const hb2 = (await handle.boundingBox())!;
+  await page.mouse.move(hb2.x + hb2.width / 2, hb2.y + hb2.height / 2);
+  await page.mouse.down();
+  await page.mouse.move(hb2.x + hb2.width / 2 - 60, hb2.y + hb2.height / 2, { steps: 6 });
+  await page.mouse.up();
+
+  // a smaller JPEG of the DCU picture, under another name: neither its bytes nor its name match
+  const copy = await page.evaluateHandle(async () => {
+    const img = new Image(); img.crossOrigin = "anonymous"; img.src = "https://deweydex.github.io/downloads/teaching/compsci-and-ml-l5/dcu-year-1-and-2.png"; await img.decode();
+    const c = document.createElement("canvas"); c.width = Math.round(img.naturalWidth / 2); c.height = Math.round(img.naturalHeight / 2);
+    c.getContext("2d")!.drawImage(img, 0, 0, c.width, c.height);
+    const b: Blob = await new Promise((r) => c.toBlob((x) => r(x!), "image/jpeg", 0.8));
+    const d = new DataTransfer(); d.items.add(new File([b], "college-pathways.jpg", { type: "image/jpeg" })); return d;
+  });
+  await target.dispatchEvent("drop", { dataTransfer: copy, clientX: tb.x + 20, clientY: tb.y + tb.height - 3 });
+  const sim = page.locator(".modal .fd-sim", { hasText: "dcu-year-1-and-2.png" });
+  await sim.waitFor({ timeout: 15000 });
+  ok((await sim.innerText()).includes("looks like the same picture"), "a resized copy is recognised by how it looks: " + (await sim.innerText()).split("\n").slice(0, 2).join(" "));
+  await page.screenshot({ path: "/tmp/rt/pic-similar.png" });
+  await sim.getByRole("button", { name: "Link this instead" }).click();
+  await page.getByRole("button", { name: "Add the picture" }).click();
+  await page.locator(".modal").waitFor({ state: "detached" });
+
+  await page.getByRole("button", { name: "Files", exact: true }).click();
+  await page.locator(".fp:not([hidden]) .fp-file", { hasText: "dcu-year-1-and-2.png" }).locator(".thumb img").waitFor();
+  ok(true, "the Files panel shows pictures as small pictures");
+  await page.locator(".fp-x").click();
+
+  const before = commits.length;
+  await page.locator(".inplace-bar").getByRole("button", { name: "Save", exact: true }).click();
+  await page.locator(".modal input").fill("pictures");
+  await page.locator(".modal").getByRole("button", { name: "Save" }).click();
+  await page.locator(".inplace-bar").getByText("Saved as commit").waitFor();
+  const pc = commits.at(-1)!, md2 = files.get("content/pages/teaching/compsci-and-ml-l5.md")!.toString();
+  ok(commits.length === before + 1 && pc.paths.slice().sort().join() === "content/downloads/teaching/compsci-and-ml-l5/whiteboard-timeline.png,content/pages/teaching/compsci-and-ml-l5.md", "the commit holds the page and the new picture, not the copy: " + pc.paths.join(", "));
+  ok(md2.includes('![A timeline of the web drawn on the whiteboard|200](downloads/teaching/compsci-and-ml-l5/whiteboard-timeline.png "Week 3, halfway through")'), "the page keeps the picture as plain Markdown, with its description, width and caption");
+  ok(md2.includes("![DCU year 1 and 2](downloads/teaching/compsci-and-ml-l5/dcu-year-1-and-2.png)"), "a picture that was not resized is saved as it was");
+  const at = md2.indexOf("whiteboard-timeline.png"), from = md2.indexOf(firstWords);
+  ok(from >= 0 && from < at && !md2.slice(from, at).includes("\n#"), "the picture sits after the paragraph it was dropped on");
+  ok((md2.match(/dcu-year-1-and-2\.png/g) ?? []).length === 2, "the copy was linked to the picture already on the site");
+}
+
 await page.goto(base + "?edit#about");
 await page.locator(".inplace-editor .ProseMirror").waitFor();
 ok((await page.locator(".inplace-bar strong").innerText()).includes("index.md"), "the front page opens as one file");

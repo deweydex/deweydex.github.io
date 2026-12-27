@@ -6,7 +6,7 @@ import { S, full, rel } from "./ctx.ts";
 import { button, fileUses, modal, note } from "./dialogs.ts";
 import type { Action } from "./gitlab.ts";
 import type { Session } from "./session.ts";
-import { base, blobSha, breakable, el, ext, fmtSize, relink, unlinkCards } from "./util.ts";
+import { base, blobSha, breakable, el, ext, fmtSize, isPicture, relink, unlinkCards } from "./util.ts";
 
 const SITE_FILE = "application/x-site-file";
 type Use = { size?: number; pages: [string, string][] };
@@ -90,7 +90,12 @@ export function filesPanel(sess: () => Session | null, folder: string): FilesPan
     const acts = el("div", { class: "fp-acts", hidden: "" });
     const more = el("button", { class: "fp-more", type: "button", "aria-label": `Actions for ${base(p)}`, "aria-expanded": "false",
       onclick: () => { const h = !acts.hidden; acts.hidden = h; more.setAttribute("aria-expanded", String(!h)); if (!h) showActions(p, acts); } }, "⋯");
-    const row = el("div", { class: "fp-file", draggable: "true", "data-path": rel(p) }, el("span", { class: "ext" }, ext(p) || "file"),
+    const badge = el("span", { class: "ext" }, ext(p) || "file");
+    let mark: HTMLElement = badge;
+    if (isPicture(p)) {
+      mark = el("span", { class: "thumb" }, el("img", { alt: "", loading: "lazy", decoding: "async", draggable: "false", src: new URL(S.cfg.siteBase + rel(p), location.href).href, onerror: () => mark.replaceWith(badge) }));
+    }
+    const row = el("div", { class: "fp-file", draggable: "true", "data-path": rel(p) }, mark,
       el("span", { class: "fd-name" }, el("span", { class: "fname" }, ...breakable(base(p))), el("span", { class: "fd-meta" }, [size, on.length ? `on ${on.join(", ")}` : u ? "not on any page yet" : ""].filter(Boolean).join(" · "))), more);
     row.ondragstart = (e) => { e.dataTransfer!.setData(SITE_FILE, rel(p)); e.dataTransfer!.setData("text/plain", rel(p)); e.dataTransfer!.effectAllowed = "copyMove"; row.classList.add("dragging"); };
     row.ondragend = () => row.classList.remove("dragging");
@@ -151,14 +156,14 @@ export function filesPanel(sess: () => Session | null, folder: string): FilesPan
     // The page open here may link the file in edits not saved yet.
     const st = s?.state(), here = st ? (rewrite(st.current) as { text: string; n: number; left?: number }) : null;
     if (here?.left && !blocked.includes(pageTitle(st!.path))) blocked.push(pageTitle(st!.path) + " (in changes not saved yet)");
-    if (blocked.length) return say(note(`${base(path)} is still used on ${blocked.join(", ")}, in a worksheet list or a link that the editor cannot take out by itself. Remove it there, save, and then delete the file.`, "bad"));
+    if (blocked.length) return say(note(`${base(path)} is still used on ${blocked.join(", ")}, in a worksheet list, a link or the middle of a sentence, which the editor cannot take out by itself. Remove it there, save, and then delete the file.`, "bad"));
 
     const pagesText = changed.length ? changed.map(pageTitle).join(", ") : "";
     const moving = op.kind === "move" && dirOf(op.from) !== dirOf(op.to);
     const verb = op.kind === "delete" ? "Delete" : moving ? "Move" : "Rename";
     const what = op.kind === "delete" ? `Delete ${base(path)}?` : moving ? `Move ${base(path)} to ${named(dirOf(op.to))}?` : `Rename ${base(path)} to ${base(op.to)}?`;
     const detail = op.kind === "delete"
-      ? (changed.length ? `Its file cards will be taken off ${pagesText}.` : "No page links it.") + " Git keeps the old version in the history if it is ever needed."
+      ? (changed.length ? `${isPicture(path) ? "It will be taken off" : "Its file cards will be taken off"} ${pagesText}.` : "No page links it.") + " Git keeps the old version in the history if it is ever needed."
       : (changed.length ? `${changed.length === 1 ? "One page links it" : `${changed.length} pages link it`} (${pagesText}). Their links will point to the new ${moving ? "place" : "name"}.` : "No page links it yet.");
     const ok = await new Promise<boolean>((resolve) => {
       let shut = () => {};

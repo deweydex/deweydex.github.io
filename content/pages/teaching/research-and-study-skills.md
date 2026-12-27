@@ -4,6 +4,7 @@ title: Research and Study Skills
 summary: For Forensics, Criminology and Psychology. The newest week is at the top.
 up: teaching
 order: 5
+colour: rose
 ---
 ## Briefs (Also On Moodle)
 

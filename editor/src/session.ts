@@ -52,13 +52,16 @@ export async function startSession(o: SessionOptions): Promise<Session> {
     core = await mountCore(o.holder, {
       markdown: text,
       onChange: (m) => { current = m; markDirty(); },
-      pickFile: (dropped) => fileDialog(slug, page, core ? core.markdown() : current, dropped),
-      saveImage: async (file) => { const p = dedupe(`${S.cfg.contentRoot}/downloads/${slug}/${file.name}`, new Set([...S.files, ...S.pending.keys()])); S.pending.set(p, { file }); markDirty(); return rel(p); },
-      resolveImage: async (src) => {
-        const p = full(src);
+      pickFile: (dropped, opts) => fileDialog(slug, page, core ? core.markdown() : current, dropped, opts),
+      // A picture is drawn from the published site, which is quick; one uploaded with this page is
+      // drawn from this device; one saved but not yet published is read from the repository.
+      resolveImage: async (src, via = "site") => {
+        if (/^(https?:|data:|blob:)/.test(src)) return src;
+        const p = full(src.replace(/^\//, ""));
         const queued = S.pending.get(p); if (queued) return URL.createObjectURL(queued.file);
+        if (via === "site") return new URL(S.cfg.siteBase + rel(p), location.href).href;
         if (!S.files.includes(p)) return null;
-        try { const r = await S.store.read(p); return URL.createObjectURL(new Blob([r.bytes as BlobPart])); } catch { return null; }
+        try { const r = await S.store.read(p); return URL.createObjectURL(new Blob([r.bytes as BlobPart], { type: p.endsWith(".svg") ? "image/svg+xml" : "" })); } catch { return null; }
       },
     });
   } else {

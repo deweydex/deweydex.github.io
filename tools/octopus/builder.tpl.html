@@ -1,0 +1,312 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Octopus colours</title>
+<style>
+:root{--bg:#1E1726;--panel:#292133;--line:#41355A;--ink:#F2EBE7;--muted:#BDB0C8;--a:#9CC3E0;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 system-ui,-apple-system,"Segoe UI",sans-serif}
+h1{font:650 1.35rem/1.2 Georgia,serif;margin:0}
+.top{display:flex;flex-wrap:wrap;align-items:center;gap:.6rem 1.2rem;padding:.9rem 1.2rem;border-bottom:1px solid var(--line)}
+.top p{margin:0;color:var(--muted);flex:1 1 20rem}
+.app{display:grid;grid-template-columns:minmax(19rem,25rem) 1fr;min-height:calc(100vh - 4rem)}
+.controls{border-right:1px solid var(--line);padding:1rem 1.1rem 3rem;overflow:auto;max-height:calc(100vh - 4rem)}
+.view{position:sticky;top:0;align-self:start;padding:1rem;display:grid;gap:1rem;max-height:calc(100vh - 4rem);overflow:auto}
+fieldset{border:0;padding:0;margin:0 0 1.1rem}
+legend{font-weight:650;margin-bottom:.45rem;padding:0}
+.seg{display:flex;flex-wrap:wrap;gap:.3rem}
+.seg button,.btn{font:inherit;font-weight:600;color:var(--ink);background:var(--panel);border:1.5px solid var(--line);border-radius:999px;padding:.35rem .8rem;cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--a);color:#1E1726;border-color:var(--a)}
+.btn:hover,.seg button:hover{border-color:var(--a)}
+.btn.main{background:var(--a);color:#1E1726;border-color:var(--a)}
+.row{display:grid;grid-template-columns:2.1rem 1fr auto;align-items:center;gap:.55rem;padding:.3rem .4rem;border-radius:10px;cursor:pointer}
+.row:hover,.row.sel{background:var(--panel)}
+.row.sel{outline:2px solid var(--a)}
+.row input[type=color]{width:2.1rem;height:2.1rem;border:2px solid var(--line);border-radius:50%;padding:0;background:none;cursor:pointer}
+.row input[type=color]::-webkit-color-swatch-wrapper{padding:0}.row input[type=color]::-webkit-color-swatch{border:0;border-radius:50%}
+.row input[type=color]::-moz-color-swatch{border:0;border-radius:50%}
+.row input.hex{width:5.6rem;font:13px ui-monospace,monospace;background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:.25rem .4rem}
+.row select{font:inherit;font-size:13px;background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:.2rem .3rem}
+.row .sub{display:block;color:var(--muted);font-size:12.5px}
+.row.off{opacity:.45}
+.swatches{display:flex;flex-wrap:wrap;gap:.35rem;margin:.2rem 0 .3rem}
+.swatches button{width:1.9rem;height:1.9rem;border-radius:50%;border:2px solid var(--line);cursor:pointer;padding:0}
+.swatches button:hover{transform:scale(1.12)}
+.hint{color:var(--muted);font-size:13px;margin:.2rem 0 .6rem}
+.stages{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+.stage{border-radius:18px;padding:1rem 1rem .6rem;position:relative;outline:2px solid transparent}
+.stage.editing{outline-color:var(--a)}
+.stage .tag{font-weight:650;font-size:13px;margin:0 0 .4rem}
+.stage .big svg{display:block;width:100%;height:auto;max-height:52vh}
+.stage .small{display:flex;gap:.6rem;align-items:end;margin-top:.5rem}
+.stage .small>div{flex:1;cursor:pointer;border-radius:10px;padding:.2rem}
+.stage .small>div.on{background:rgba(127,127,127,.18)}
+.stage .small svg{display:block;width:100%;height:auto}
+.stage .small .head{flex:.55}
+.stage svg *{cursor:pointer}
+.painting .stage .o-key{cursor:cell}
+.out textarea{width:100%;min-height:7rem;font:12px ui-monospace,monospace;background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:.6rem}
+.out .seg{margin:.4rem 0}
+.note{font-size:13px;color:var(--muted);min-height:1.2em;margin:.3rem 0 0}
+@media(max-width:56rem){.app{grid-template-columns:1fr}.controls{max-height:none;border-right:0}.view{position:static;max-height:none}.stages{grid-template-columns:1fr}}
+/* the octopus */
+__OCTO_CSS__
+</style>
+</head>
+<body>
+<header class="top">
+  <h1>Octopus colours</h1>
+  <p>Pick a part on the left or click it on the octopus, then choose its colour. Light and dark are set separately; the keyboard pattern is shared. Everything saves in this browser as you go.</p>
+  <div class="seg" role="group" aria-label="Which version to edit">
+    <button type="button" data-edit="light" aria-pressed="true">Edit light</button>
+    <button type="button" data-edit="dark" aria-pressed="false">Edit dark</button>
+  </div>
+</header>
+<div class="app">
+  <div class="controls">
+    <fieldset>
+      <legend>Start from</legend>
+      <div class="seg" id="presets"></div>
+    </fieldset>
+    <fieldset>
+      <legend>Site colours</legend>
+      <p class="hint">Click a part, then a colour here.</p>
+      <div class="swatches" id="swatches"></div>
+    </fieldset>
+    <div id="parts"></div>
+    <fieldset>
+      <legend>Keyboard pattern</legend>
+      <div class="seg" id="patterns"></div>
+      <p class="hint" id="pattern-hint"></p>
+    </fieldset>
+    <fieldset class="out">
+      <legend>Keep or share</legend>
+      <div class="seg">
+        <button type="button" class="btn main" id="copy">Copy settings</button>
+        <button type="button" class="btn" id="link">Copy a link</button>
+        <button type="button" class="btn" id="svg">Download this SVG</button>
+        <button type="button" class="btn" id="css">Copy CSS</button>
+      </div>
+      <p class="note" id="note" aria-live="polite"></p>
+      <label for="paste" class="hint" style="display:block">Settings (paste some here and press Use these to load them)</label>
+      <textarea id="paste" spellcheck="false"></textarea>
+      <div class="seg"><button type="button" class="btn" id="use">Use these</button><button type="button" class="btn" id="reset">Back to the site's colours</button></div>
+    </fieldset>
+  </div>
+  <div class="view">
+    <div class="stages">
+      <div class="stage" data-theme="light"><p class="tag">Light</p><div class="big"></div><div class="small"></div></div>
+      <div class="stage" data-theme="dark"><p class="tag">Dark</p><div class="big"></div><div class="small"></div></div>
+    </div>
+  </div>
+</div>
+<script>
+const SVG = __SVGS__;
+const PALETTE = __PALETTE__;
+let DEFAULTS = __DEFAULTS__;
+const PRESETS = __PRESETS__;
+const POSES = ["basis", "surprise", "thinking", "wave", "head"];
+const POSE_NAMES = { basis: "Typing", surprise: "Surprised", thinking: "Thinking", wave: "Waving", head: "Head" };
+// each part: the setting it uses, its name, and an optional extra control
+const PARTS = [
+  ["page", "Page behind it", "The background in this preview, and what shows through the gaps"],
+  ["line", "Outline"],
+  ["frame", "Glasses frames"],
+  ["lens", "Glass"],
+  ["glint", "Shine on the glass", null, "glintOn"],
+  ["eye", "Pupils"],
+  ["brow", "Eyebrows"],
+  ["browRim", "Rim around the eyebrows", "Helps dark eyebrows show on a dark page", "browRimOn"],
+  ["body", "Body and tentacles"],
+  ["sucker", "Suckers", null, "suckerMode"],
+  ["band", "Headphone band"],
+  ["cup", "Ear cups"],
+  ["badge", "Badge"],
+  ["key", "Keys"],
+  ["k1", "Accent key 1"], ["k2", "Accent key 2"], ["k3", "Accent key 3"], ["k4", "Accent key 4"],
+  ["keyEdge", "Key outlines", null, "keyEdgeMode"],
+  ["face", "Sides of the keys"],
+];
+const CLASS_TO_PART = { "o-line": "line", "o-frame": "frame", "o-lens": "lens", "o-glint": "glint", "o-eye": "eye", "o-brow": "brow", "o-body": "body", "o-sucker": "sucker", "o-band": "band", "o-cup": "cup", "o-badge": "badge", "o-face": "face", "o-key": "key" };
+const PATTERNS = [
+  ["one", "One colour", "Every key the same."],
+  ["space", "Long key", "The long key in accent 1, the rest plain."],
+  ["rows", "Rows", "Each row its own colour: keys, accent 1, accent 2."],
+  ["checker", "Checks", "Keys and accent 1, alternating."],
+  ["scatter", "A few", "A handful of keys picked out in the four accents."],
+  ["rainbow", "All colours", "Keys and all four accents in diagonal stripes."],
+  ["paint", "By hand", "Click keys on the octopus to step each through keys, accent 1 to 4."],
+];
+const KEY = "octopus-colours";
+let S = load(), editing = "light", pose = "basis", selected = "body";
+
+function clone(o) { return JSON.parse(JSON.stringify(o)); }
+function load() {
+  try { const h = location.hash.slice(1); if (h) return merge(JSON.parse(decodeURIComponent(atob(h)))); } catch (e) {}
+  try { const s = localStorage.getItem(KEY); if (s) return merge(JSON.parse(s)); } catch (e) {}
+  return clone(DEFAULTS);
+}
+function merge(s) { const d = clone(DEFAULTS); for (const t of ["light", "dark"]) Object.assign(d[t], (s || {})[t] || {}); Object.assign(d.keys, (s || {}).keys || {}); return d; }
+function save(touched) { try { localStorage.setItem(KEY, JSON.stringify(S)); if (touched !== false) localStorage.setItem(KEY + ":touched", "1"); } catch (e) {} document.getElementById("paste").value = JSON.stringify(S, null, 1); }
+
+// which slot (0 plain, 1-4 accents) each key gets
+function slots(svg) {
+  const keys = [...svg.querySelectorAll(".o-key")], out = {};
+  for (const k of keys) {
+    const id = k.dataset.key, [r, c] = id.split("-").map(Number); let s = 0;
+    switch (S.keys.pattern) {
+      case "space": s = k.dataset.long ? 1 : 0; break;
+      case "rows": s = r % 3; break;
+      case "checker": s = (r + c) % 2; break;
+      case "scatter": s = [7, 13, 19, 26, 3].includes(r * 11 + c) ? 1 + ((r * 11 + c) % 4) : 0; break;
+      case "rainbow": s = (c + 2 * r) % 5; break;
+      case "paint": s = S.keys.paint[id] || 0; break;
+    }
+    out[id] = s;
+  }
+  return out;
+}
+function vars(t) {
+  const v = S[t], page = v.page, line = v.line;
+  return {
+    "--o-line": line, "--o-frame": v.frame, "--o-lens": v.lens, "--o-glint": v.glint, "--o-glint-o": v.glintOn ? ".75" : "0",
+    "--o-eye": v.eye, "--o-brow": v.brow, "--o-brow-rim": v.browRimOn ? v.browRim : "none",
+    "--o-body": v.body, "--o-sucker": v.suckerMode === "page" ? page : v.suckerMode === "body" ? v.body : v.sucker,
+    "--o-band": v.band, "--o-cup": v.cup, "--o-badge": v.badge, "--o-key": v.key,
+    "--o-key-edge": v.keyEdgeMode === "none" ? "none" : v.keyEdgeMode === "own" ? v.keyEdge : line,
+    "--o-face": v.face, "--o-k1": v.k1, "--o-k2": v.k2, "--o-k3": v.k3, "--o-k4": v.k4,
+  };
+}
+function applyKeys(svg) {
+  const s = slots(svg);
+  for (const k of svg.querySelectorAll(".o-key")) { k.classList.remove("o-k1", "o-k2", "o-k3", "o-k4"); if (s[k.dataset.key]) k.classList.add("o-k" + s[k.dataset.key]); }
+}
+function render() {
+  for (const st of document.querySelectorAll(".stage")) {
+    const t = st.dataset.theme, v = vars(t);
+    st.style.background = S[t].page; st.style.color = S[t].line;
+    for (const [k, val] of Object.entries(v)) st.style.setProperty(k, val);
+    st.classList.toggle("editing", t === editing);
+    const big = st.querySelector(".big");
+    if (big.dataset.pose !== pose) { big.innerHTML = SVG[pose]; big.dataset.pose = pose; }
+    const small = st.querySelector(".small");
+    if (!small.childElementCount) small.innerHTML = POSES.map((p) => `<div class="${p === "head" ? "head" : ""}" data-pose="${p}" title="${POSE_NAMES[p]}">${SVG[p]}</div>`).join("");
+    for (const d of small.children) d.classList.toggle("on", d.dataset.pose === pose);
+    for (const svg of st.querySelectorAll("svg")) applyKeys(svg);
+  }
+  document.body.classList.toggle("painting", S.keys.pattern === "paint");
+}
+function rowsHTML() {
+  const v = S[editing];
+  return `<fieldset><legend>Parts, ${editing}</legend>` + PARTS.map(([k, name, sub, extra]) => {
+    let more = "", off = false;
+    if (extra === "glintOn" || extra === "browRimOn") { more = `<label><input type="checkbox" data-flag="${extra}" ${v[extra] ? "checked" : ""}> on</label>`; off = !v[extra]; }
+    if (extra === "suckerMode") { more = `<select data-mode="suckerMode" aria-label="Suckers are"><option value="own"${v.suckerMode === "own" ? " selected" : ""}>own colour</option><option value="page"${v.suckerMode === "page" ? " selected" : ""}>page shows through</option><option value="body"${v.suckerMode === "body" ? " selected" : ""}>same as body</option></select>`; off = v.suckerMode !== "own"; }
+    if (extra === "keyEdgeMode") { more = `<select data-mode="keyEdgeMode" aria-label="Key outlines are"><option value="line"${v.keyEdgeMode === "line" ? " selected" : ""}>outline colour</option><option value="own"${v.keyEdgeMode === "own" ? " selected" : ""}>own colour</option><option value="none"${v.keyEdgeMode === "none" ? " selected" : ""}>none</option></select>`; off = v.keyEdgeMode !== "own"; }
+    if (!more) more = `<input class="hex" data-hex="${k}" value="${v[k]}" aria-label="${name}, hex">`;
+    return `<div class="row${k === selected ? " sel" : ""}${off ? " off" : ""}" data-part="${k}"><input type="color" data-part="${k}" value="${v[k]}" aria-label="${name}"><span>${name}${sub ? `<span class="sub">${sub}</span>` : ""}</span>${more}</div>`;
+  }).join("") + "</fieldset>";
+}
+function drawControls() {
+  document.getElementById("parts").innerHTML = rowsHTML();
+  document.getElementById("presets").innerHTML = Object.keys(PRESETS).map((p) => `<button type="button" data-preset="${p}">${p}</button>`).join("");
+  document.getElementById("swatches").innerHTML = PALETTE.map(([n, c]) => `<button type="button" data-swatch="${c}" title="${n} ${c}" aria-label="${n}" style="background:${c}"></button>`).join("");
+  document.getElementById("patterns").innerHTML = PATTERNS.map(([k, n]) => `<button type="button" data-pattern="${k}" aria-pressed="${S.keys.pattern === k}">${n}</button>`).join("");
+  document.getElementById("pattern-hint").textContent = PATTERNS.find((p) => p[0] === S.keys.pattern)[2];
+  for (const b of document.querySelectorAll("[data-edit]")) b.setAttribute("aria-pressed", b.dataset.edit === editing);
+}
+function set(part, val) {
+  if (!/^#[0-9a-f]{6}$/i.test(val)) return;
+  S[editing][part] = val.toUpperCase();
+  if (part === "browRim") S[editing].browRimOn = true;
+  if (part === "glint") S[editing].glintOn = true;
+  if (part === "sucker") S[editing].suckerMode = "own";
+  if (part === "keyEdge") S[editing].keyEdgeMode = "own";
+  save(); render();
+  const row = document.querySelector(`.row[data-part="${part}"]`);
+  if (row) { row.querySelector("input[type=color]").value = S[editing][part]; const h = row.querySelector(".hex"); if (h && document.activeElement !== h) h.value = S[editing][part]; }
+}
+function select(part, scroll) {
+  selected = part;
+  for (const r of document.querySelectorAll(".row")) r.classList.toggle("sel", r.dataset.part === part);
+  const row = document.querySelector(`.row[data-part="${part}"]`);
+  if (row && scroll) row.scrollIntoView({ block: "nearest", behavior: "smooth" });
+}
+// Inside Claude's artifact viewer the page sits in a frame: a link to the frame is no use to anyone,
+// so links point at the copy on the site, and files are saved through the viewer when it allows.
+const HOME = window.top === window && /^https?:$/.test(location.protocol) ? location.href.split("#")[0] : "https://deweydex.github.io/assets/octopus/";
+let saver = null;
+if (window.claude && window.claude.use) window.claude.use("downloads").then((d) => { saver = d; }).catch(() => {});
+async function saveSVG(name, text) {
+  if (saver) { try { await saver.save({ filename: name, data: new Blob([text], { type: "image/svg+xml" }) }); note(`Saved ${name}.`); } catch (e) { note("The file was not saved."); } return; }
+  if (window.top !== window && window.claude) { note("Saving files is not available in this view. Copy CSS or Copy settings instead."); return; }
+  const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([text], { type: "image/svg+xml" })); a.download = name; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 2000); note(`Downloaded ${name}.`);
+}
+function note(t) { const n = document.getElementById("note"); n.textContent = t; clearTimeout(note.t); note.t = setTimeout(() => (n.textContent = ""), 4000); }
+async function copy(text, what) { try { await navigator.clipboard.writeText(text); note(what + " copied."); } catch (e) { const ta = document.getElementById("paste"); ta.value = text; ta.select(); note("Select-all is ready: press Ctrl+C or Cmd+C to copy the " + what.toLowerCase() + "."); } }
+function cssText() {
+  const block = (t) => Object.entries(vars(t)).map(([k, v]) => `  ${k}: ${v};`).join("\n");
+  return `/* octopus colours */\n:root {\n${block("light")}\n}\n:root[data-theme=dark] {\n${block("dark")}\n}\n`;
+}
+function bakedSVG(t) {
+  const st = document.querySelector(`.stage[data-theme="${t}"] .big svg`).cloneNode(true);
+  const v = vars(t);
+  const style = st.querySelector("style") || document.createElementNS("http://www.w3.org/2000/svg", "style");
+  style.textContent = `svg{${Object.entries(v).map(([k, x]) => `${k}:${x}`).join(";")}}` + OCTO_CSS;
+  if (!style.parentNode) st.insertBefore(style, st.firstChild);
+  return '<?xml version="1.0" encoding="UTF-8"?>\n' + new XMLSerializer().serializeToString(st);
+}
+const OCTO_CSS = document.querySelector("style").textContent.split("/* the octopus */")[1];
+
+document.addEventListener("input", (e) => {
+  const el = e.target;
+  if (el.matches("input[type=color][data-part]")) set(el.dataset.part, el.value);
+  if (el.matches("input.hex")) set(el.dataset.hex, el.value.trim().startsWith("#") ? el.value.trim() : "#" + el.value.trim());
+});
+document.addEventListener("change", (e) => {
+  const el = e.target;
+  if (el.dataset.flag) { S[editing][el.dataset.flag] = el.checked; save(); render(); drawControls(); }
+  if (el.dataset.mode) { S[editing][el.dataset.mode] = el.value; save(); render(); drawControls(); }
+});
+document.addEventListener("click", (e) => {
+  const el = e.target;
+  const row = el.closest(".row"); if (row && !el.matches("input,select,label")) select(row.dataset.part);
+  if (row && el.matches("input[type=color]")) select(row.dataset.part);
+  if (el.dataset.swatch) { set(selected, el.dataset.swatch); }
+  if (el.dataset.edit) { editing = el.dataset.edit; drawControls(); render(); }
+  if (el.dataset.preset) { const keepPattern = S.keys; S = merge(PRESETS[el.dataset.preset]); if (!PRESETS[el.dataset.preset].keys) S.keys = keepPattern; save(); drawControls(); render(); note("Started from " + el.dataset.preset + "."); }
+  if (el.dataset.pattern) {
+    if (el.dataset.pattern === "paint" && S.keys.pattern !== "paint") { const svg = document.querySelector(".stage .big svg"); S.keys.paint = slots(svg); }
+    S.keys.pattern = el.dataset.pattern; save(); drawControls(); render();
+  }
+  const small = el.closest(".small > div"); if (small) { pose = small.dataset.pose; render(); return; }
+  const stage = el.closest(".stage");
+  if (stage && el.closest("svg")) {
+    if (stage.dataset.theme !== editing) { editing = stage.dataset.theme; drawControls(); }
+    const shape = el.closest("path");
+    if (!shape) return;
+    if (S.keys.pattern === "paint" && shape.classList.contains("o-key")) {
+      const id = shape.dataset.key; S.keys.paint[id] = ((S.keys.paint[id] || 0) + 1) % 5; save(); render(); select(S.keys.paint[id] ? "k" + S.keys.paint[id] : "key", true); return;
+    }
+    const cls = [...shape.classList].find((c) => CLASS_TO_PART[c]);
+    if (cls) { let p = CLASS_TO_PART[cls]; if (p === "key") { const k = [...shape.classList].find((c) => /^o-k\d$/.test(c)); if (k) p = "k" + k.slice(3); } select(p, true); }
+  }
+  if (el.id === "copy") copy(JSON.stringify(S), "Settings");
+  if (el.id === "link") copy(HOME + "#" + btoa(encodeURIComponent(JSON.stringify(S))), "Link");
+  if (el.id === "css") copy(cssText(), "CSS");
+  if (el.id === "svg") saveSVG(`octopus-${pose}-${editing}.svg`, bakedSVG(editing));
+  if (el.id === "use") { try { S = merge(JSON.parse(document.getElementById("paste").value)); save(); drawControls(); render(); note("Loaded those settings."); } catch (err) { note("Those settings could not be read: " + err.message); } }
+  if (el.id === "reset") { S = clone(DEFAULTS); save(); drawControls(); render(); note("Back to the site's colours."); }
+});
+drawControls(); render(); save(false);
+// On the site, the colours the site uses are in settings.json beside this page: start from those.
+if (location.protocol !== "file:") fetch("settings.json").then((r) => (r.ok ? r.json() : null)).then((j) => {
+  if (!j || !j.light) return;
+  const fresh = !location.hash && !localStorage.getItem(KEY + ":touched");
+  DEFAULTS = merge(j); if (fresh) { S = clone(DEFAULTS); drawControls(); render(); }
+}).catch(() => {});
+</script>
+</body>
+</html>

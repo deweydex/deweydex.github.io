@@ -22,7 +22,7 @@ This file describes every block that a page on this site can contain. The build 
 | Quote | `>` at the start of a line |
 | Table | pipe tables |
 | Code | fenced with three backticks and an optional language. Code is shown and never runs. |
-| Image | `![alt text](downloads/page-slug/picture.png)`. The alt text is required. |
+| Picture | `![description](downloads/page-address/picture.jpg "Caption")` on a line of its own. See Picture below. |
 | Maths, inline | `$x^2$` |
 | Maths, display | `$$ ... $$` on its own lines |
 
@@ -55,6 +55,32 @@ A file can also be dropped straight onto the page. A line shows where it will go
 - **Delete**.
 
 Renaming, moving and deleting are saved at once, each as one commit, and the same commit rewrites every page that links the file, so no link is left pointing at nothing. The page open in the editor is updated too, without losing changes not saved yet. A file can be deleted only when every page shows it as a file card: those cards are taken off. If a page mentions it anywhere else, such as in a worksheet table or an ordinary link, the editor says which page and leaves the file alone, because it cannot tell what to put in its place. A file uploaded but not saved yet cannot be renamed until the page is saved. Git keeps every deleted or replaced file in the history.
+
+### Picture
+
+A picture is plain Markdown, a line holding only an image:
+
+```
+![A timeline of the web drawn on the whiteboard](downloads/teaching/web-development-l6/timeline.jpg "Week 3, halfway through")
+```
+
+The words in square brackets are the description (alt text): what the picture shows that matters on the page, for someone who cannot see it, and for anyone whose browser cannot load it. Leave it empty only for decoration. The quoted text after the address is the caption, shown under the picture; it is optional. The build shows such a line as a figure, centred in the text column at its own size or the column's width, whichever is smaller. A picture inside a sentence stays inline, at its own size.
+
+A width in pixels can follow the description after a bar, the way Obsidian writes it:
+
+```
+![A timeline of the web drawn on the whiteboard|400](downloads/teaching/web-development-l6/timeline.jpg "Week 3, halfway through")
+```
+
+The build takes the number off the description and makes it the picture's width, so a screen reader still hears only the description. The picture is never wider than the column: on a phone a 600-pixel picture shrinks to fit. `|400x300` sets the height too. A bar followed by anything but a number is part of the description.
+
+In the editor, "Picture" in the / menu opens the same dialog as "Add a file", listing only the site's pictures, with thumbnails. A picture dropped or pasted onto the page, or chosen from "Add a file", goes in as a picture unless "Offer it as a download" is chosen, in which case it is a file card. The dialog asks for the description and the caption. In the page the picture shows with its caption, which can be edited in place; "Description" opens the description, the width and the file's address. Dragging the handle on the picture's right edge makes it wider or narrower, showing the width as it goes; a double click on the handle, or an empty Width field, puts it back at its own size.
+
+Milkdown's own image block (from Crepe) is not used because it stores the picture's height as a number in place of the description (`![0.75](…)`), so the description is lost and a screen reader reads out the number. A screenshot pasted from the clipboard is named after the time it was pasted, as `pasted-20261227-1014.png`.
+
+Before a picture is uploaded it goes through the checks every file does, and one more: the editor compares how it looks with the pictures already on the site (it shrinks each to 9 by 8 grey squares and compares which squares are brighter than their neighbours). A copy that was resized or saved again in another format is listed as "looks like the same picture", with "Link this instead". The Files panel shows pictures as thumbnails, and deleting one takes it off the pages that show it.
+
+In dark mode pictures sit on a light backing, so a transparent logo or diagram with dark lines stays visible.
 
 ### Link card
 
@@ -108,9 +134,14 @@ slug: maths-worksheets          # the address of the page
 title: Maths worksheets
 summary: One sentence under the title and in link previews.
 parent: what-i-am-working-on    # the section of the front page that the back link returns to
+colour: sage                    # optional: tangerine, sky, lilac, sage, straw or rose
 draft: true                     # optional, keeps the page off the site
 ---
 ```
+
+A page's colour marks its title, its headings and its tile on the page above it. A page without one takes the colour of the page it sits under (`up:`), so the pages inside a class share the class's colour. Each class on the Teaching page has its own. The colour of each part of the site in the header, and of each section of the front page, is in `content/_site.yaml`.
+
+The octopus is in `content/assets/octopus/`, and its colours are in `settings.json` there. To change them, open `assets/octopus/` on the site, choose colours, press "Copy settings", and paste the result over `settings.json`. `tools/octopus/run.sh` redraws the octopus from the drawings in `tools/octopus/src/`.
 
 The front page is the single file `content/index.md`. Each `## heading` in it becomes a section, and the heading text, lower-cased with hyphens, is its address (`## About` becomes `#about`). The links in the header are listed in `content/_site.yaml` and must match a heading.
 
@@ -146,4 +177,4 @@ Every save is a commit on `main`. The pipeline in `.gitlab-ci.yml` runs `tools/b
 
 ## Not in scope
 
-Page icons, cover photos, a sidebar page tree, formulas and data tables from Superhuman. Renaming a file from the editor (delete it and upload it again, or rename it in GitLab; the delete screen lists the pages that use a file first). Add any of these to this file first if they come back.
+Page icons, cover photos, a sidebar page tree, formulas and data tables from Superhuman. Putting pictures side by side in a gallery, or floating a picture beside the text. Add any of these to this file first if they come back.

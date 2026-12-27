@@ -83,6 +83,30 @@ ok(paths.includes("content/downloads/ai-literacy/notes.txt"), "upload goes to do
 ok(c2.actions.find((a: any) => a.file_path.endsWith(".md")).content.includes('::file{title="notes" path="downloads/ai-literacy/notes.txt"}'), "page gets a ::file line with a relative path");
 await page.screenshot({ path: "/tmp/rt/after-save.png" });
 
+// /Picture lists only pictures, and puts the chosen one in as a picture
+// (focus rather than click: a click can land on a link in that paragraph and open its tooltip,
+// which then takes the Enter; and let the editor take up the new selection before typing)
+await page.locator(".milkdown .ProseMirror").focus();
+await page.evaluate(() => { const p = document.querySelector(".ProseMirror > p:last-of-type")!; const r = document.createRange(); r.selectNodeContents(p); r.collapse(false); const s = getSelection()!; s.removeAllRanges(); s.addRange(r); });
+await page.waitForTimeout(200);
+await page.keyboard.press("Enter");
+await page.keyboard.type("/Picture", { delay: 60 });
+await page.waitForTimeout(500);
+await page.keyboard.press("Enter");
+await page.locator(".modal", { hasText: "Add a picture" }).waitFor();
+const rows = await page.locator(".modal .frow .fname").allTextContents();
+ok(rows.length > 0 && rows.every((n) => /\.(png|jpe?g|gif|webp|svg)$/i.test(n)), `/Picture lists only pictures (${rows.length})`);
+await page.locator(".modal .frow", { hasText: "dcu-year-1-and-2.png" }).click();
+await page.locator(".modal input[type=text]").first().fill("Routes from year one to year two at DCU");
+await page.getByRole("button", { name: "Add the picture" }).click();
+await page.locator(".modal").waitFor({ state: "detached" });
+const n3 = commits.length;
+await page.click(".bar .btn.primary"); await page.locator(".modal input").fill("with picture");
+await page.getByRole("button", { name: "Save", exact: true }).last().click();
+for (let i = 0; i < 100 && commits.length === n3; i++) await page.waitForTimeout(100);
+const c3 = commits.at(-1);
+ok(c3.actions.find((a: any) => a.file_path.endsWith(".md")).content.includes("![Routes from year one to year two at DCU](downloads/teaching/compsci-and-ml-l5/dcu-year-1-and-2.png)"), "the page gets the picture as Markdown, linked where it is");
+
 // edit on the computer: download, edit, return
 await page.goto(base);
 await page.fill(".search", "web-and");

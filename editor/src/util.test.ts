@@ -1,6 +1,6 @@
 import { expect, test } from "bun:test";
 import { deflateRawSync } from "node:zlib";
-import { blobSha, dedupe, fmtSize, lineDiff, nameLikeness, nameStem, relink, shingles, unlinkCards, slugOf, textLikeness, textOf } from "./util.ts";
+import { blobSha, dedupe, fmtSize, lineDiff, hashDistance, isPicture, joinSize, splitSize, nameLikeness, nameStem, relink, shingles, unlinkCards, slugOf, textLikeness, textOf } from "./util.ts";
 test("slugOf", () => { expect(slugOf("content/pages/maths-worksheets.md")).toBe("maths-worksheets"); expect(slugOf("content/index.md")).toBe("home"); });
 test("dedupe", () => { expect(dedupe("a/b.pdf", new Set(["a/b.pdf"]))).toBe("a/b-2.pdf"); expect(dedupe("a/b.pdf", new Set())).toBe("a/b.pdf"); });
 test("diff", () => { const d = lineDiff("a\nb\nc", "a\nB\nc"); expect(d.filter((l) => l.kind !== " ").map((l) => l.kind + l.text)).toEqual(["-b", "+B"]); });
@@ -53,4 +53,26 @@ test("unlinkCards removes file cards and counts other mentions", () => {
 test("relink takes links from the site root, not longer paths", () => {
   const r = relink("[a](/downloads/a/x.pdf) [b](old/downloads/a/x.pdf) [c](../downloads/a/x.pdf)", "downloads/a/x.pdf", "downloads/b/y.pdf");
   expect(r).toEqual({ text: "[a](/downloads/b/y.pdf) [b](old/downloads/a/x.pdf) [c](../downloads/a/x.pdf)", n: 1 });
+});
+test("unlinkCards takes pictures of the file off too, but not inline ones", () => {
+  const md = 'Intro\n\n![A map](downloads/a/map.png "Where we meet")\n\nSee ![tiny](downloads/a/map.png) here.\n';
+  const r = unlinkCards(md, "downloads/a/map.png");
+  expect(r.cards).toBe(1);
+  expect(r.left).toBe(1);
+  expect(r.text).toBe("Intro\n\nSee ![tiny](downloads/a/map.png) here.\n");
+});
+test("isPicture and hashDistance", () => {
+  expect(["a.PNG", "b.jpeg", "c.svg", "d.webp"].every(isPicture)).toBe(true);
+  expect(isPicture("e.pdf")).toBe(false);
+  expect(hashDistance(0b1011n, 0b0010n)).toBe(2);
+});
+test("splitSize reads a width written after the description, and nothing else", () => {
+  expect(splitSize("A map of the campus|400")).toEqual({ alt: "A map of the campus", size: "400" });
+  expect(splitSize("A map|400x300")).toEqual({ alt: "A map", size: "400x300" });
+  expect(splitSize("|250")).toEqual({ alt: "", size: "250" });
+  expect(splitSize("Results for 2024|2025 and after")).toEqual({ alt: "Results for 2024|2025 and after", size: "" });
+  expect(splitSize("A map|0")).toEqual({ alt: "A map|0", size: "" });
+  expect(splitSize("A map")).toEqual({ alt: "A map", size: "" });
+  expect(joinSize("A map", "400")).toBe("A map|400");
+  expect(joinSize("A map", "")).toBe("A map");
 });

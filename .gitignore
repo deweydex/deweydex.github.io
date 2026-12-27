@@ -4,3 +4,9 @@ editor/node_modules/
 public/*
 !public/old
 !public/edit
+# working files of tools/octopus/run.sh
+tools/octopus/maps/
+tools/octopus/octo-*.svg
+tools/octopus/octo-settings.json
+tools/__pycache__/
+tools/octopus/__pycache__/
