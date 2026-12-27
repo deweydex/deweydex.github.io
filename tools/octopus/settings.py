@@ -4,7 +4,7 @@ P = {  # name: (mid, soft, deep, night tint)
     "Sky": ("#9CC3E0", "#D7E9F6", "#266186", "#1F303C"),
     "Lilac": ("#C6B5DC", "#EAE2F5", "#664E81", "#312A3B"),
     "Sage": ("#9ECAB1", "#D8ECE0", "#27694A", "#1F3328"),
-    "Straw": ("#CDBC93", "#EDE6D3", "#6F5717", "#342D1B"),
+    "Straw": ("#EDD670", "#F8EEC0", "#755411", "#382C11"),
     "Rose": ("#E0AFB6", "#F7DFE3", "#834552", "#3C272B"),
 }
 BODY = "#EEA275"
