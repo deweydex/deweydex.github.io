@@ -401,7 +401,7 @@ Some stuff [we went through on tuesday](https://colab.research.google.com/drive/
     1. what units would you like time to work on in class for the next couple sessions with help from me? 
     2. What units do you think you can best tackle at home (without assistance)
     3. What other types of resources might prove helpful? (Videos, other math resources—I have loads, but it depends on what kind of practice you would like to do!)
-    - 4. Are you comfortable creating your own practice problems? Instead of just using ones given to you (see your exploration sheet for exponents for what I mean).
+    4. Are you comfortable creating your own practice problems? Instead of just using ones given to you (see your exploration sheet for exponents for what I mean).
     - As always: If several people would like practice on the same thing, I will gladly carve out time and make some material covering it in a way that more relates to where we are going! :)
 
 #### Shifting how we think about Maths:
