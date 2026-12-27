@@ -14,6 +14,19 @@ for (const name of run("POSES")) {
   context.name = name;
   const source = readFileSync(new URL(name+'.svg',dir),'utf8').replace(/<style>.*?<\/style>/s,'');
   assert.equal(run("pose = name; SVG[pose]"),source);
+  if (name==='thinking' || name==='surprise') {
+    // Both cups and both rims must share a reflection axis. Equal cups
+    // alone still leave a sliver if the glasses are off-centre.
+    const cups = [...source.matchAll(/<path class="o-cup"([^>]*?) d="([^"]+)"/g)];
+    assert.equal(cups.length,2);
+    assert.equal(cups[0][2],cups[1][2]);
+    const twiceCentre = Number(cups[0][1].match(/translate\((\d+) 0\) scale\(-1 1\)/)[1]);
+    const rims = [...source.matchAll(/<path class="o-frame" d="M(\d+) (\d+)a(\d+) /g)];
+    assert.equal(rims.length,2);
+    const [left,right] = rims.map(m=>m.slice(1).map(Number));
+    assert.deepEqual(left.slice(1),right.slice(1));
+    assert.equal(left[0]+right[0]+2*left[2],twiceCentre);
+  }
   const keys = [...source.matchAll(/data-key="([\d-]+)"/g)].map(m=>m[1]);
   const expected = name==='head' ? [] : [9,11,11].flatMap((n,r)=>Array.from({length:n},(_,c)=>r+'-'+c));
   assert.deepEqual(keys,expected);

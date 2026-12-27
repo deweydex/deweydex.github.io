@@ -69,10 +69,14 @@ function keyboard() {
   }));
 }
 
+// Reflect the cup around the same axis as the glasses bridge. Keep two
+// paths so Studio can still colour the cups independently.
+const headphoneCentre = 496;
+const earCup = 'M631 93C667 58 707 79 725 122C769 122 770 215 725 215C705 260 667 276 630 250Z';
 const headphones = group('headphones',
   path('band','M237 172C220 -216 775 -227 760 170L750 169C716 -168 277 -166 247 172Z'),
-  path('cup','M362 92C326 58 287 79 267 122C223 122 222 215 267 215C289 263 325 274 366 251Z'),
-  path('cup','M631 93C667 58 707 79 725 122C769 122 770 215 725 215C705 260 667 276 630 250Z'));
+  path('cup',earCup,` transform="translate(${2*headphoneCentre} 0) scale(-1 1)"`),
+  path('cup',earCup));
 
 const badge = group('badge',
   path('badge','M530 359H621L630 389H521Z'),
@@ -129,16 +133,27 @@ function eyebrow(x,y,angle,bend) {
     ` transform="translate(${x} ${y}) rotate(${angle})"`);
 }
 
-function glasses(startled) {
-  return group('glasses',
-    oval('lens',372,166,102,102), oval('lens',598,169,102,102),
-    path('line','M323 255Q338 132 380 64M615 68Q657 125 665 247'),
-    path('glint','M298 138A78 78 0 0 1 339 95M524 141A78 78 0 0 1 565 98'),
-    path('frame','M473 152Q485 143 497 152'),
-    oval('frame',372,166,102,102),oval('frame',598,169,102,102),
-    group('eyes',oval('eye',437,165,19,19),oval('eye',529,165,19,19)),
-    group('brows',startled ? eyebrow(416,-13,-23,-2) : eyebrow(425,129,-26,-2),
-                  startled ? eyebrow(564,-23,18,3) : eyebrow(579,58,17,5)));
+function faceLayers(startled, withHeadphones) {
+  const centre = withHeadphones ? headphoneCentre : 485;
+  const dx = centre - 485;
+  const leftY = withHeadphones ? 169 : 166;
+  const circles = part => oval(part,centre-113,leftY,102,102) + oval(part,centre+113,169,102,102);
+  // The head stays in place. Trace only the sections inside the new rims.
+  const contours = withHeadphones
+    ? 'M321.88 250.63C331.96 168.36 348.93 107.11 377.95 67.13M665.66 253.81C658.94 172.70 641.74 108.85 610.48 67.02'
+    : 'M323 255Q338 132 380 64M615 68Q657 125 665 247';
+  const bridgeY = withHeadphones ? 153 : 152;
+  const eyes = group('eyes',oval('eye',437+dx,165,19,19),oval('eye',529+dx,165,19,19));
+  const brows = group('brows',startled ? eyebrow(416+dx,-13,-23,-2) : eyebrow(425+dx,129,-26,-2),
+                              startled ? eyebrow(564+dx,-23,18,3) : eyebrow(579+dx,58,17,5));
+  // Keep the expression independent of the glasses on the headphone poses.
+  const expression = eyes + brows;
+  const glasses = group('glasses',
+    circles('lens'),path('line',contours),
+    path('glint',`M${centre-187} ${leftY-28}A78 78 0 0 1 ${centre-146} ${leftY-71}M${centre+39} 141A78 78 0 0 1 ${centre+80} 98`),
+    path('frame',`M${centre-12} ${bridgeY}Q${centre} ${bridgeY-9} ${centre+12} ${bridgeY}`),
+    circles('frame'),withHeadphones ? '' : expression);
+  return withHeadphones ? glasses + expression : glasses;
 }
 const poses = {
   basis:['0 0 960 736','An octopus in round glasses, one eyebrow raised, typing on a keyboard'],
@@ -148,9 +163,10 @@ const poses = {
   head:['260 0 450 280','An octopus head in round glasses']
 };
 for (const [name,[box,label]] of Object.entries(poses)) {
-  const face = glasses(name==='surprise');
+  const withHeadphones = name==='thinking' || name==='surprise';
+  const face = faceLayers(name==='surprise',withHeadphones);
   const body = name==='head' ? group('head',path('body','M321 258'+crown+'L670 293H317Z'),face)
-    : [name==='wave' ? wave : '', ['thinking','surprise'].includes(name) ? headphones : '',
+    : [name==='wave' ? wave : '', withHeadphones ? headphones : '',
        mantle,leftCurl,rightCurl,name==='wave' ? badge : '',frontLeft,frontRight,keyboard(),leftArm,rightArm,finger,face].join('');
   const svg = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="'+box+'" class="octo octo-'+name+
     '" role="img" aria-label="'+label+'"><style>'+css+'</style>'+body+'</svg>';
