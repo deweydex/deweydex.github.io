@@ -253,6 +253,12 @@ def look_css(prefix):
             + f":root[data-contrast=high]{{{hc_light}}}:root[data-contrast=high][data-theme=dark]{{{hc_dark}}}"
             + f"@media(prefers-color-scheme:dark){{:root[data-contrast=high]:not([data-theme=light]){{{hc_dark}}}}}" + fonts + rest)
 
+# GitHub should send http visitors to https itself, but since jsaaron.com stopped being the custom
+# domain (26 December) its flag for this site has been stuck off and the API refuses to change it.
+# Until GitHub clears it, the first thing each page does is move an http visitor to https.
+HTTPS_HEAD = ("<script>if(location.protocol==='http:'&&location.hostname==='deweydex.github.io')"
+              "location.replace('https:'+location.href.slice(5))</script>")
+
 LOOK_HEAD = """<script>(function(){var r=document.documentElement,K='deweydex:appearance';
 window.__look={key:K,apply:function(s){['theme','contrast','font','accent','spacing','width'].forEach(function(k){s[k]?r.setAttribute('data-'+k,s[k]):r.removeAttribute('data-'+k)});
 s.size?r.style.setProperty('--text-size',s.size+'px'):r.style.removeProperty('--text-size');s.leading?r.style.setProperty('--leading',s.leading):r.style.removeProperty('--leading')}};
@@ -331,7 +337,7 @@ def shell(title, summary, inner, prefix, src=""):
             "var l=document.createElement('link');l.rel='stylesheet';l.href=u+'inplace.css';document.head.appendChild(l);"
             "var s=document.createElement('script');s.type='module';s.src=u+'inplace.js';document.head.appendChild(s)})();</script>") if src else ""
     return f"""<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-{LOOK_HEAD}{edit}{robots}<title>{esc(title)}</title><meta name="description" content="{esc(summary)}"><style>{CSS}{look_css(prefix)}</style>{kcss}</head>
+{HTTPS_HEAD}{LOOK_HEAD}{edit}{robots}<title>{esc(title)}</title><meta name="description" content="{esc(summary)}"><style>{CSS}{look_css(prefix)}</style>{kcss}</head>
 <body><header class="top"><div class="wrap"><a class="brand" href="{prefix or ''}#top">{esc(SITE['name'])}</a><nav>{nav}</nav><button type="button" class="look-btn" aria-expanded="false" aria-controls="look" hidden><span aria-hidden="true">Aa</span>Appearance</button></div></header>{look_panel()}
 <main class="wrap">{inner}</main>
 <footer><div class="wrap">{SITE['footer']}</div></footer><script>{js}{LOOK_JS}</script>{kjs}</body></html>"""
