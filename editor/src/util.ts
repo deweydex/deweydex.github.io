@@ -10,6 +10,16 @@ export function slugOf(path: string): string {
   return stem.replace(/^\d+-/, "");
 }
 
+/** Git's name for some bytes (the SHA-1 of its blob). Equal names mean the files are byte for byte the same. */
+export async function blobSha(bytes: Uint8Array): Promise<string> {
+  const head = new TextEncoder().encode(`blob ${bytes.length}\0`);
+  const all = new Uint8Array(head.length + bytes.length); all.set(head); all.set(bytes, head.length);
+  return [...new Uint8Array(await crypto.subtle.digest("SHA-1", all))].map((b) => b.toString(16).padStart(2, "0")).join("");
+}
+
+/** A file size as the site shows it. */
+export const fmtSize = (n?: number) => (n == null ? "" : n < 1024 ? "under 1 KB" : n < 1048576 ? `${Math.round(n / 1024)} KB` : `${(n / 1048576).toFixed(1)} MB`);
+
 export function dedupe(path: string, taken: Set<string>): string {
   if (!taken.has(path)) return path;
   const dot = path.lastIndexOf(".");

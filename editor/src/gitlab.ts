@@ -39,12 +39,15 @@ export interface Store {
   signOut(): Promise<void>;
   user(): Promise<string | null>;
   tree(): Promise<string[]>;
+  /** After tree(): each file's blob SHA-1, and its size where the host gives it. */
+  info?: Map<string, { sha: string; size?: number }>;
   read(path: string): Promise<{ bytes: Uint8Array; lastCommitId: string }>;
   commit(message: string, actions: Action[]): Promise<{ id: string; url: string }>;
 }
 
 export class GitLab implements Store {
   kind = "gitlab" as const;
+  info = new Map<string, { sha: string; size?: number }>();
   constructor(public cfg: Config) {}
   get redirect() { return location.origin + location.pathname; }
   get signedIn() { return !!mem.get("access_token"); }
@@ -126,8 +129,8 @@ export class GitLab implements Store {
       for (let page = 1; ; page++) {
         const r = await this.api(this.proj(`/repository/tree?recursive=true&per_page=100&page=${page}&ref=${this.cfg.branch}&path=${this.enc(root)}`));
         if (!r.ok) throw new Error(`Could not list the files (${r.status}).`);
-        const items = (await r.json()) as { type: string; path: string }[];
-        for (const it of items) if (it.type === "blob") out.push(it.path);
+        const items = (await r.json()) as { type: string; path: string; id?: string }[];
+        for (const it of items) if (it.type === "blob") { out.push(it.path); if (it.id) this.info.set(it.path, { sha: it.id }); }
         if (items.length < 100) break;
       }
     }

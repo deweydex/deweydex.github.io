@@ -17,6 +17,7 @@ const fromBase64 = (b64: string) => { const bin = atob(b64.replace(/\n/g, "")); 
 
 export class GitHub implements Store {
   kind = "github" as const;
+  info = new Map<string, { sha: string; size?: number }>();
   constructor(public cfg: Config) {}
   get signedIn() { return !!mem.get(); }
   async signIn() { /* the token is entered on the page */ }
@@ -48,7 +49,7 @@ export class GitHub implements Store {
     const c = await this.api(`/repos/${this.repo}/git/commits/${commit}`);
     return { commit, tree: (await c.json()).tree.sha };
   }
-  private async fullTree(tree: string): Promise<{ path: string; type: string; sha: string }[]> {
+  private async fullTree(tree: string): Promise<{ path: string; type: string; sha: string; size?: number }[]> {
     const r = await this.api(`/repos/${this.repo}/git/trees/${tree}?recursive=1`);
     if (!r.ok) throw new Error(`Could not list the files (${r.status}).`);
     return (await r.json()).tree;
@@ -57,7 +58,9 @@ export class GitHub implements Store {
   async tree(): Promise<string[]> {
     const { tree } = await this.head();
     const roots = this.cfg.roots.map((r) => (r === "." ? "" : r.replace(/\/?$/, "/")));
-    return (await this.fullTree(tree)).filter((e) => e.type === "blob" && roots.some((r) => e.path.startsWith(r))).map((e) => e.path).sort();
+    const blobs = (await this.fullTree(tree)).filter((e) => e.type === "blob" && roots.some((r) => e.path.startsWith(r)));
+    this.info = new Map(blobs.map((e) => [e.path, { sha: e.sha, size: e.size }]));
+    return blobs.map((e) => e.path).sort();
   }
 
   async read(path: string): Promise<{ bytes: Uint8Array; lastCommitId: string }> {

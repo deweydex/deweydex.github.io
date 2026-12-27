@@ -38,6 +38,10 @@ Dated entries on class pages are ordinary headings that you type.
 
 Shows the file type, the size, and buttons. A PDF gets View (opens in a new tab) and Download. Text files (`md`, `tex`, `py`, `html`, `css`, `js`, `txt`, `csv`, `json`) get View, which opens a page on this site with the text and a Copy button, and Download. An HTML file also gets Open, which runs it in a new tab. Other files (`zip`, `docx`, `ipynb`) get Download only. If the title is empty the file name is used. In the editor, the slash command `/File` uploads a file or links one already in the project.
 
+In the editor, "Add a file" on the bottom bar (or `/file`, or the + beside a line) opens one dialog for both ways of adding a file. A new file can be dragged in or chosen from the device; it is uploaded with the next save into `downloads/<the page's address>/`. Below that is every file already on the site, grouped by the page that keeps it, with its size and the pages that link it (the build writes this to `files.json`). Choosing one links it where it is, so nothing is copied.
+
+Before a new file is uploaded, the editor compares it with every file on the site by its contents (Git's SHA-1 of the file). If the same file is already there, it offers to link that one instead. If a different file has the same name, it asks whether this is a new version: replacing it writes the new file over the old one, so every page that links it shows the new version; keeping both saves it as a separate file.
+
 ### Link card
 
 ```

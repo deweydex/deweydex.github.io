@@ -8,7 +8,8 @@ import { join } from "node:path";
 const REPO = new URL("../../", import.meta.url).pathname;
 const files = new Map<string, Buffer>();
 (function walk(d: string) { for (const n of readdirSync(join(REPO, d))) { const p = d + "/" + n; statSync(join(REPO, p)).isDirectory() ? walk(p) : files.set(p, readFileSync(join(REPO, p))); } })("content");
-const sha = (b: Buffer) => createHash("sha1").update(b).digest("hex");
+// Git names a file by the SHA-1 of "blob <length>\0" and its bytes; the editor compares uploads with these.
+const sha = (b: Buffer) => createHash("sha1").update(`blob ${b.length}\0`).update(b).digest("hex");
 const blobs = new Map<string, Buffer>();
 const commits: { message: string; paths: string[] }[] = [];
 let head = "c1";
@@ -28,7 +29,7 @@ await page.route("https://api.github.com/**", async (route) => {
   if (url.pathname === "/user") return json({ login: "deweydex" });
   if (p === "/git/ref/heads/main") return json({ object: { sha: head } });
   if (p.startsWith("/git/commits/") && req.method() === "GET") return json({ tree: { sha: "t-" + head } });
-  if (p.startsWith("/git/trees/")) return json({ tree: [...files].map(([path, b]) => ({ path, type: "blob", sha: sha(b) })) });
+  if (p.startsWith("/git/trees/")) return json({ tree: [...files].map(([path, b]) => ({ path, type: "blob", sha: sha(b), size: b.length })) });
   if (p.startsWith("/contents/")) { const b = files.get(decodeURIComponent(p.replace("/contents/", "").split("?")[0])); return b ? json({ content: b.toString("base64"), encoding: "base64", sha: sha(b) }) : json({}, 404); }
   if (p === "/git/blobs") { const b = Buffer.from(JSON.parse(req.postData()!).content, "base64"); blobs.set(sha(b), b); return json({ sha: sha(b) }, 201); }
   if (p === "/git/trees" && req.method() === "POST") {
@@ -40,6 +41,8 @@ await page.route("https://api.github.com/**", async (route) => {
   if (p === "/git/refs/heads/main") { head = "c2"; return json({}); }
   return json({}, 404);
 });
+// the dialog reads which pages use each file from the built site
+await page.route("https://deweydex.github.io/files.json", (route) => route.fulfill({ path: join(REPO, "public/files.json"), headers: { "access-control-allow-origin": "*" } }));
 const ok = (c: boolean, m: string) => { console.log((c ? "PASS " : "FAIL ") + m); if (!c) process.exitCode = 1; };
 const base = `http://localhost:${server.port}/`;
 
@@ -71,6 +74,58 @@ if (existsSync(join(REPO, "public/teaching/web-development-l6/index.html"))) {
   await page.getByText("Saved as commit").waitFor();
   ok(commits.at(-1)!.paths.join() === "content/pages/teaching/web-development-l6.md", "saving a class page commits its file: " + commits.at(-1)!.paths.join());
   ok(files.get("content/pages/teaching/web-development-l6.md")!.toString().includes("(updated)"), "the class page change is in the repository");
+}
+
+// Adding files: the dialog shows what the site has, links a file it already has rather than
+// uploading a copy, and asks whether a file with a name it knows is a new version.
+if (existsSync(join(REPO, "public/files.json"))) {
+  await page.goto(base + "maths-worksheets/?edit");
+  await page.locator(".inplace-editor .ProseMirror").waitFor();
+  await page.locator(".inplace-editor .ProseMirror p").first().click();
+  await page.getByRole("button", { name: "Add a file" }).click();
+  await page.locator(".fd-drop").waitFor();
+  ok(((await page.locator(".fd-group h4").first().textContent()) ?? "").startsWith("On this page"), "the files this page links come first");
+  ok((await page.locator(".fd-group").first().locator(".fd-meta").first().innerText()).includes("on this page"), "each says where it is used");
+  await page.locator(".fd-group h4", { hasText: "AI literacy" }).waitFor();
+  ok(true, "files are grouped under the pages that keep them");
+  await page.screenshot({ path: "/tmp/rt/fd-choose.png" });
+
+  const same = files.get("content/downloads/ai-literacy/the-grownups-must-be-crazy.html")!;
+  await page.setInputFiles(".modal input[type=file]", { name: "grownups-copy.html", mimeType: "text/html", buffer: same });
+  await page.getByText("This exact file is already on the site").waitFor();
+  ok((await page.locator(".fd-dup").innerText()).includes("AI literacy"), "an identical upload is caught, and the page using it named");
+  await page.screenshot({ path: "/tmp/rt/fd-duplicate.png" });
+  await page.getByRole("button", { name: "Link to the one on the site" }).click();
+  await page.getByRole("button", { name: "Add to the page" }).click();
+  await page.locator(".modal").waitFor({ state: "detached" });
+
+  await page.getByRole("button", { name: "Add a file" }).click();
+  await page.setInputFiles(".modal input[type=file]", { name: "01_fractions_standard.tex", mimeType: "text/plain", buffer: Buffer.from("\\documentclass{article} a new version") });
+  await page.getByText("is already on the site.", { exact: false }).waitFor();
+  await page.getByRole("button", { name: "Add to the page" }).click();
+  ok((await page.locator(".modal").count()) === 1 && (await page.locator(".fd-opts.ask").count()) === 1, "a known name is not uploaded until you say whether it is a new version");
+  await page.screenshot({ path: "/tmp/rt/fd-version.png" });
+  await page.getByText("Yes: replace it").click();
+  await page.getByRole("button", { name: "Add to the page" }).click();
+  await page.locator(".modal").waitFor({ state: "detached" });
+
+  await page.getByRole("button", { name: "Add a file" }).click();
+  await page.fill(".modal input[type=search]", "break-and-make");
+  await page.locator(".modal .frow").first().click();
+  ok((await page.locator(".fd-card").innerText()).includes("Nothing is uploaded or copied"), "choosing a file from the list links it where it is");
+  await page.getByRole("button", { name: "Add to the page" }).click();
+  await page.locator(".modal").waitFor({ state: "detached" });
+
+  await page.getByRole("button", { name: "Save", exact: true }).first().click();
+  await page.locator(".modal input").fill("files");
+  await page.locator(".modal").getByRole("button", { name: "Save" }).click();
+  await page.getByText("Saved as commit").waitFor();
+  const fc = commits.at(-1)!, md = files.get("content/pages/maths-worksheets.md")!.toString();
+  ok(fc.paths.slice().sort().join() === "content/downloads/maths/01_fractions_standard.tex,content/pages/maths-worksheets.md", "the commit holds the page and the new version, nothing else: " + fc.paths.join(", "));
+  ok(md.includes('path="downloads/ai-literacy/the-grownups-must-be-crazy.html"'), "the page links the file already there, not a copy");
+  ok(![...files.keys()].some((k) => k.includes("grownups-copy")), "no copy was uploaded");
+  ok(files.get("content/downloads/maths/01_fractions_standard.tex")!.toString().includes("a new version"), "the new version is written over the old one");
+  ok(/path="downloads\/projects\/break-and-make[^"]*"/.test(md), "the file chosen from the list is linked where it is");
 }
 
 await page.goto(base + "?edit#about");

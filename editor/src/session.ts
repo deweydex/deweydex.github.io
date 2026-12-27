@@ -36,14 +36,17 @@ export function pageUrl(path: string): string | null {
 export async function startSession(o: SessionOptions): Promise<Session> {
   let text = o.text, current = o.text, lastCommitId = o.lastCommitId, fresh = o.isNew;
   let core: Core | null = null;
-  const slug = slugOf(o.path);
+  // Uploads go under the page's own address (downloads/teaching/web-development-l6/), as the site keeps them.
+  const addr = /^content\/pages\/(.+)\.md$/.exec(o.path)?.[1];
+  const slug = addr ?? slugOf(o.path);
+  const page = addr ? addr + "/" : o.path === "content/index.md" ? "" : null;
   const markDirty = () => o.onStatus(current === text && S.pending.size === 0 ? "No changes yet" : "Unsaved changes");
 
   if (ext(o.path) === "md") {
     core = await mountCore(o.holder, {
       markdown: text,
       onChange: (m) => { current = m; markDirty(); },
-      pickFile: () => fileDialog(slug),
+      pickFile: () => fileDialog(slug, page, core ? core.markdown() : current),
       saveImage: async (file) => { const p = dedupe(`${S.cfg.contentRoot}/downloads/${slug}/${file.name}`, new Set([...S.files, ...S.pending.keys()])); S.pending.set(p, { file }); markDirty(); return rel(p); },
       resolveImage: async (src) => {
         const p = full(src);
