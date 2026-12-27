@@ -66,7 +66,17 @@ A picture is plain Markdown, a line holding only an image:
 
 The words in square brackets are the description (alt text): what the picture shows that matters on the page, for someone who cannot see it, and for anyone whose browser cannot load it. Leave it empty only for decoration. The quoted text after the address is the caption, shown under the picture; it is optional. The build shows such a line as a figure, centred in the text column at its own size or the column's width, whichever is smaller. A picture inside a sentence stays inline, at its own size.
 
-In the editor, "Picture" in the / menu opens the same dialog as "Add a file", listing only the site's pictures, with thumbnails. A picture dropped or pasted onto the page, or chosen from "Add a file", goes in as a picture unless "Offer it as a download" is chosen, in which case it is a file card. The dialog asks for the description and the caption. In the page the picture shows with its caption, which can be edited in place; "Description" opens the description and the file's address. A screenshot pasted from the clipboard is named after the time it was pasted, as `pasted-20261227-1014.png`.
+A width in pixels can follow the description after a bar, the way Obsidian writes it:
+
+```
+![A timeline of the web drawn on the whiteboard|400](downloads/teaching/web-development-l6/timeline.jpg "Week 3, halfway through")
+```
+
+The build takes the number off the description and makes it the picture's width, so a screen reader still hears only the description. The picture is never wider than the column: on a phone a 600-pixel picture shrinks to fit. `|400x300` sets the height too. A bar followed by anything but a number is part of the description.
+
+In the editor, "Picture" in the / menu opens the same dialog as "Add a file", listing only the site's pictures, with thumbnails. A picture dropped or pasted onto the page, or chosen from "Add a file", goes in as a picture unless "Offer it as a download" is chosen, in which case it is a file card. The dialog asks for the description and the caption. In the page the picture shows with its caption, which can be edited in place; "Description" opens the description, the width and the file's address. Dragging the handle on the picture's right edge makes it wider or narrower, showing the width as it goes; a double click on the handle, or an empty Width field, puts it back at its own size.
+
+Milkdown's own image block (from Crepe) is not used because it stores the picture's height as a number in place of the description (`![0.75](…)`), so the description is lost and a screen reader reads out the number. A screenshot pasted from the clipboard is named after the time it was pasted, as `pasted-20261227-1014.png`.
 
 Before a picture is uploaded it goes through the checks every file does, and one more: the editor compares how it looks with the pictures already on the site (it shrinks each to 9 by 8 grey squares and compares which squares are brighter than their neighbours). A copy that was resized or saved again in another format is listed as "looks like the same picture", with "Link this instead". The Files panel shows pictures as thumbnails, and deleting one takes it off the pages that show it.
 
@@ -162,4 +172,4 @@ Every save is a commit on `main`. The pipeline in `.gitlab-ci.yml` runs `tools/b
 
 ## Not in scope
 
-Page icons, cover photos, a sidebar page tree, formulas and data tables from Superhuman. Choosing a picture's width, or putting pictures side by side in a gallery. Add any of these to this file first if they come back.
+Page icons, cover photos, a sidebar page tree, formulas and data tables from Superhuman. Putting pictures side by side in a gallery, or floating a picture beside the text. Add any of these to this file first if they come back.

@@ -221,7 +221,8 @@ if (existsSync(join(REPO, "public/files.json"))) {
 }
 
 // Pictures: one already in a page shows; a dropped picture is shown with its description and
-// caption; a resized copy of a picture already there is recognised by how it looks.
+// caption, and can be made narrower; a resized copy of a picture already there is recognised by
+// how it looks.
 {
   await page.goto(base + "teaching/compsci-and-ml-l5/?edit");
   await page.locator(".inplace-editor .site-picture img").first().waitFor({ state: "attached" });
@@ -252,6 +253,38 @@ if (existsSync(join(REPO, "public/files.json"))) {
   await added.scrollIntoViewIfNeeded();
   await page.screenshot({ path: "/tmp/rt/pic-block.png" });
 
+  // the handle on its right edge sets the width; a double click goes back to the picture's own size
+  const shot = added.locator(".site-picture-frame img"), handle = added.locator(".site-picture-handle");
+  const w0 = (await shot.boundingBox())!.width;
+  await added.hover();
+  const hb = (await handle.boundingBox())!;
+  await page.mouse.move(hb.x + hb.width / 2, hb.y + hb.height / 2);
+  await page.mouse.down();
+  await page.mouse.move(hb.x + hb.width / 2 - 30, hb.y + hb.height / 2, { steps: 4 });
+  await page.mouse.move(hb.x + hb.width / 2 - 60, hb.y + hb.height / 2, { steps: 4 });
+  const during = await added.locator(".site-picture-size").innerText();
+  await page.screenshot({ path: "/tmp/rt/pic-resize.png" });
+  await page.mouse.up();
+  const w1 = (await shot.boundingBox())!.width;
+  ok(Math.round(w0) === 320 && Math.round(w1) === 200 && during === "200 px", `dragging the handle makes the picture narrower, and says how wide it is: ${Math.round(w0)} to ${Math.round(w1)}, "${during}"`);
+  await added.getByRole("button", { name: "Description" }).click();
+  ok((await added.locator(".site-fields input").nth(1).inputValue()) === "200", "the width shows in the Width field");
+  await added.locator(".site-fields input").nth(1).fill("2OO");
+  ok((await added.locator(".site-fields input.bad").count()) === 1 && Math.round((await shot.boundingBox())!.width) === 200, "a width that is not a number is marked and changes nothing");
+  await added.locator(".site-fields input").nth(1).fill("");
+  ok(Math.round((await shot.boundingBox())!.width) === 320, "an empty width puts the picture back at its own size");
+  await added.locator(".site-fields input").nth(1).fill("240 px");
+  ok(Math.round((await shot.boundingBox())!.width) === 240, "a width can be typed, with or without px");
+  await added.getByRole("button", { name: "Done" }).click();
+  await added.hover();
+  await handle.dblclick();
+  ok(Math.round((await shot.boundingBox())!.width) === 320, "a double click on the handle goes back to the picture's own size");
+  const hb2 = (await handle.boundingBox())!;
+  await page.mouse.move(hb2.x + hb2.width / 2, hb2.y + hb2.height / 2);
+  await page.mouse.down();
+  await page.mouse.move(hb2.x + hb2.width / 2 - 60, hb2.y + hb2.height / 2, { steps: 6 });
+  await page.mouse.up();
+
   // a smaller JPEG of the DCU picture, under another name: neither its bytes nor its name match
   const copy = await page.evaluateHandle(async () => {
     const img = new Image(); img.crossOrigin = "anonymous"; img.src = "https://deweydex.github.io/downloads/teaching/compsci-and-ml-l5/dcu-year-1-and-2.png"; await img.decode();
@@ -281,7 +314,8 @@ if (existsSync(join(REPO, "public/files.json"))) {
   await page.locator(".inplace-bar").getByText("Saved as commit").waitFor();
   const pc = commits.at(-1)!, md2 = files.get("content/pages/teaching/compsci-and-ml-l5.md")!.toString();
   ok(commits.length === before + 1 && pc.paths.slice().sort().join() === "content/downloads/teaching/compsci-and-ml-l5/whiteboard-timeline.png,content/pages/teaching/compsci-and-ml-l5.md", "the commit holds the page and the new picture, not the copy: " + pc.paths.join(", "));
-  ok(md2.includes('![A timeline of the web drawn on the whiteboard](downloads/teaching/compsci-and-ml-l5/whiteboard-timeline.png "Week 3, halfway through")'), "the page keeps the picture as plain Markdown, with its description and caption");
+  ok(md2.includes('![A timeline of the web drawn on the whiteboard|200](downloads/teaching/compsci-and-ml-l5/whiteboard-timeline.png "Week 3, halfway through")'), "the page keeps the picture as plain Markdown, with its description, width and caption");
+  ok(md2.includes("![DCU year 1 and 2](downloads/teaching/compsci-and-ml-l5/dcu-year-1-and-2.png)"), "a picture that was not resized is saved as it was");
   const at = md2.indexOf("whiteboard-timeline.png"), from = md2.indexOf(firstWords);
   ok(from >= 0 && from < at && !md2.slice(from, at).includes("\n#"), "the picture sits after the paragraph it was dropped on");
   ok((md2.match(/dcu-year-1-and-2\.png/g) ?? []).length === 2, "the copy was linked to the picture already on the site");

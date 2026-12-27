@@ -142,12 +142,26 @@ def deepen_lists(md):
 # A paragraph holding only a picture becomes a figure: ![description](downloads/x.jpg "Caption")
 # shows the picture with the caption under it. The description stays as the picture's alt text,
 # for screen readers and for anyone whose browser cannot show it. A picture in a sentence stays inline.
+def sized(body_html):
+    """A width after the description, as Obsidian writes it (![A map|400](map.png), or |400x300),
+    becomes the picture's width and height; the description is left without it."""
+    def one(m):
+        tag = m.group(0)
+        a = re.search(r'\balt="([^"]*)"', tag)
+        s = a and re.fullmatch(r"([\s\S]*?)\|([1-9]\d{0,3})(?:x([1-9]\d{0,3}))?", a.group(1))
+        if not s:
+            return tag
+        wh = f' width="{s.group(2)}"' + (f' height="{s.group(3)}"' if s.group(3) else "")
+        return tag[:a.start()] + f'alt="{s.group(1)}"{wh}' + tag[a.end():]
+    return re.sub(r"<img\b[^>]*>", one, body_html)
+
 def figures(body_html):
     def fig(m):
         a = dict(re.findall(r'(\w+)="([^"]*)"', m.group(1)))
         cap = f"<figcaption>{a['title']}</figcaption>" if a.get("title") else ""
-        return (f"<figure class='pic'><img src=\"{a.get('src', '')}\" alt=\"{a.get('alt', '')}\" loading=\"lazy\" decoding=\"async\">{cap}</figure>")
-    return re.sub(r"<p>\s*<img\b([^>]*?)\s*/?>\s*</p>", fig, body_html)
+        wh = "".join(f' {k}="{a[k]}"' for k in ("width", "height") if a.get(k))
+        return (f"<figure class='pic'><img src=\"{a.get('src', '')}\" alt=\"{a.get('alt', '')}\"{wh} loading=\"lazy\" decoding=\"async\">{cap}</figure>")
+    return re.sub(r"<p>\s*<img\b([^>]*?)\s*/?>\s*</p>", fig, sized(body_html))
 
 def render(body):
     return figures(markdown.markdown(deepen_lists(blocks(body)), extensions=["tables", "fenced_code", "md_in_html", "attr_list", "toc", "pymdownx.arithmatex"],

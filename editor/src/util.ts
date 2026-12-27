@@ -149,6 +149,15 @@ export async function pictureHash(blob: Blob): Promise<bigint | null> {
 /** How many of the 64 bits differ between two picture fingerprints. */
 export function hashDistance(a: bigint, b: bigint): number { let x = a ^ b, n = 0; while (x) { n += Number(x & 1n); x >>= 1n; } return n; }
 
+/** A picture's width rides at the end of its description, the way Obsidian writes it:
+ * ![A map of the campus|400](map.png) is 400 pixels wide, ![…|400x300](map.png) 400 by 300.
+ * The description itself is kept exactly as written. */
+export function splitSize(alt: string): { alt: string; size: string } {
+  const m = /^([\s\S]*?)\|([1-9]\d{0,3}(?:x[1-9]\d{0,3})?)$/.exec(alt);
+  return m ? { alt: m[1], size: m[2] } : { alt, size: "" };
+}
+export const joinSize = (alt: string, size: string) => (size ? `${alt}|${size}` : alt);
+
 /** A file name that may wrap after its hyphens, underscores and dots rather than in the middle of a word. */
 export function breakable(name: string): (Node | string)[] {
   const out: (Node | string)[] = [];

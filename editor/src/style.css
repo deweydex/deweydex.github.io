@@ -148,8 +148,16 @@ body.site-dragging .prosemirror-dropcursor-inline,body.site-dragging .prosemirro
 /* Pictures */
 .milkdown .site-picture{margin:1.2rem 0}
 .milkdown .site-picture-frame{display:flex;justify-content:center;padding:.3rem}
-.milkdown .site-picture-frame img{display:block;max-width:100%;max-height:70vh;height:auto;border-radius:6px}
-.milkdown .site-picture-frame img[hidden]{display:none}
+.milkdown .site-picture-frame img{display:block;max-width:100%;max-height:70vh;height:auto;object-fit:contain;border-radius:6px}
+.milkdown .site-picture-frame img[hidden],.milkdown .site-picture-box[hidden]{display:none}
+.milkdown .site-picture-box{position:relative;display:inline-block;max-width:100%;vertical-align:top}
+.milkdown .site-picture-handle{position:absolute;top:50%;right:-6px;width:10px;height:3rem;margin-top:-1.5rem;box-sizing:border-box;border:2px solid var(--paper,#fff);border-radius:6px;background:var(--accent,#C25A1E);cursor:ew-resize;touch-action:none;opacity:0;transition:opacity .15s}
+.milkdown .site-picture:hover .site-picture-handle,.milkdown .site-picture.ProseMirror-selectednode .site-picture-handle,.milkdown .site-picture.resizing .site-picture-handle{opacity:1}
+@media(hover:none){.milkdown .site-picture-handle{opacity:1;width:14px;right:-8px}}
+@media(prefers-reduced-motion:reduce){.milkdown .site-picture-handle{transition:none}}
+.milkdown .site-picture.resizing{cursor:ew-resize;user-select:none}
+.milkdown .site-picture-size{position:absolute;top:.4rem;right:.4rem;padding:.1rem .45rem;border-radius:4px;background:rgba(20,24,40,.82);color:#fff;font:600 .78rem/1.5 system-ui,sans-serif}
+.milkdown .site-fields input.bad{border-color:#b3261e;outline-color:#b3261e}
 .milkdown .site-picture-missing{margin:.4rem 0;padding:1.4rem 1rem;width:100%;text-align:center;border:1px dashed var(--line,#e5e2da);border-radius:8px;color:var(--muted,#5f6b7a);font:.9rem system-ui}
 .milkdown .site-picture-caption{display:block;width:100%;margin:.35rem 0 .2rem;padding:.3rem .4rem;border:1px solid transparent;border-radius:6px;background:none;text-align:center;font:.9rem/1.4 var(--font-ui,system-ui),sans-serif;color:var(--muted,#5f6b7a)}
 .milkdown .site-picture-caption:hover{border-color:var(--line,#e5e2da)}
