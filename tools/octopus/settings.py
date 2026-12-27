@@ -16,7 +16,11 @@ LIGHT = dict(outlineMode="theme", page="#EEE7ED", line="#261D31", frame=P["Sky"]
              band=P["Sky"][0], cup=P["Straw"][0], badge=P["Straw"][0], key=P["Sky"][0], keyEdge="#261D31", keyEdgeMode="line",
              face="#E2D8E1", spaceBar=P["Tangerine"][0], k1=P["Tangerine"][0], k2=P["Lilac"][0], k3=P["Sage"][0], k4=P["Rose"][0])
 DARK = dict(LIGHT, page="#1E1726", line="#F2EBE7", frame=P["Sky"][0], browRimOn=True, browRim="#F2EBE7", keyEdge="#F2EBE7", face="#3A2F48")
-DEFAULTS = {"v": 1, "light": LIGHT, "dark": DARK, "keys": {"pattern": "space", "paint": {}}}
+# The site uses the same illustration on both backgrounds. Keep the two
+# editable palettes independent and leave the other Studio presets intact.
+SITE_LOGO = dict(LIGHT, spaceBar=LIGHT["key"])
+DEFAULTS = {"v": 1, "light": SITE_LOGO, "dark": dict(SITE_LOGO, page=DARK["page"]),
+            "keys": {"pattern": "space", "paint": {}}}
 def variant(**kw):
     l, d = dict(LIGHT), dict(DARK)
     for k, v in kw.items():

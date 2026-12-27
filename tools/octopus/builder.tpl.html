@@ -293,6 +293,10 @@ function chooseKey(key,surface) {
   channel="fill";
   showSelection();
 }
+function labelColour(background) {
+  const [r,g,b]=background.slice(1).match(/../g).map(x=>parseInt(x,16));
+  return (299*r+587*g+114*b)>145000 ? "#1E1726" : "white";
+}
 function updateMap() {
   const item=PIECES[picked], active=single && !!item?.key && pose!=="head";
   byId("keyMode").hidden=pose==="head";
@@ -320,10 +324,7 @@ function updateMap() {
     const key=button.dataset.keyId, pair=keyboard[key];
     const colour=fillColour(editing,pair.key);
     button.style.setProperty("--cap",colour);
-    if(key===SPACE_KEY) {
-      const [r,g,b]=colour.slice(1).match(/../g).map(x=>parseInt(x,16));
-      button.style.color=(299*r+587*g+114*b)>145000 ? "#1E1726" : "white";
-    }
+    if(key===SPACE_KEY) button.style.color=labelColour(colour);
     button.style.setProperty("--side",fillColour(editing,pair.face));
     button.setAttribute("aria-pressed",key===item.key);
   }
@@ -647,7 +648,7 @@ function render() {
   showSelection();
   for (const st of document.querySelectorAll(".stage")) {
     const t = st.dataset.theme, v = vars(t);
-    st.style.background = S[t].page; st.style.color = S[t].line;
+    st.style.background = S[t].page; st.style.color = labelColour(S[t].page);
     for (const [k, val] of Object.entries(v)) st.style.setProperty(k, val);
     st.classList.toggle("editing", t === editing);
     const big = st.querySelector(".big");
