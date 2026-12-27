@@ -10,7 +10,10 @@
 import { Crepe } from "@milkdown/crepe";
 import { bulletListSchema, codeBlockSchema, remarkPreserveEmptyLinePlugin } from "@milkdown/kit/preset/commonmark";
 import { extendListItemSchemaForTask } from "@milkdown/kit/preset/gfm";
-import { $nodeSchema, $remark, insert } from "@milkdown/kit/utils";
+import { $nodeSchema, $prose, $remark, insert, replaceAll } from "@milkdown/kit/utils";
+import { Plugin, PluginKey } from "@milkdown/kit/prose/state";
+import { uploadPlugin } from "@milkdown/kit/plugin/upload";
+import type { EditorView } from "@milkdown/kit/prose/view";
 import { commandsCtx, editorViewCtx, remarkStringifyOptionsCtx } from "@milkdown/kit/core";
 import { clearTextInCurrentBlockCommand } from "@milkdown/kit/preset/commonmark";
 import { canonicaliseDisplayMath, unmathPlainDollars } from "./maths.ts";
@@ -117,8 +120,8 @@ export function hardBreaksAsSpaces(markdown: string): string {
 export interface CoreOptions {
   markdown: string;
   onChange?(markdown: string): void;
-  /** Called by `/file`. Resolves to the file block's fields, or null if cancelled. */
-  pickFile?(): Promise<{ title: string; path: string; note: string } | null>;
+  /** Called by `/file`, and for each file dropped on the page. Resolves to the file block's fields, or null if cancelled. */
+  pickFile?(dropped?: File): Promise<{ title: string; path: string; note: string } | null>;
   /** Turns an image path into something a browser can draw. */
   resolveImage?(src: string): Promise<string | null>;
   saveImage?(file: File): Promise<string>;
@@ -126,12 +129,87 @@ export interface CoreOptions {
 
 export interface Core {
   markdown(): string;
-  /** Asks for a file, as `/file` does, and puts its block where the cursor was. */
-  insertFile(): Promise<boolean>;
+  /** Asks for a file, as `/file` does, and puts its block where the cursor was. Given files, asks about each in turn. */
+  insertFile(files?: File[]): Promise<boolean>;
+  /** Puts a block for a file already on the site where the cursor is. */
+  linkFile(path: string, title: string): void;
+  /** Replaces the whole text, as when a renamed file's links are rewritten. */
+  setMarkdown(markdown: string): void;
   destroy(): void;
 }
 
+// Files dropped on the page go in as file blocks where they land: between blocks, before or after
+// the block under the pointer, whichever half of it the pointer is in. A line shows the place while
+// dragging. A file from the computer goes through pickFile (the upload, the checks, the title);
+// a file dragged from the Files panel (type application/x-site-file) is linked at once.
+const SITE_FILE = "application/x-site-file";
+const carriesFiles = (e: DragEvent) => !!e.dataTransfer && [...e.dataTransfer.types].some((t) => t === "Files" || t === SITE_FILE);
+function dropPoint(view: EditorView, e: DragEvent): { pos: number; y: number } {
+  const doc = view.state.doc, box = view.dom.getBoundingClientRect();
+  const hit = view.posAtCoords({ left: Math.min(Math.max(e.clientX, box.left + 2), box.right - 2), top: e.clientY });
+  if (!hit) return e.clientY < box.top ? { pos: 0, y: box.top } : { pos: doc.content.size, y: box.bottom };
+  const $p = doc.resolve(hit.pos);
+  let start: number, node;
+  if ($p.depth > 0) { start = $p.before(1); node = doc.nodeAt(start)!; }
+  else if (hit.inside >= 0) { start = $p.depth === 0 ? hit.inside : $p.before(1); node = doc.nodeAt(start)!; }
+  else return { pos: hit.pos, y: e.clientY };
+  // A drop inside a callout or a list stays at the top level of the page, next to that block.
+  const dom = view.nodeDOM(start) as HTMLElement | null, r = dom?.getBoundingClientRect?.();
+  const after = !r || e.clientY > r.top + r.height / 2;
+  let pos = after ? start + node.nodeSize : start;
+  if (pos === 0 && /front/i.test(doc.firstChild?.type.name ?? "")) pos = doc.firstChild!.nodeSize;
+  return { pos, y: r ? (after ? r.bottom : r.top) : e.clientY };
+}
+function placeFile(view: EditorView, pos: number, attrs: { title: string; path: string; note: string }): number {
+  const node = view.state.schema.nodes["site_file"]?.createAndFill(attrs);
+  if (!node) return pos;
+  const at = Math.min(pos, view.state.doc.content.size);
+  try { view.dispatch(view.state.tr.insert(at, node).scrollIntoView()); return at + node.nodeSize; }
+  catch { view.dispatch(view.state.tr.replaceSelectionWith(node).scrollIntoView()); return view.state.selection.to; }
+}
+const niceTitle = (p: string) => p.split("/").pop()!.replace(/\.[^.]+$/, "").replace(/[-_]+/g, " ");
+
 export async function mountCore(root: HTMLElement, options: CoreOptions): Promise<Core> {
+  const line = document.createElement("div"); line.className = "site-drop-line"; line.hidden = true; document.body.append(line);
+  const hideLine = () => { line.hidden = true; document.body.classList.remove("site-dragging"); };
+  const dropFiles = $prose(() => new Plugin({
+    key: new PluginKey("site-drop-files"),
+    props: {
+      handleDOMEvents: {
+        dragover: (view, e) => {
+          if (!carriesFiles(e)) return false;
+          e.preventDefault();
+          const { y } = dropPoint(view, e), box = view.dom.getBoundingClientRect();
+          Object.assign(line.style, { top: `${y - 1.5}px`, left: `${box.left}px`, width: `${box.width}px` });
+          line.hidden = false; document.body.classList.add("site-dragging");
+          return true;
+        },
+        dragleave: (view, e) => { if (!view.dom.contains(e.relatedTarget as Node | null)) hideLine(); return false; },
+        dragend: () => { hideLine(); return false; },
+        // Taken here, before the plugins' handleDrop: Crepe's drop indicator claims every drop it
+        // can place, and would put an empty slice where a file was dropped.
+        drop: (view, e) => {
+          hideLine();
+          const dt = e.dataTransfer, files = [...(dt?.files ?? [])], linked = dt?.getData(SITE_FILE);
+          if (!files.length && !linked) return false;
+          e.preventDefault();
+          let { pos } = dropPoint(view, e);
+          if (linked) { placeFile(view, pos, { title: niceTitle(linked), path: linked, note: "" }); return true; }
+          if (!options.pickFile) return true;
+          void (async () => { for (const f of files) { const picked = await options.pickFile!(f); if (picked) pos = placeFile(view, pos, picked); } })();
+          return true;
+        },
+      },
+      handlePaste: (_view, e) => {
+        const files = [...((e as ClipboardEvent).clipboardData?.files ?? [])];
+        if (!files.length || !options.pickFile) return false;
+        e.preventDefault();
+        void (async () => { for (const f of files) { const picked = await options.pickFile!(f); if (picked) crepe.editor.action((c) => insertBlock(c, "file", picked)); } })();
+        return true;
+      },
+    },
+  }));
+
   const crepe = new Crepe({
     root,
     defaultValue: canonicaliseDisplayMath(options.markdown),
@@ -161,8 +239,12 @@ export async function mountCore(root: HTMLElement, options: CoreOptions): Promis
     },
   });
 
-  crepe.editor.config(keepMarkers).use(codeBlockWithMeta).use(frontMatterRemark).use(frontMatterSchema).use(frontMatterView).use(plainDollars).use(tightBulletLists).use(tightListItems).use(siteBlocks);
+  crepe.editor.config(keepMarkers).use(dropFiles).use(codeBlockWithMeta).use(frontMatterRemark).use(frontMatterSchema).use(frontMatterView).use(plainDollars).use(tightBulletLists).use(tightListItems).use(siteBlocks);
   await crepe.editor.remove(remarkPreserveEmptyLinePlugin);
+  // Milkdown's own upload plugin takes every dropped or pasted file and keeps only pictures, as data
+  // in the page. Files here go through pickFile instead, so they are uploaded and checked. Its
+  // settings stay, because Crepe writes to them as it starts.
+  await crepe.editor.remove(uploadPlugin);
 
   let hydrated = false;
   if (options.onChange) {
@@ -173,14 +255,18 @@ export async function mountCore(root: HTMLElement, options: CoreOptions): Promis
 
   return {
     markdown: () => asSaved(crepe.getMarkdown()),
-    insertFile: async () => {
+    insertFile: async (files?: File[]) => {
       if (!options.pickFile) return false;
-      const f = await options.pickFile();
-      if (!f) return false;
-      crepe.editor.action((c) => insertBlock(c, "file", f));
-      return true;
+      let any = false;
+      for (const dropped of files?.length ? files : [undefined]) {
+        const f = await options.pickFile(dropped);
+        if (f) { crepe.editor.action((c) => insertBlock(c, "file", f)); any = true; }
+      }
+      return any;
     },
-    destroy: () => crepe.destroy(),
+    linkFile: (path, title) => crepe.editor.action((c) => insertBlock(c, "file", { title, path, note: "" })),
+    setMarkdown: (md) => crepe.editor.action(replaceAll(canonicaliseDisplayMath(md))),
+    destroy: () => { line.remove(); crepe.destroy(); },
   };
 }
 

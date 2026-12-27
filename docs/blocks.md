@@ -38,6 +38,24 @@ Dated entries on class pages are ordinary headings that you type.
 
 Shows the file type, the size, and buttons. A PDF gets View (opens in a new tab) and Download. Text files (`md`, `tex`, `py`, `html`, `css`, `js`, `txt`, `csv`, `json`) get View, which opens a page on this site with the text and a Copy button, and Download. An HTML file also gets Open, which runs it in a new tab. Other files (`zip`, `docx`, `ipynb`) get Download only. If the title is empty the file name is used. In the editor, the slash command `/File` uploads a file or links one already in the project.
 
+In the editor, "Add a file" on the bottom bar (or `/file`, or the + beside a line) opens one dialog for both ways of adding a file. A new file can be dragged in or chosen from the device; it is uploaded with the next save into `downloads/<the page's address>/`. Below that is every file already on the site, grouped by the page that keeps it, with its size and the pages that link it (the build writes this to `files.json`). Choosing one links it where it is, so nothing is copied.
+
+Before a new file is uploaded, the editor compares it with every file on the site by its contents (Git's SHA-1 of the file). If the same file is already there, it offers to link that one instead. If a different file has the same name, it asks whether this is a new version: replacing it writes the new file over the old one, so every page that links it shows the new version; keeping both saves it as a separate file.
+
+It also lists files that look like the same document without being the same bytes. Three things count, and the reason is shown beside each file: a near-identical name once version marks such as `v2`, `final` or `(1)` are set aside; the same type and almost the same size; or, for text files and Word, PowerPoint and OpenDocument files, the same run of words (it reads the text inside the file and gives the share in common, as "about 70% of the text is the same"). Each similar file can be linked instead, or replaced by the new one, which keeps its name and address so every page that links it shows the new version. The list is advice; nothing stops you adding the new file as well.
+
+A file can also be dropped straight onto the page. A line shows where it will go, between the blocks above and below the pointer; the dialog then opens with that file, with the same checks, and the file card goes in where it was dropped. Several files dropped together are asked about one at a time. A file pasted into the text goes through the same dialog.
+
+### Files panel
+
+"Files" on the bottom bar opens a panel beside the page with every file in `downloads/`, grouped as in the dialog, with a search box. Each file's ⋯ button offers:
+
+- **Add to the page**, which puts its card where the cursor is. A file can also be dragged from the panel into the page, and its card goes where it is dropped.
+- **Rename** and **Move**. A file can also be moved by dragging it onto a folder in the panel; typing a folder that does not exist yet makes it.
+- **Delete**.
+
+Renaming, moving and deleting are saved at once, each as one commit, and the same commit rewrites every page that links the file, so no link is left pointing at nothing. The page open in the editor is updated too, without losing changes not saved yet. A file can be deleted only when every page shows it as a file card: those cards are taken off. If a page mentions it anywhere else, such as in a worksheet table or an ordinary link, the editor says which page and leaves the file alone, because it cannot tell what to put in its place. A file uploaded but not saved yet cannot be renamed until the page is saved. Git keeps every deleted or replaced file in the history.
+
 ### Link card
 
 ```

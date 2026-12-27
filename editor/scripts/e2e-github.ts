@@ -56,7 +56,7 @@ await page.getByRole("button", { name: "Edit online" }).click();
 await page.locator(".milkdown .ProseMirror").waitFor();
 await page.locator(".milkdown .ProseMirror h3").first().click();
 await page.keyboard.type("Z");
-await page.click(".bar .btn");
+await page.click(".bar .btn.primary");
 await page.locator(".modal input").fill("github edit");
 await page.getByRole("button", { name: "Save", exact: true }).last().click();
 await page.getByText("Saved as commit").waitFor();

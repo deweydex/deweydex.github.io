@@ -7,6 +7,7 @@ import { button, askText, fileDialog, modal, note } from "./dialogs.ts";
 import { GitLab, bytesToBase64, session, type Action, type Config, type Store } from "./gitlab.ts";
 import { GitHub } from "./github.ts";
 import { loadConfig, makeStore } from "./store.ts";
+import { filesPanel } from "./files.ts";
 import { pageUrl, startSession, type Session } from "./session.ts";
 import { base, dedupe, el, ext, isText, lineDiff, slugOf } from "./util.ts";
 
@@ -14,7 +15,7 @@ const app = document.getElementById("app")!;
 let current: Session | null = null;
 /** The name of the place the files live, for messages that appear on either host. */
 const host = () => (S.store.kind === "github" ? "GitHub" : "GitLab");
-function show(...kids: (Node | string)[]) { current?.destroy(); current = null; app.replaceChildren(...kids.map((k) => (typeof k === "string" ? document.createTextNode(k) : k))); window.scrollTo(0, 0); }
+function show(...kids: (Node | string)[]) { current?.destroy(); current = null; document.documentElement.classList.remove("fp-open"); app.replaceChildren(...kids.map((k) => (typeof k === "string" ? document.createTextNode(k) : k))); window.scrollTo(0, 0); }
 // ---------- sign in ----------
 function signInScreen(message = "") {
   if (S.store.kind === "github") {
@@ -72,8 +73,10 @@ async function editOnline(path: string, fresh?: string) {
   const status = el("span", { class: "status" }, "No changes yet");
   const msg = el("div", {});
   const save = button("Save", () => void current?.save(), "primary");
+  const panel = filesPanel(() => current, /^content\/pages\/(.+)\.md$/.exec(path)?.[1] ?? "home");
+  const tools = ext(path) === "md" ? [button("Files", () => panel.toggle(), "quiet"), button("Add a file", () => void current?.addFile(), "quiet")] : [];
   show(el("p", { class: "crumb" }, el("a", { href: "#", onclick: (e: Event) => { e.preventDefault(); if (!current?.dirty() || confirm("Leave without saving?")) void indexScreen(); } }, "← All files")),
-    el("div", { class: "bar" }, el("strong", {}, rel(path)), status, save), msg, holder);
+    el("div", { class: "bar" }, el("strong", {}, rel(path)), status, ...tools, save), msg, holder, panel.root);
   current = await startSession({ path, holder, text, lastCommitId, isNew: fresh !== undefined, onStatus: (t) => { status.textContent = t; }, messages: msg, onSaving: (b) => { save.disabled = b; } });
 }
 

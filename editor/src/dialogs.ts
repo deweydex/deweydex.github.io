@@ -1,5 +1,5 @@
 import { S, full, rel } from "./ctx.ts";
-import { base, dedupe, el, ext } from "./util.ts";
+import { base, blobSha, breakable, dedupe, el, ext, fmtSize, nameLikeness, readable, shingles, textLikeness, textOf } from "./util.ts";
 
 export function button(label: string, onclick: () => void, kind = "") { return el("button", { class: "btn " + kind, type: "button", onclick }, label); }
 export function note(text: string, kind = "") { return el("p", { class: "note " + kind }, text); }
@@ -22,50 +22,239 @@ export function askText(title: string, initial: string): Promise<string | null> 
   });
 }
 
-export function fileDialog(slug: string): Promise<{ title: string; path: string; note: string } | null> {
+export type Picked = { title: string; path: string; note: string };
+type Use = { size?: number; pages: [string, string][] };
+let uses: Promise<Record<string, Use>> | null = null;
+/** Which pages link each file in downloads/, as of the site's last build (it writes files.json). */
+export function fileUses(): Promise<Record<string, Use>> {
+  return (uses ??= fetch(new URL(S.cfg.siteBase + "files.json", location.href), { cache: "no-cache" })
+    .then((r) => (r.ok ? r.json() : {})).then((j: any) => (j && j.files) || {}).catch(() => ({})));
+}
+const nice = (p: string) => base(p).replace(/\.[^.]+$/, "").replace(/[-_]+/g, " ");
+const shaOfFile = new WeakMap<File, Promise<string>>();
+const fileSha = (f: File) => { let p = shaOfFile.get(f); if (!p) shaOfFile.set(f, (p = f.arrayBuffer().then((b) => blobSha(new Uint8Array(b))))); return p; };
+
+const sigs = new Map<string, Promise<Set<string> | null>>();
+/** The text of a file on the site, as shingles, read from the published site or else the repository. Kept for the session. */
+function signature(p: string): Promise<Set<string> | null> {
+  const key = p + "@" + (S.store.info?.get(p)?.sha ?? (S.pending.has(p) ? "pending" : ""));
+  let s = sigs.get(key);
+  if (!s) {
+    s = (async () => {
+      let bytes: Uint8Array | null = null;
+      const queued = S.pending.get(p);
+      if (queued) bytes = new Uint8Array(await queued.file.arrayBuffer());
+      else {
+        try { const r = await fetch(new URL(S.cfg.siteBase + rel(p), location.href)); if (r.ok) bytes = new Uint8Array(await r.arrayBuffer()); } catch { /* not published yet */ }
+        if (!bytes) bytes = (await S.store.read(p).catch(() => null))?.bytes ?? null;
+      }
+      const t = bytes && (await textOf(bytes, p));
+      return t ? shingles(t) : null;
+    })().catch(() => null);
+    sigs.set(key, s);
+  }
+  return s;
+}
+
+/** Files on the site that look like the same document as f, best first, each with the reasons. */
+export async function similarTo(f: File, skip: Set<string>, sizeOf: (p: string) => number | undefined, max = 4): Promise<{ path: string; why: string[] }[]> {
+  const pool = [...new Set([...S.files.filter((x) => rel(x).startsWith("downloads/")), ...S.pending.keys()])].filter((p) => !skip.has(p));
+  const found = new Map<string, { score: number; why: string[] }>();
+  const add = (p: string, score: number, why: string) => { const o = found.get(p) ?? { score: 0, why: [] }; o.score = Math.max(o.score, score); o.why.push(why); found.set(p, o); };
+  for (const p of pool) {
+    const n = nameLikeness(f.name, p), size = sizeOf(p), sameType = ext(p) === ext(f.name);
+    if (n >= 0.75) add(p, n * 0.8, n === 1 ? "the same name apart from copy or version marks" : "a similar name");
+    if (sameType && size != null && f.size > 10240 && Math.abs(size - f.size) / Math.max(size, f.size) < 0.02 && (n >= 0.4 || !readable(f.name))) add(p, 0.45, "almost the same size");
+  }
+  if (readable(f.name)) {
+    const mine = shingles((await textOf(new Uint8Array(await f.arrayBuffer()), f.name)) ?? "");
+    const same = pool.filter((p) => ext(p) === ext(f.name) && (sizeOf(p) ?? 0) < 8e6).slice(0, 40);
+    const theirs = await Promise.all(same.map(signature));
+    same.forEach((p, i) => {
+      const l = theirs[i] ? textLikeness(mine, theirs[i]!) : 0;
+      if (l >= 0.4) add(p, l, l > 0.97 ? "the same text" : `about ${Math.round(l * 100)}% of the text is the same`);
+    });
+  }
+  return [...found].sort(([, a], [, b]) => b.score - a.score).slice(0, max).map(([path, o]) => ({ path, why: o.why.sort((a, b) => (/text/.test(b) ? 1 : 0) - (/text/.test(a) ? 1 : 0)) }));
+}
+
+type Choice = { kind: "upload"; file: File } | { kind: "link"; path: string };
+
+/**
+ * Asks which file to add to a page: a new one from this device, or one already on the site.
+ * Before a new file is uploaded it is compared with every file on the site. If the same file is
+ * already there, the dialog offers to link that one instead; if a different file has the same
+ * name, it asks whether this is a new version of it (replace it, so every page that links it
+ * shows the new one) or a separate file (keep both).
+ * folder: the page's address, under which uploads go (downloads/<folder>/).
+ * page: the page's address as files.json names it ("" for the front page), to tell "this page" from others.
+ * text: the page's current text, to see which files it links already.
+ * first: a file dropped on the page, which skips the first step.
+ */
+export function fileDialog(folder: string, page: string | null = null, text = "", first?: File): Promise<Picked | null> {
   return new Promise((resolve) => {
     let close = () => {};
-    const finish = (v: { title: string; path: string; note: string } | null) => { close(); resolve(v); };
-    const tabs = el("div", { class: "row" });
-    const body = el("div", {});
-    const showUpload = () => {
-      const pick = el("input", { type: "file" });
-      const title = el("input", { type: "text", class: "search", placeholder: "Title shown on the page" });
-      const noteIn = el("input", { type: "text", class: "search", placeholder: "Optional note" });
-      const folder = el("input", { type: "text", class: "search", value: `downloads/${slug}/` });
-      const clash = el("div", {});
-      let choice: "replace" | "both" = "both";
-      const check = () => {
-        const f = pick.files?.[0]; clash.replaceChildren(); if (!f) return;
-        if (!title.value) title.value = f.name.replace(/\.[^.]+$/, "").replace(/[-_]+/g, " ");
-        if (S.files.includes(full(folder.value.replace(/\/?$/, "/") + f.name))) {
-          const a = el("input", { type: "radio", name: "c", onchange: () => { choice = "replace"; } }), b = el("input", { type: "radio", name: "c", checked: "checked", onchange: () => { choice = "both"; } });
-          clash.append(note("A file with this name is already there.", "warn"), el("label", { class: "inline" }, a, " Replace it"), el("label", { class: "inline" }, b, " Keep both"));
-        }
-      };
-      pick.onchange = check; folder.oninput = check;
-      const add = button("Add to the page", () => {
-        const f = pick.files?.[0]; if (!f) return;
-        let p = full(folder.value.replace(/\/?$/, "/") + f.name);
-        if (S.files.includes(p) && choice === "both") p = dedupe(p, new Set([...S.files, ...S.pending.keys()]));
-        S.pending.set(p, { file: f });
-        finish({ title: title.value.trim(), path: rel(p), note: noteIn.value.trim() });
-      }, "primary");
-      body.replaceChildren(pick, el("label", {}, "Title", title), el("label", {}, "Note", noteIn), el("label", {}, "Folder (relative to the site)", folder), clash, note("Uploaded files are public once the site updates.", "warn"), add);
+    const onKey = (e: KeyboardEvent) => { if (e.key === "Escape") finish(null); };
+    const finish = (v: Picked | null) => { document.removeEventListener("keydown", onKey); close(); resolve(v); };
+    document.addEventListener("keydown", onKey);
+    let use: Record<string, Use> = {};
+    const info = S.store.info;
+    const body = el("div", { class: "fd" });
+    const onPage = (p: string) => !!text && text.includes(rel(p));
+    const elsewhere = (p: string) => (use[rel(p)]?.pages ?? []).filter(([, u]) => u !== page);
+    const sizeOf = (p: string) => fmtSize(info?.get(p)?.size ?? use[rel(p)]?.size ?? (S.pending.get(p)?.file.size));
+    const pool = () => [...new Set([...S.files.filter((f) => rel(f).startsWith("downloads/")), ...S.pending.keys()])].sort();
+    const titles = () => { const m = new Map<string, string>(); for (const u of Object.values(use)) for (const [t, url] of u.pages) m.set(url, t); return m; };
+    const metaOf = (p: string) => {
+      const bits = [sizeOf(p)], o = elsewhere(p);
+      if (S.pending.has(p)) bits.push("uploads when you save");
+      else if (onPage(p)) bits.push("on this page");
+      if (o.length) bits.push((onPage(p) ? "also on " : "on ") + o.map(([t]) => t).join(", "));
+      else if (use[rel(p)] && !onPage(p) && !S.pending.has(p)) bits.push("not on any page yet");
+      return bits.filter(Boolean).join(" · ");
     };
-    const showExisting = () => {
-      const q = el("input", { type: "search", class: "search", placeholder: "Search the project's files" });
-      const list = el("div", { class: "files short" });
+    const badge = (p: string) => el("span", { class: "ext" }, ext(p) || "file");
+
+    const pick = el("input", { type: "file", class: "fd-input", tabindex: "-1", "aria-hidden": "true" }) as HTMLInputElement;
+    pick.onchange = () => { const f = pick.files?.[0]; pick.value = ""; if (f) confirmStep({ kind: "upload", file: f }); };
+
+    // Step one: upload something new, or choose a file the site already has.
+    const chooseStep = () => {
+      const drop = el("div", { class: "fd-drop" },
+        el("strong", {}, "Upload a new file"),
+        el("span", {}, "Drag it here, or"),
+        button("Choose a file on this device", () => pick.click(), "primary"));
+      drop.ondragover = (e) => { e.preventDefault(); drop.classList.add("over"); };
+      drop.ondragleave = () => drop.classList.remove("over");
+      drop.ondrop = (e) => { e.preventDefault(); drop.classList.remove("over"); const f = e.dataTransfer?.files?.[0]; if (f) confirmStep({ kind: "upload", file: f }); };
+      const q = el("input", { type: "search", class: "search", placeholder: "Search by file name or page", "aria-label": "Search the files on the site" }) as HTMLInputElement;
+      const list = el("div", { class: "fd-list" });
       const draw = () => {
-        const s = q.value.toLowerCase();
-        list.replaceChildren(...S.files.filter((f) => !f.endsWith(".md") || /downloads/.test(f)).filter((f) => !s || f.toLowerCase().includes(s)).slice(0, 80).map((f) =>
-          el("button", { class: "frow", type: "button", onclick: () => finish({ title: base(f).replace(/\.[^.]+$/, "").replace(/[-_]+/g, " "), path: rel(f), note: "" }) }, el("span", { class: "ext" }, ext(f)), el("span", { class: "fname" }, rel(f)))));
+        const s = q.value.trim().toLowerCase(), T = titles();
+        // A folder is named after the page it belongs to: teaching/l5-computer-science/sql-practice is "L5 Computer Science / sql-practice".
+        const named = (dir: string) => { const parts = dir.split("/"); for (let i = parts.length; i > 0; i--) { const t = T.get(parts.slice(0, i).join("/") + "/"); if (t) return [t, ...parts.slice(i)].join(" / "); } return parts.join(" / "); };
+        const label = (p: string) => named(rel(p).replace(/^downloads\//, "").replace(/\/[^/]*$/, ""));
+        const mine = named(folder);
+        const groups = new Map<string, string[]>([["On this page", []], [mine, []]]);
+        for (const p of pool()) {
+          if (s && !(rel(p) + " " + (use[rel(p)]?.pages ?? []).map(([t]) => t).join(" ")).toLowerCase().includes(s)) continue;
+          const g = onPage(p) || S.pending.has(p) ? "On this page" : label(p);
+          if (!groups.has(g)) groups.set(g, []);
+          groups.get(g)!.push(p);
+        }
+        const first = ["On this page", mine];
+        const ordered = [...first.map((g) => [g, groups.get(g)!] as const).filter(([, ps]) => ps.length),
+          ...[...groups].filter(([g, ps]) => ps.length && !first.includes(g)).sort(([a], [b]) => a.localeCompare(b))];
+        list.replaceChildren(...(ordered.length ? ordered.map(([g, ps]) => el("div", { class: "fd-group" }, el("h4", {}, g, el("span", {}, String(ps.length))),
+          ...ps.map((p) => el("button", { class: "frow", type: "button", onclick: () => confirmStep({ kind: "link", path: p }) }, badge(p),
+            el("span", { class: "fd-name" }, el("span", { class: "fname" }, ...breakable(base(p))), el("span", { class: "fd-meta" }, metaOf(p)))))))
+          : [note(s ? `No file on the site matches “${q.value.trim()}”.` : "There are no files on the site yet.")]));
       };
       q.oninput = draw; draw();
-      body.replaceChildren(note("Linking uses the file where it is. Nothing is copied."), q, list);
+      void fileUses().then((u) => { use = u; if (list.isConnected) draw(); });
+      body.replaceChildren(drop, pick, el("h3", { class: "fd-h" }, "Or link a file already on the site"),
+        el("p", { class: "fd-help" }, "Linking uses the file where it is. Nothing is copied, so every page that links it shows the same version."), q, list);
     };
-    tabs.append(button("Upload a file", showUpload), button("Choose a file already in the project", showExisting));
-    close = modal("Add a file", el("div", {}, tabs, body), [button("Cancel", () => finish(null))]);
-    showUpload();
+
+    // Step two: check the choice, give it a title, and add it.
+    const confirmStep = (c: Choice) => {
+      let mode = c.kind, linkPath = c.kind === "link" ? c.path : "";
+      let dup = "", dupDecided = false, named = "", namedDecided = false, target: string | null = null;
+      const title = el("input", { type: "text", class: "search", placeholder: "Title shown on the page" }) as HTMLInputElement;
+      const noteIn = el("input", { type: "text", class: "search", placeholder: "For example: Week 3 slides" }) as HTMLInputElement;
+      const dir = el("input", { type: "text", class: "search", value: `downloads/${folder}/` }) as HTMLInputElement;
+      const where = el("details", { class: "fd-where" }, el("summary", {}, "Where it is kept"), el("label", {}, "Folder, relative to the site", dir));
+      const card = el("div", { class: "fd-card" });
+      const dupBox = el("div", { class: "fd-warn", "aria-live": "polite" }), namedBox = el("div", { class: "fd-warn" }), simBox = el("div", { class: "fd-warn" }), targetBox = el("div", { class: "fd-warn", "aria-live": "polite" });
+      const pub = el("p", { class: "fd-help" }, "Uploaded files are public once the site updates.");
+      const file = c.kind === "upload" ? c.file : null;
+      title.value = nice(c.kind === "link" ? c.path : c.file.name);
+      const pagesOf = (p: string) => (use[rel(p)]?.pages ?? []).map(([t]) => t);
+      const onText = (p: string) => { const on = pagesOf(p); return on.length ? `, on ${on.join(", ")}` : ""; };
+      const linkTo = (p: string) => { if (file && title.value === nice(file.name)) title.value = nice(p); mode = "link"; linkPath = p; for (const b of [dupBox, namedBox, simBox, targetBox]) b.replaceChildren(); drawCard(); };
+      const drawCard = () => {
+        if (mode === "link") {
+          card.replaceChildren(badge(linkPath), el("div", { class: "fd-name" }, el("strong", {}, base(linkPath)), el("span", { class: "fd-meta" }, metaOf(linkPath)),
+            el("span", { class: "fd-meta" }, `Links to ${rel(linkPath)}, which is already on the site. Nothing is uploaded or copied.`)));
+          where.hidden = true; pub.hidden = true;
+          if (onPage(linkPath)) dupBox.replaceChildren(note("This file is already linked on this page. Adding it again gives it a second link.", "warn"));
+        } else {
+          card.replaceChildren(badge(file!.name), el("div", { class: "fd-name" }, el("strong", {}, file!.name), el("span", { class: "fd-meta" }, `${fmtSize(file!.size)} · new, uploads when you save the page`)));
+        }
+      };
+      // Replacing keeps the old file's name and address, so every link to it keeps working and shows the new version.
+      const replace = (p: string | null) => {
+        target = p;
+        for (const r of namedBox.querySelectorAll<HTMLInputElement>("input[type=radio]")) r.checked = p !== null && p === named && r.value === "replace";
+        if (p && p !== named) namedDecided = true;
+        targetBox.replaceChildren(...(p && p !== named ? [el("div", { class: "note good" }, el("strong", {}, `This will replace ${base(p)}.`),
+          ` It keeps that name and address (${rel(p)}), so every page that links it${onText(p)} shows the new version.`,
+          el("div", { class: "row" }, button("Undo", () => { namedDecided = false; replace(null); })))] : []));
+      };
+      const choice = (value: "replace" | "both", head: string, detail: string) =>
+        el("label", { class: "fd-opt" }, el("input", { type: "radio", name: "fd-clash", value, onchange: () => { namedDecided = true; replace(value === "replace" ? named : null); } }),
+          el("span", {}, el("strong", {}, head), el("span", { class: "fd-meta" }, detail)));
+
+      // 1. The same bytes already on the site (Git's name for the contents is the same).
+      const checkCopy = async (f: File) => {
+        dupBox.replaceChildren(el("p", { class: "fd-help" }, "Checking whether this file is already on the site…"));
+        try {
+          const sha = await fileSha(f);
+          for (const p of pool()) if ((S.pending.has(p) ? await fileSha(S.pending.get(p)!.file) : info?.get(p)?.sha) === sha) { dup = p; break; }
+        } catch { /* no way to compare bytes: the name and likeness checks still run */ }
+        dupBox.replaceChildren();
+        if (!dup) return;
+        dupBox.append(el("div", { class: "note warn fd-dup" }, el("strong", {}, "This exact file is already on the site."),
+          ` It is ${rel(dup)}${onText(dup)}. Linking that one keeps a single copy, so a later change shows up everywhere it is used.`,
+          el("div", { class: "row" },
+            button("Link to the one on the site", () => { dupDecided = true; linkTo(dup); }, "primary"),
+            button("Upload a second copy", () => { dupDecided = true; dupBox.replaceChildren(el("p", { class: "fd-help" }, "A second copy will be uploaded. Changing one later will not change the other.")); }))));
+      };
+      // 2. A different file with the same name.
+      const checkName = (f: File) => {
+        const same = pool().filter((p) => p !== dup && base(p).toLowerCase() === f.name.toLowerCase());
+        if (!same.length) return;
+        named = same.find((p) => S.files.includes(p) && p.startsWith(full(dir.value.replace(/\/?$/, "/")))) ?? same[0]!;
+        const on = pagesOf(named);
+        namedBox.replaceChildren(el("div", { class: "note warn" }, el("strong", {}, `A different file called ${base(named)} is already on the site.`),
+          ` It is ${rel(named)}${onText(named)}. Is this a new version of it?`),
+          el("div", { class: "fd-opts", role: "radiogroup", "aria-label": "What to do with the file already there" },
+            choice("replace", "Yes: replace it", on.length ? `It keeps its name, so every page that links it (${on.join(", ")}) shows this version.` : "It keeps its name, so any page that links it shows this version."),
+            choice("both", "No: keep both", "This one is saved as a separate file, and the one already there stays as it is.")));
+      };
+      // 3. Files that look like the same document: a similar name, almost the same size, or much of the same text.
+      const checkLikeness = async (f: File) => {
+        simBox.replaceChildren(el("p", { class: "fd-help" }, "Looking for similar files on the site…"));
+        const found = await similarTo(f, new Set([dup, named].filter(Boolean)), (p) => info?.get(p)?.size ?? use[rel(p)]?.size ?? S.pending.get(p)?.file.size).catch(() => []);
+        if (mode === "link") return;
+        if (!found.length) { simBox.replaceChildren(); return; }
+        simBox.replaceChildren(el("h4", { class: "fd-subh" }, "Similar files already on the site"),
+          el("p", { class: "fd-help" }, "If one of these is the same document, link it or replace it, and the site keeps one copy."),
+          ...found.map(({ path: p, why }) => el("div", { class: "fd-sim" }, badge(p),
+            el("div", { class: "fd-name" }, el("span", { class: "fname" }, ...breakable(base(p))), el("span", { class: "fd-meta" }, [why.join(", "), sizeOf(p), ...(pagesOf(p).length ? [`on ${pagesOf(p).join(", ")}`] : [])].filter(Boolean).join(" · "))),
+            el("div", { class: "fd-sim-acts" }, button("Link this instead", () => linkTo(p), "quiet"), button("Replace it", () => replace(p), "quiet")))));
+      };
+      const checking = file ? (async () => { await checkCopy(file); if (mode === "upload") checkName(file); })() : Promise.resolve();
+      if (file) void checking.then(() => { if (mode === "upload" && !dup) void checkLikeness(file); });
+
+      const add = button("Add to the page", async () => {
+        await checking;
+        if (mode === "link") return finish({ title: title.value.trim(), path: rel(linkPath), note: noteIn.value.trim() });
+        if (dup && !dupDecided) { dupBox.querySelector(".fd-dup")?.classList.add("ask"); return; }
+        if (named && !namedDecided) { namedBox.querySelector(".fd-opts")?.classList.add("ask"); return; }
+        let p = target ?? full(dir.value.replace(/\/?$/, "/") + file!.name);
+        if (!target && (S.files.includes(p) || S.pending.has(p))) p = dedupe(p, new Set([...S.files, ...S.pending.keys()]));
+        S.pending.set(p, { file: file! });
+        finish({ title: title.value.trim(), path: rel(p), note: noteIn.value.trim() });
+      }, "primary");
+      drawCard();
+      body.replaceChildren(card, dupBox, namedBox, targetBox, simBox, el("label", {}, "Title shown on the page", title), el("label", {}, "Note (optional)", noteIn), where, pub,
+        el("div", { class: "row" }, add, button("Back", chooseStep)));
+      title.focus(); title.select();
+      title.onkeydown = noteIn.onkeydown = (e) => { if (e.key === "Enter") (add as HTMLButtonElement).click(); };
+    };
+
+    close = modal("Add a file", body, [button("Cancel", () => finish(null))]);
+    if (first) confirmStep({ kind: "upload", file: first }); else chooseStep();
   });
 }
