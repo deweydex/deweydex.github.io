@@ -154,7 +154,8 @@ export class GitLab implements Store {
         branch: this.cfg.branch, commit_message: message,
         actions: actions.map((a) => ({
           action: a.action, file_path: a.path,
-          ...(a.action !== "delete" ? { content: a.base64 ?? a.text ?? "", encoding: a.base64 !== undefined ? "base64" : "text" } : {}),
+          ...(a.action === "move" ? { previous_path: a.previousPath } : {}),
+          ...(a.action !== "delete" && a.action !== "move" ? { content: a.base64 ?? a.text ?? "", encoding: a.base64 !== undefined ? "base64" : "text" } : {}),
           ...(a.lastCommitId ? { last_commit_id: a.lastCommitId } : {}),
         })),
       }),
@@ -170,8 +171,10 @@ export class GitLab implements Store {
 }
 
 export interface Action {
-  action: "create" | "update" | "delete";
+  action: "create" | "update" | "delete" | "move";
   path: string;
+  /** For a move: where the file was. Its contents go with it unchanged. */
+  previousPath?: string;
   text?: string;
   base64?: string;
   lastCommitId?: string;

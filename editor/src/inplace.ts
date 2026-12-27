@@ -6,6 +6,7 @@ import "./style.css";
 import "./inplace.css";
 import { S } from "./ctx.ts";
 import { button, note } from "./dialogs.ts";
+import { filesPanel } from "./files.ts";
 import { startSession } from "./session.ts";
 import { loadConfig, makeStore } from "./store.ts";
 import { el, ext } from "./util.ts";
@@ -42,11 +43,14 @@ async function run() {
   const msg = el("div", { class: "inplace-msg" });
   const save = button("Save", () => void sess.save(), "primary");
   const close = button("Close", () => { if (!sess.dirty() || confirm("Leave without saving?")) leave(); });
-  const full = el("a", { href: `${hint.shell}?src=${encodeURIComponent(sourcePath)}`, class: "inplace-link" }, "All files");
+  const full = el("a", { href: `${hint.shell}?src=${encodeURIComponent(sourcePath)}`, class: "inplace-link" }, "Full editor");
   // The same as choosing File from the + handle or typing /file: easier to find.
   const addFile = button("Add a file", () => void sess.addFile());
-  const bar = el("div", { class: "inplace-bar" }, msg, el("div", { class: "inplace-row" }, el("strong", {}, sourcePath.replace(/^content\//, "")), status, full, addFile, close, save));
-  document.body.append(bar);
+  const addr = /^content\/pages\/(.+)\.md$/.exec(sourcePath)?.[1] ?? "home";
+  const panel = filesPanel(() => sess, addr);
+  const files = button("Files", () => panel.toggle());
+  const bar = el("div", { class: "inplace-bar" }, msg, el("div", { class: "inplace-row" }, el("strong", {}, sourcePath.replace(/^content\//, "")), status, full, files, addFile, close, save));
+  document.body.append(bar, panel.root);
 
   const sess = await startSession({
     path: sourcePath, holder, text, lastCommitId, isNew: false,

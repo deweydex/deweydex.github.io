@@ -82,6 +82,13 @@ export class GitHub implements Store {
     const entries: unknown[] = [];
     for (const a of actions) {
       if (a.action === "delete") { entries.push({ path: a.path, mode: "100644", type: "blob", sha: null }); continue; }
+      if (a.action === "move") {
+        const was = current.get(a.previousPath!);
+        if (!was) throw new Error(`${a.previousPath} is no longer in the repository. Reload the page and try again.`);
+        if (current.has(a.path)) throw new Error(`There is already a file at ${a.path}.`);
+        entries.push({ path: a.path, mode: "100644", type: "blob", sha: was }, { path: a.previousPath, mode: "100644", type: "blob", sha: null });
+        continue;
+      }
       const content = a.base64 ?? toBase64(utf8(a.text ?? ""));
       const b = await this.api(`/repos/${this.repo}/git/blobs`, { method: "POST", body: JSON.stringify({ content, encoding: "base64" }) });
       if (!b.ok) throw new Error(`Save failed while storing ${a.path} (${b.status}).`);

@@ -7,8 +7,14 @@ import { dedupe, el, ext, slugOf } from "./util.ts";
 
 export interface Session {
   save(): Promise<void>;
-  /** Adds a file block where the cursor was, after asking which file. */
-  addFile(): Promise<void>;
+  /** Adds a file block where the cursor was, after asking which file (or about each file given). */
+  addFile(files?: File[]): Promise<void>;
+  /** Puts a block for a file already on the site where the cursor is. */
+  linkFile(path: string, title: string): void;
+  /** The page's file, its text in the editor, its text as last saved, and the version that was. */
+  state(): { path: string; current: string; saved: string; lastCommitId?: string };
+  /** After a change to files committed a new version of this page: the saved text and its version, and the editor's new text. */
+  rebase(saved: string, lastCommitId: string | undefined, current: string): void;
   dirty(): boolean;
   destroy(): void;
 }
@@ -46,7 +52,7 @@ export async function startSession(o: SessionOptions): Promise<Session> {
     core = await mountCore(o.holder, {
       markdown: text,
       onChange: (m) => { current = m; markDirty(); },
-      pickFile: () => fileDialog(slug, page, core ? core.markdown() : current),
+      pickFile: (dropped) => fileDialog(slug, page, core ? core.markdown() : current, dropped),
       saveImage: async (file) => { const p = dedupe(`${S.cfg.contentRoot}/downloads/${slug}/${file.name}`, new Set([...S.files, ...S.pending.keys()])); S.pending.set(p, { file }); markDirty(); return rel(p); },
       resolveImage: async (src) => {
         const p = full(src);
@@ -84,6 +90,22 @@ export async function startSession(o: SessionOptions): Promise<Session> {
     o.onSaving(false);
   }
 
-  const addFile = async () => { if (core && (await core.insertFile())) markDirty(); };
-  return { save, addFile, dirty: () => current !== text || S.pending.size > 0, destroy: () => core?.destroy() };
+  const addFile = async (files?: File[]) => { if (core && (await core.insertFile(files))) markDirty(); };
+  // A file dropped on the page but outside the text still goes in, at the cursor, rather than the
+  // browser leaving the page to show the file.
+  const over = (e: DragEvent) => { if (e.dataTransfer && [...e.dataTransfer.types].includes("Files")) e.preventDefault(); };
+  const drop = (e: DragEvent) => { if (e.defaultPrevented || !e.dataTransfer?.files.length) return; e.preventDefault(); if (!document.querySelector(".modal")) void addFile([...e.dataTransfer.files]); };
+  window.addEventListener("dragover", over); window.addEventListener("drop", drop);
+  return {
+    save, addFile,
+    linkFile: (path, title) => { core?.linkFile(path, title); },
+    state: () => ({ path: o.path, current: core ? core.markdown() : current, saved: text, lastCommitId }),
+    rebase: (saved, id, now) => {
+      text = saved; lastCommitId = id; fresh = false;
+      if (core && now !== core.markdown()) core.setMarkdown(now);
+      current = now; markDirty();
+    },
+    dirty: () => current !== text || S.pending.size > 0,
+    destroy: () => { window.removeEventListener("dragover", over); window.removeEventListener("drop", drop); core?.destroy(); },
+  };
 }
