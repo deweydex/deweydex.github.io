@@ -16,7 +16,7 @@ Each of these began as something I needed for a class and could not find. Every 
 
 ### dewcode
 
-[dewcode](https://deweydex.github.io/dewcode/) is a notebook for learning to program. Students write Python, SQL, JavaScript or a small web page in cells, run each one and see what it gives underneath, with their own notes in between. There is nothing to install and no account to make, and the work stays on the student's own computer. Notebooks open and save as Jupyter files, so work can move to Jupyter, Colab or VS Code and back. It is still being built. ([Code on GitHub](https://github.com/deweydex/dewcode))
+[dewcode](https://dewcode.ie/) is a notebook for learning to program. Students write Python, SQL, JavaScript or a small web page in cells, run each one and see what it gives underneath, with their own notes in between. There is nothing to install and no account to make, and the work stays on the student's own computer. Notebooks open and save as Jupyter files, so work can move to Jupyter, Colab or VS Code and back. It is still being built. ([Code on GitHub](https://github.com/deweydex/dewcode))
 
 ### dewmath
 
