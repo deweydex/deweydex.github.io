@@ -388,11 +388,15 @@ def octo_vars(v):
          "sucker": {"page": v["page"], "body": v["body"]}.get(v.get("suckerMode"), v["sucker"]),
          "band": v["band"], "cup": v["cup"], "badge": v["badge"], "key": v["key"],
          "key-edge": {"none": "none", "own": v["keyEdge"]}.get(v.get("keyEdgeMode"), line),
-         "face": v["face"], "k1": v["k1"], "k2": v["k2"], "k3": v["k3"], "k4": v["k4"]}
+         "face": v["face"], "space-bar": v.get("spaceBar", v["k1"]), "k1": v["k1"], "k2": v["k2"], "k3": v["k3"], "k4": v["k4"]}
     return ";".join(f"--o-{k}:{x}" for k, x in d.items())
-def key_slot(r, c, long):   # 0 for a plain key, 1 to 4 for an accent, as the builder's patterns give them
+def key_slot(r, c, long):   # 0 for a plain key, 1 to 4 for an accent, 5 for the space bar
     keys = OCTO_SET.get("keys", {}); p = keys.get("pattern", "space"); n = r * 11 + c
-    return {"space": 1 if long else 0, "rows": r % 3, "checker": (r + c) % 2, "scatter": 1 + n % 4 if n in (3, 7, 13, 19, 26) else 0,
+    if p == "shuffle":
+        return 5 if long else keys.get("shuffle", {}).get(f"{r}-{c}", 0)
+    if p == "gradient":
+        return 5 if long else 0
+    return {"space": 5 if long else 0, "rows": r % 3, "checker": (r + c) % 2, "scatter": 1 + n % 4 if n in (3, 7, 13, 19, 26) else 0,
             "rainbow": (c + 2 * r) % 5, "paint": int(keys.get("paint", {}).get(f"{r}-{c}", 0))}.get(p, 0)
 OCTO_CACHE = {}
 def octo(name, label=True):
@@ -409,22 +413,70 @@ def octo(name, label=True):
 OCTO_CSS = re.search(r"<style>(.*?)</style>", (OCTO_DIR / "head.svg").read_text(), re.S).group(1)
 
 def octo_pieces(theme):
-    """Apply the studio's optional per-part colours to all inline poses."""
+    """Match the editor's effective colours, including open contour paths."""
+    from octopus.parts import paths
+    v = OCTO_SET[theme]
+    own = OCTO_SET.get("pieces", {}).get(theme, {})
+    mode = v.get("outlineMode", "theme")
+    gradient = OCTO_SET.get("keys", {}).get("pattern") == "gradient"
+    if not own and mode == "theme" and not gradient:
+        return ""
+    items = {}
+    for pose in ("basis", "surprise", "thinking", "wave", "head"):
+        items.update(paths((OCTO_DIR / f"{pose}.svg").read_text()))
+
+    def colour(piece, prop):
+        values = own.get(piece)
+        value = values.get(prop) if isinstance(values, dict) else None
+        if isinstance(value, str) and re.fullmatch(r"#[a-fA-F0-9]{6}", value):
+            return value
+        if prop == "stroke" and value in ("match", "none"):
+            return value
+
+    def fill(piece):
+        item = items[piece]
+        custom = colour(piece, "fill")
+        if custom:
+            return custom
+        part = item["part"]
+        if part == "key":
+            row, col = map(int, item["key"].split("-"))
+            if gradient and not item["long"]:
+                i = col + 2 if row == 0 and col > 4 else col
+                def channel(j):
+                    a, b = int(v["key"][j:j+2], 16), int(v["k1"][j:j+2], 16)
+                    return (a * (10-i) + b * i + 5) // 10
+                return "#" + "".join(f"{channel(j):02X}" for j in (1, 3, 5))
+            slot = key_slot(row, col, item["long"])
+            part = ("key", "k1", "k2", "k3", "k4", "spaceBar")[slot]
+        return "var(--o-" + ("space-bar" if part == "spaceBar" else part) + ")"
+
     rules = []
-    root = ":root" if theme == "light" else ":root[data-theme=dark]"
-    for piece, values in OCTO_SET.get("pieces", {}).get(theme, {}).items():
-        if not re.fullmatch(r"[a-z0-9-]+", piece) or not isinstance(values, dict):
-            continue
+    for piece, item in items.items():
         props = []
-        for prop in ("fill", "stroke"):
-            colour = values.get(prop)
-            if isinstance(colour, str) and re.fullmatch(r"#[a-fA-F0-9]{6}", colour):
-                props.append(f"{prop}:{colour}")
-                if prop == "stroke" and "-glint-" in piece:
+        if "fill" in item["channels"] and (colour(piece, "fill") or (gradient and item["part"] == "key")):
+            props.append("fill:" + fill(piece))
+        if "stroke" in item["channels"]:
+            source = item.get("source", piece)
+            stroke = colour(piece, "stroke")
+            if source != piece and "stroke" in items[source]["channels"]:
+                stroke = stroke or colour(source, "stroke")
+            if not stroke and item.get("contour") and mode in ("none", "match"):
+                stroke = mode
+            if stroke == "match":
+                stroke = fill(source) if "fill" in items[source]["channels"] else "none"
+            if stroke:
+                props.append("stroke:" + stroke)
+                if item["part"] == "glint" and stroke != "none":
                     props.append("opacity:.75")
         if props:
-            rules.append(f'{root} .octo [data-piece="{piece}"]' + "{" + ";".join(props) + "}")
-    return "".join(rules)
+            rules.append(f'.octo [data-piece="{piece}"]' + "{" + ";".join(props) + "}")
+    # Scope both themes. A light-only edit must not bleed into dark or Auto.
+    scoped = "".join(f":root[data-theme={theme}] " + rule for rule in rules)
+    if theme == "light" and rules:
+        auto = "".join(":root:not([data-theme=dark]) " + rule for rule in rules)
+        scoped += "@media(prefers-color-scheme:light){" + auto + "}"
+    return scoped
 
 def dark_auto(css):
     # Every rule written for the dark theme also applies when the reader left the theme on Auto and the device is dark.

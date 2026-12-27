@@ -1,6 +1,7 @@
 {
  "v": 1,
  "light": {
+  "outlineMode": "theme",
   "page": "#EEE7ED",
   "line": "#261D31",
   "frame": "#266186",
@@ -21,12 +22,14 @@
   "keyEdge": "#261D31",
   "keyEdgeMode": "line",
   "face": "#E2D8E1",
+  "spaceBar": "#EEAE82",
   "k1": "#EEAE82",
   "k2": "#C6B5DC",
   "k3": "#9ECAB1",
   "k4": "#E0AFB6"
  },
  "dark": {
+  "outlineMode": "theme",
   "page": "#1E1726",
   "line": "#F2EBE7",
   "frame": "#9CC3E0",
@@ -47,6 +50,7 @@
   "keyEdge": "#F2EBE7",
   "keyEdgeMode": "line",
   "face": "#3A2F48",
+  "spaceBar": "#EEAE82",
   "k1": "#EEAE82",
   "k2": "#C6B5DC",
   "k3": "#9ECAB1",

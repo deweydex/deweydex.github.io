@@ -34,7 +34,7 @@ const spots = (...points) => points.map(p => oval('sucker', ...p)).join('');
 function keyboard() {
   const rows = [
     // back edge, depth, width, distance between keys, height of the visible side
-    [562,38,55,64,13], [607,44,58,71,14], [658,51,62,78,18]
+    [562,32,51,64,8], [610,38,56,71,10], [666,45,61,78,14]
   ];
   return group('keyboard', ...rows.map(([y,h,width,pitch,side], r) => {
     const keys = [];
@@ -46,19 +46,21 @@ function keyboard() {
       const x = Math.round(484 + (i-5)*pitch - w/2 + (long ? pitch : 0));
       const dx = (long ? 0 : i-5)*(3+r);
       const a = x+dx, b = a+w, bottom = y+h, edge = bottom+side;
-      const slant = Math.round(dx*6/h);
-      const cap = `M${x+6} ${y} H${x+w-6} Q${x+w} ${y} ${x+w+slant} ${y+6}
-        L${b-slant} ${bottom-6} Q${b} ${bottom} ${b-6} ${bottom}
-        H${a+6} Q${a} ${bottom} ${a-slant} ${bottom-6}
-        L${x+slant} ${y+6} Q${x} ${y} ${x+6} ${y}Z`.replace(/\s+/g,' ');
-      // Only the inward-facing side is visible in perspective.
+      // Tangent corners on all four edges. Leave room between rows for
+      // the front face and both strokes, even at the ends of the keyboard.
+      const radius = 3, lean = +(dx*radius/h).toFixed(2);
+      const cap = `M${x+radius} ${y} H${x+w-radius} Q${x+w} ${y} ${x+w+lean} ${y+radius}
+        L${b-lean} ${bottom-radius} Q${b} ${bottom} ${b-radius} ${bottom}
+        H${a+radius} Q${a} ${bottom} ${a-lean} ${bottom-radius}
+        L${x+lean} ${y+radius} Q${x} ${y} ${x+radius} ${y}Z`.replace(/\s+/g,' ');
+      // Draw the front and inward-facing side as one path, behind the cap.
       const right = dx < 0
-        ? `L${x+w-1} ${y+5} V${y+side-2} Q${x+w-1} ${y+side} ${x+w-1+slant} ${y+side+6} L${b-slant} ${edge-6} Q${b} ${edge} ${b-6} ${edge}`
-        : `L${b-1} ${bottom-4} V${edge-5} q0 5 -5 5`;
+        ? `L${x+w} ${y+radius} V${y+side-radius} Q${x+w} ${y+side} ${x+w+lean} ${y+side+radius} L${b-lean} ${edge-radius}`
+        : `L${b} ${bottom-radius} V${edge-radius}`;
       const left = dx > 0
-        ? `Q${a} ${edge} ${a-slant} ${edge-6} L${x+1+slant} ${y+side+6} Q${x+1} ${y+side} ${x+1} ${y+side-2} V${y+5}`
-        : `q-5 0 -5 -5 V${bottom-4}`;
-      const base = `M${x+6} ${y+4} H${x+w-6} ${right} H${a+6} ${left}Z`;
+        ? `Q${a} ${edge} ${a-lean} ${edge-radius} L${x+lean} ${y+side+radius} Q${x} ${y+side} ${x} ${y+side-radius} V${y+radius}`
+        : `Q${a} ${edge} ${a} ${edge-radius} V${bottom-radius}`;
+      const base = `M${x+5} ${y+4} H${x+w-5} ${right} Q${b} ${edge} ${b-radius} ${edge} H${a+radius} ${left}Z`;
       const id = r+'-'+col;
       keys.push(group('key-'+id, path('face',base),
         path('key',cap,' data-key="'+id+'"'+(long ? ' data-long="1"' : ''))));
@@ -116,6 +118,17 @@ const frontRight = group('inner-right',
 const finger = group('inner-right-tip',
   path('body','M605 465C656 473 654 594 614 630C596 644 597 624 606 603C625 560 604 515 582 540'));
 
+// One curved ribbon for both expressions. Parallel top and bottom curves
+// meet the rounded corners at the same tangent, even on a thick rim.
+function eyebrow(x,y,angle,bend) {
+  const offset = +(5*bend/37).toFixed(2);
+  const top = -20+offset, bottom = 20+offset;
+  return path('brow',`M-37 -20 Q0 ${-20-2*bend} 37 -20 Q42 ${top} 42 ${top+5}
+    V${bottom-5} Q42 ${bottom} 37 20 Q0 ${20-2*bend} -37 20
+    Q-42 ${bottom} -42 ${bottom-5} V${top+5} Q-42 ${top} -37 -20Z`.replace(/\s+/g,' '),
+    ` transform="translate(${x} ${y}) rotate(${angle})"`);
+}
+
 function glasses(startled) {
   return group('glasses',
     oval('lens',372,166,102,102), oval('lens',598,169,102,102),
@@ -124,12 +137,8 @@ function glasses(startled) {
     path('frame','M473 152Q485 143 497 152'),
     oval('frame',372,166,102,102),oval('frame',598,169,102,102),
     group('eyes',oval('eye',437,165,19,19),oval('eye',529,165,19,19)),
-    group('brows',path('brow',startled
-      ? 'M380 -16Q402 -32 435 -43Q440 -45 443 -39L455 -14Q457 -9 451 -7Q423 1 397 18Q392 21 389 15L377 -9Q375 -13 380 -16Z'
-      : 'M386 126Q414 114 445 96Q451 93 454 98L469 124Q472 129 465 133Q439 148 403 161Q396 164 393 158L383 135Q380 129 386 126Z'),
-      path('brow',startled
-      ? 'M529 -46Q530 -52 537 -51Q568 -48 602 -32Q608 -29 606 -23L597 7Q595 14 589 11Q555 -4 524 -9Q517 -10 519 -17Z'
-      : 'M543 38Q546 27 557 29Q582 29 614 47Q624 52 621 63L614 85Q611 95 600 90Q573 77 545 74Q534 73 537 61Z')));
+    group('brows',startled ? eyebrow(416,-13,-23,-2) : eyebrow(425,129,-26,-2),
+                  startled ? eyebrow(564,-23,18,3) : eyebrow(579,58,17,5)));
 }
 const poses = {
   basis:['0 0 960 736','An octopus in round glasses, one eyebrow raised, typing on a keyboard'],
