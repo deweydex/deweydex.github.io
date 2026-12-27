@@ -83,7 +83,7 @@ These open-source teaching platforms are public at [github.com/deweydex](https:/
 - Turns Markdown files into tutorials whose Python cells learners edit and run in the page, with staged hints and answers, work saved in the browser, and exports to HTML, PDF or Jupyter
 - Maps every topic in the module descriptors by prerequisite, and checks at build time which learning outcomes each tutorial covers
 
-**dewcode** · [deweydex.github.io/dewcode](https://deweydex.github.io/dewcode/) · JavaScript *2026 – Present*
+**dewcode** · [dewcode.ie](https://dewcode.ie/) · JavaScript *2026 – Present*
 
 - Provides a notebook in the browser where first-course students write and run Python, SQL, JavaScript and small web pages in cells, with Python running through Pyodide and no install, account or server
 - Opens and saves Jupyter `.ipynb` files, so work moves between dewcode, Jupyter, Colab and VS Code, and keeps working offline after the first visit
