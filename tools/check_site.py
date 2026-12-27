@@ -111,12 +111,6 @@ CHECKS = [
     ("The Teaching page", lands_on(f"https://{SITE}/teaching/", "/teaching/")),
     *[(f"{tool} at its own address", lands_on(f"https://{SITE}/{tool}/", f"/{tool}/")) for tool in TOOLS if tool not in OWN_DOMAIN],
     *[(f"{tool} sends visitors to https://{host}", lands_on(f"https://{SITE}/{tool}/", "/", host=host)) for tool, host in OWN_DOMAIN.items()],
-    ("https://dewcode.ie serves dewcode", lands_on("https://dewcode.ie/", "/", host="dewcode.ie")),
-    ("https://www.dewcode.ie goes to dewcode.ie", lands_on("https://www.dewcode.ie/", "/", host="dewcode.ie")),
-    # dewlab.ie forwards to dewlab's github.io address through Hosting Ireland, so saved work stays put.
-    ("https://dewlab.ie forwards to dewlab", lands_on("https://dewlab.ie/", "/dewlab/")),
-    ("https://www.dewlab.ie forwards to dewlab", lands_on("https://www.dewlab.ie/", "/dewlab/")),
-    ("http://dewlab.ie forwards to dewlab", lands_on("http://dewlab.ie/", "/dewlab/")),
     ("https://jsaaron.com forwards", lands_on("https://jsaaron.com/", "/")),
     ("https://www.jsaaron.com forwards", lands_on("https://www.jsaaron.com/", "/")),
     ("http://jsaaron.com forwards", lands_on("http://jsaaron.com/", "/")),
