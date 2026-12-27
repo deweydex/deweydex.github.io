@@ -175,7 +175,7 @@ CSS = """
 :root{--ink:#261D31;--paper:#EEE7ED;--muted:#594D66;--line:#DDD3DE;--rim:#C2B4C6;--card:#F7F2F6;--a:#266186;--accent:var(--a);--disc:68%;color-scheme:light;
 --tangerine:#EEAE82;--tangerine-soft:#F5E2D6;--tangerine-deep:#7F4D28;--tangerine-night:#3B2A1E;--sky:#9CC3E0;--sky-soft:#D7E9F6;--sky-deep:#266186;--sky-night:#1F303C;
 --lilac:#C6B5DC;--lilac-soft:#EAE2F5;--lilac-deep:#664E81;--lilac-night:#312A3B;--sage:#9ECAB1;--sage-soft:#D8ECE0;--sage-deep:#27694A;--sage-night:#1F3328;
---straw:#CDBC93;--straw-soft:#EDE6D3;--straw-deep:#6F5717;--straw-night:#342D1B;--rose:#E0AFB6;--rose-soft:#F7DFE3;--rose-deep:#834552;--rose-night:#3C272B;
+--straw:#EDD670;--straw-soft:#F8EEC0;--straw-deep:#755411;--straw-night:#382C11;--rose:#E0AFB6;--rose-soft:#F7DFE3;--rose-deep:#834552;--rose-night:#3C272B;
 --text-size:21px;--leading:1.75;--tracking:normal;--word-gap:normal;--measure:35rem;--font-body:Literata,Georgia,serif;--font-head:"Young Serif",Georgia,serif;--font-ui:"Atkinson Next",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;--font-code:"Atkinson Mono",ui-monospace,Menlo,Consolas,monospace}
 @media(max-width:40rem){:root{--text-size:19.5px;--leading:1.7}}
 *{box-sizing:border-box}html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
@@ -277,7 +277,7 @@ html.toc-side .toc .toc-top{display:block;margin:.2rem 0 0 .6rem;font:.85rem var
 # the usual one. The script in each page's <head> puts the choices on <html> before the page draws,
 # as attributes (data-theme, data-font...) and two variables (--text-size, --leading), which the
 # rules below read. The font files are dewcode's, under their own licences in assets/fonts.
-LOOK_ACCENTS = [("", "Each page's own", "conic-gradient(#EEAE82 0 60deg,#9CC3E0 0 120deg,#C6B5DC 0 180deg,#9ECAB1 0 240deg,#CDBC93 0 300deg,#E0AFB6 0)", ""),
+LOOK_ACCENTS = [("", "Each page's own", "conic-gradient(#EEAE82 0 60deg,#9CC3E0 0 120deg,#C6B5DC 0 180deg,#9ECAB1 0 240deg,#EDD670 0 300deg,#E0AFB6 0)", ""),
                 ("orange", "Orange", "#B5531B", "#f08a4b"), ("ink", "Ink blue", "#2747b5", "#93a9ff"), ("sea", "Sea", "#0b6b72", "#6fd3d8"),
                 ("moss", "Moss", "#2f6b2f", "#8fd18f"), ("heather", "Heather", "#7a3e9d", "#d1a6f0"), ("slate", "Slate", "#44546f", "#b6c2d9")]
 LOOK_FONTS = [("", "Literata, the usual", "Literata,serif"), ("georgia", "Georgia", "Georgia,serif"),

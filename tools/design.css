@@ -31,8 +31,16 @@ header.top .wrap{max-width:62rem}
 .brand{display:flex;align-items:center;gap:.6rem;font-size:1.3rem;color:var(--ink);text-decoration:none}
 .brand .mark{display:block;width:3rem;flex:none}
 header.top nav{gap:.15rem}
-@media(min-width:64rem){header.top .wrap{flex-wrap:nowrap}header.top nav{margin-left:auto;flex-wrap:nowrap}.brand{white-space:nowrap}}
-header.top nav a{position:relative;font:600 .9rem var(--font-ui);color:var(--ink);padding:.42rem .8rem .42rem 1.65rem;border:0;border-radius:999px}
+/* A media query's rem is the browser's 16px, not the page's text size: 82.5rem is 1320px, where the
+   name, the six parts and Appearance fit on one row. Narrower, the parts take a row of their own. */
+@media(min-width:82.5rem){header.top nav{margin-left:auto}.brand{white-space:nowrap}}
+@media(min-width:40.01rem) and (max-width:82.49rem){
+  header.top .wrap{display:grid;grid-template-columns:1fr auto;gap:.25rem 1rem;padding:.6rem 1rem .5rem}
+  header.top nav{grid-column:1/-1;grid-row:2;margin-left:-.7rem}
+  .look-btn{grid-column:2;grid-row:1}
+  section,main :is(h2,h3,h4)[id]{scroll-margin-top:7.5rem}
+}
+header.top nav a{position:relative;white-space:nowrap;font:600 .9rem var(--font-ui);color:var(--ink);padding:.42rem .8rem .42rem 1.65rem;border:0;border-radius:999px}
 header.top nav a::before{content:"";position:absolute;left:.62rem;top:50%;width:.62rem;height:.62rem;margin-top:-.31rem;border-radius:50%;background:var(--hue);box-shadow:inset 0 0 0 1.5px color-mix(in srgb,var(--ink) 22%,transparent)}
 header.top nav a:hover,header.top nav a.on{background:var(--hue-bg);color:var(--ink);border:0}
 .look-btn{background:var(--card);border:1.5px solid var(--rim);border-radius:999px;color:var(--ink)}
