@@ -19,6 +19,9 @@ FILES = {}  # published path -> True, for files that need a viewer page
 KINDS = {"pdf":"PDF","docx":"Word","zip":"ZIP","tex":"TeX","md":"Markdown","py":"Python","html":"HTML","css":"CSS","js":"JS","txt":"Text","ipynb":"Notebook","csv":"CSV","json":"JSON"}
 TEXT = {"tex","md","py","html","css","js","txt","csv","json"}
 LIVE = {"html"}  # opens as a page
+# the colour of each kind of file's label
+EXT_HUE = {"pdf": "rose", "docx": "sky", "doc": "sky", "pptx": "tangerine", "ppt": "tangerine", "xlsx": "sage", "csv": "sage",
+           **{x: "lilac" for x in ("ipynb", "py", "js", "html", "css", "json", "tex", "md", "txt", "png", "jpg", "jpeg", "svg", "gif")}}
 CURRENT = ["?"]
 def fail(msg):
     raise SystemExit(f"Build stopped. {msg}")
@@ -47,7 +50,7 @@ def file_row(title, href, note="", compact=False):
         acts.append(f"<a class='act' href='{esc(viewer_path(href))}'>View</a>"); FILES[href] = True
     acts.append(f"<a class='act dl' href='{esc(href)}' download>Download</a>")
     name = f"<strong>{esc(title)}</strong>" if title else ""
-    return (f"<div class='file{' compact' if compact else ''}'><span class='ext'>{esc(kind)}</span>"
+    return (f"<div class='file{' compact' if compact else ''}'><span class='ext' data-hue='{EXT_HUE.get(ext, 'straw')}'>{esc(kind)}</span>"
             f"<div class='meta'>{name}<span class='n'>{meta}</span></div><div class='acts'>{''.join(acts)}</div></div>")
 
 def sheet(m):
@@ -95,7 +98,8 @@ def blocks(body):
         if name == "callout":
             kind = a.get("type", "note")
             if kind not in ("note", "tip", "info", "warning"): kind = "note"
-            return f"<aside class='callout {kind}' markdown='1'>\n\n{inner}\n\n</aside>"
+            hue = {"tip": "sage", "info": "sky", "warning": "straw"}.get(kind, "lilac")
+            return f"<aside class='callout {kind}' data-hue='{hue}' markdown='1'>\n\n{inner}\n\n</aside>"
         if name == "details":
             return f"<details markdown='1'><summary>{esc(a.get('title', ''))}</summary>\n\n{inner}\n\n</details>"
         fail(f"{CURRENT[0]} uses a block this site does not know: :::{name}")
@@ -168,7 +172,12 @@ def render(body):
                              extension_configs={"pymdownx.arithmatex": {"generic": True}}))
 
 CSS = """
-:root{--ink:#1B2A4A;--paper:#fbfaf7;--muted:#5f6b7a;--line:#e5e2da;--card:#fff;--a:#B5531B;--accent:var(--a);--text-size:19px;--leading:1.65;--tracking:normal;--word-gap:normal;--measure:38rem;--font-body:Georgia,"Times New Roman",serif;--font-ui:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;--font-code:ui-monospace,Menlo,Consolas,monospace}
+:root{--ink:#261D31;--paper:#EEE7ED;--muted:#594D66;--line:#DDD3DE;--rim:#C2B4C6;--card:#F7F2F6;--a:#266186;--accent:var(--a);--disc:68%;color-scheme:light;
+--tangerine:#EEAE82;--tangerine-soft:#F5E2D6;--tangerine-deep:#7F4D28;--tangerine-night:#3B2A1E;--sky:#9CC3E0;--sky-soft:#D7E9F6;--sky-deep:#266186;--sky-night:#1F303C;
+--lilac:#C6B5DC;--lilac-soft:#EAE2F5;--lilac-deep:#664E81;--lilac-night:#312A3B;--sage:#9ECAB1;--sage-soft:#D8ECE0;--sage-deep:#27694A;--sage-night:#1F3328;
+--straw:#CDBC93;--straw-soft:#EDE6D3;--straw-deep:#6F5717;--straw-night:#342D1B;--rose:#E0AFB6;--rose-soft:#F7DFE3;--rose-deep:#834552;--rose-night:#3C272B;
+--text-size:21px;--leading:1.75;--tracking:normal;--word-gap:normal;--measure:35rem;--font-body:Literata,Georgia,serif;--font-head:"Young Serif",Georgia,serif;--font-ui:"Atkinson Next",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;--font-code:"Atkinson Mono",ui-monospace,Menlo,Consolas,monospace}
+@media(max-width:40rem){:root{--text-size:19.5px;--leading:1.7}}
 *{box-sizing:border-box}html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 html{font-size:var(--text-size)}body{margin:0;background:var(--paper);color:var(--ink);font:1rem/var(--leading) var(--font-body);letter-spacing:var(--tracking);word-spacing:var(--word-gap)}
@@ -268,9 +277,10 @@ html.toc-side .toc .toc-top{display:block;margin:.2rem 0 0 .6rem;font:.85rem var
 # the usual one. The script in each page's <head> puts the choices on <html> before the page draws,
 # as attributes (data-theme, data-font...) and two variables (--text-size, --leading), which the
 # rules below read. The font files are dewcode's, under their own licences in assets/fonts.
-LOOK_ACCENTS = [("", "Orange", "#B5531B", "#f08a4b"), ("ink", "Ink blue", "#2747b5", "#93a9ff"), ("sea", "Sea", "#0b6b72", "#6fd3d8"),
+LOOK_ACCENTS = [("", "Each page's own", "conic-gradient(#EEAE82 0 60deg,#9CC3E0 0 120deg,#C6B5DC 0 180deg,#9ECAB1 0 240deg,#CDBC93 0 300deg,#E0AFB6 0)", ""),
+                ("orange", "Orange", "#B5531B", "#f08a4b"), ("ink", "Ink blue", "#2747b5", "#93a9ff"), ("sea", "Sea", "#0b6b72", "#6fd3d8"),
                 ("moss", "Moss", "#2f6b2f", "#8fd18f"), ("heather", "Heather", "#7a3e9d", "#d1a6f0"), ("slate", "Slate", "#44546f", "#b6c2d9")]
-LOOK_FONTS = [("", "Georgia, the usual", "Georgia,serif"), ("literata", "Literata", "Literata,serif"),
+LOOK_FONTS = [("", "Literata, the usual", "Literata,serif"), ("georgia", "Georgia", "Georgia,serif"),
               ("atkinson", "Atkinson Hyperlegible", "'Atkinson Next',sans-serif"), ("lexend", "Lexend", "Lexend,sans-serif"),
               ("dyslexic", "OpenDyslexic", "OpenDyslexic,sans-serif"), ("system", "This device's own", "system-ui,sans-serif"),
               ("mono", "Monospace", "'Atkinson Mono',monospace")]
@@ -279,6 +289,7 @@ def look_css(prefix):
     F = prefix + "assets/fonts/"
     face = lambda fam, file, w, st="normal", extra="": f"@font-face{{font-family:'{fam}';src:url('{F}{file}.woff2') format('woff2');font-weight:{w};font-style:{st};font-display:swap{extra}}}"
     faces = "".join([
+        face("Young Serif", "young-serif-latin-400-normal", 400),
         face("Literata", "literata-latin-400-normal", 400), face("Literata", "literata-latin-400-italic", 400, "italic"),
         face("Literata", "literata-latin-700-normal", 700), face("Literata", "literata-latin-700-italic", 700, "italic"),
         face("Atkinson Next", "atkinson-hyperlegible-next-latin-400-normal", 400), face("Atkinson Next", "atkinson-hyperlegible-next-latin-400-italic", 400, "italic"),
@@ -288,14 +299,15 @@ def look_css(prefix):
         face("OpenDyslexic", "opendyslexic-latin-400-normal", 400, extra=";size-adjust:90%"),
         face("OpenDyslexic", "opendyslexic-latin-400-italic", 400, "italic", ";size-adjust:90%"),
         face("OpenDyslexic", "opendyslexic-latin-700-normal", 700, extra=";size-adjust:90%")])
-    dark = "--ink:#e8ebf2;--paper:#12182a;--muted:#a3adbd;--line:#2a3452;--card:#1a2238;--a:#f08a4b"
+    dark = "--ink:#F2EBE7;--paper:#1E1726;--muted:#BDB0C8;--line:#3A2F4A;--rim:#5A4C6E;--card:#292133;--a:#9CC3E0;--disc:24%;color-scheme:dark"
     hc_light = "--ink:#000;--paper:#fff;--card:#fff;--muted:#262626;--line:#595959;--accent:color-mix(in srgb,var(--a) 72%,#000)"
     hc_dark = "--ink:#fff;--paper:#000;--card:#0b0b0b;--muted:#e0e0e0;--line:#a0a0a0;--accent:color-mix(in srgb,var(--a) 72%,#fff)"
     auto = ":root:not([data-theme=light])"
     accents = "".join(f":root[data-accent={k}]{{--a:{l}}}" for k, _, l, _ in LOOK_ACCENTS if k)
     accents_dark = "".join(f":root[data-theme=dark][data-accent={k}]{{--a:{d}}}" for k, _, _, d in LOOK_ACCENTS if k)
     accents_auto = "".join(f"{auto}[data-accent={k}]{{--a:{d}}}" for k, _, _, d in LOOK_ACCENTS if k)
-    fonts = (":root[data-font=literata]{--font-body:Literata,Georgia,serif}"
+    # a reader who chooses a font gets it in the headings too
+    fonts = (":root[data-font]{--font-head:var(--font-body)}:root[data-font=georgia]{--font-body:Georgia,'Times New Roman',serif}"
              ":root[data-font=atkinson]{--font-body:'Atkinson Next',system-ui,sans-serif;--font-ui:var(--font-body)}"
              ":root[data-font=lexend]{--font-body:Lexend,system-ui,sans-serif;--font-ui:var(--font-body)}"
              ":root[data-font=dyslexic]{--font-body:OpenDyslexic,system-ui,sans-serif;--font-ui:var(--font-body)}"
@@ -326,8 +338,8 @@ def look_panel():
             + seg("theme", "Theme", [("", "Auto"), ("light", "Light"), ("dark", "Dark")])
             + seg("contrast", "Contrast", [("", "Normal"), ("high", "High")])
             + f"<fieldset><legend>Font</legend><div class='fonts'>{fonts}</div></fieldset>"
-            + rng("size", "Text size", 16, 28, 1, 19, "px")
-            + rng("leading", "Line spacing", 1.3, 2.3, 0.05, 1.65, "")
+            + rng("size", "Text size", 16, 28, 1, 21, "px")
+            + rng("leading", "Line spacing", 1.3, 2.3, 0.05, 1.75, "")
             + seg("spacing", "Space between letters and words", [("", "Normal"), ("wide", "Wide"), ("wider", "Wider")])
             + seg("width", "Line width", [("narrow", "Narrow"), ("", "Medium"), ("wide", "Wide")])
             + seg("toc", "Contents of long pages, on a wide screen", [("", "Right"), ("left", "Left"), ("off", "Hidden")])
@@ -335,7 +347,7 @@ def look_panel():
             + "<button type='button' class='look-reset'>Back to the usual look</button></div>")
 
 LOOK_JS = """(function(){var L=window.__look,b=document.querySelector('.look-btn'),p=document.getElementById('look');if(!L||!b||!p)return;b.hidden=false;
-var D={size:19,leading:1.65},U={size:'px',leading:''};
+var small=matchMedia('(max-width:40rem)').matches,D={size:small?19.5:21,leading:small?1.7:1.75},U={size:'px',leading:''};
 function load(){try{return JSON.parse(localStorage.getItem(L.key)||'{}')}catch(e){return{}}}
 function save(s){try{Object.keys(s).length?localStorage.setItem(L.key,JSON.stringify(s)):localStorage.removeItem(L.key)}catch(e){}}
 function show(k,v){p.querySelector('#look-'+k+'-o').textContent=v+U[k]}
@@ -362,14 +374,87 @@ if('IntersectionObserver' in window){
 }
 """
 
+# The octopus. Its drawings are SVGs in content/assets/octopus (tools/octopus/run.sh traces them), every
+# part a path with a class that a stylesheet colours, and every key of its keyboard a path of its own.
+# settings.json beside them holds the colours the site gives it, in light and dark, and the pattern of
+# its keyboard, as the colour builder at assets/octopus/ writes them with "Copy settings".
+OCTO_DIR = CONTENT / "assets" / "octopus"
+OCTO_SET = json.loads((OCTO_DIR / "settings.json").read_text())
+HUES = ["tangerine", "sky", "lilac", "sage", "straw", "rose"]
+def octo_vars(v):
+    line = v["line"]
+    d = {"line": line, "frame": v["frame"], "lens": v["lens"], "glint": v["glint"], "glint-o": ".75" if v.get("glintOn") else "0",
+         "eye": v["eye"], "brow": v["brow"], "brow-rim": v["browRim"] if v.get("browRimOn") else "none", "body": v["body"],
+         "sucker": {"page": v["page"], "body": v["body"]}.get(v.get("suckerMode"), v["sucker"]),
+         "band": v["band"], "cup": v["cup"], "badge": v["badge"], "key": v["key"],
+         "key-edge": {"none": "none", "own": v["keyEdge"]}.get(v.get("keyEdgeMode"), line),
+         "face": v["face"], "k1": v["k1"], "k2": v["k2"], "k3": v["k3"], "k4": v["k4"]}
+    return ";".join(f"--o-{k}:{x}" for k, x in d.items())
+def key_slot(r, c, long):   # 0 for a plain key, 1 to 4 for an accent, as the builder's patterns give them
+    keys = OCTO_SET.get("keys", {}); p = keys.get("pattern", "space"); n = r * 11 + c
+    return {"space": 1 if long else 0, "rows": r % 3, "checker": (r + c) % 2, "scatter": 1 + n % 4 if n in (3, 7, 13, 19, 26) else 0,
+            "rainbow": (c + 2 * r) % 5, "paint": int(keys.get("paint", {}).get(f"{r}-{c}", 0))}.get(p, 0)
+OCTO_CACHE = {}
+def octo(name, label=True):
+    """The drawing, ready to put in a page: the keyboard coloured, and hidden from screen readers when it only decorates."""
+    if (name, label) not in OCTO_CACHE:
+        s = re.sub(r"<style>.*?</style>", "", (OCTO_DIR / f"{name}.svg").read_text(), flags=re.S)
+        def key(m):
+            r, c = map(int, m.group(1).split("-")); k = key_slot(r, c, bool(m.group(2)))
+            return f'<path class="o-key{f" o-k{k}" if k else ""}" data-key="{m.group(1)}"{m.group(2) or ""}'
+        s = re.sub(r'<path class="o-key" data-key="(\d+-\d+)"( data-long="1")?', key, s)
+        if not label: s = re.sub(r' role="img" aria-label="[^"]*"', ' aria-hidden="true" focusable="false"', s)
+        OCTO_CACHE[(name, label)] = s
+    return OCTO_CACHE[(name, label)]
+OCTO_CSS = re.search(r"<style>(.*?)</style>", (OCTO_DIR / "head.svg").read_text(), re.S).group(1)
+
+def dark_auto(css):
+    # Every rule written for the dark theme also applies when the reader left the theme on Auto and the device is dark.
+    rules = re.findall(r"([^{}]*:root\[data-theme=dark\][^{}]*)\{([^{}]*)\}", css)
+    return css + "@media(prefers-color-scheme:dark){" + "".join(s.replace(":root[data-theme=dark]", ":root:not([data-theme=light])").strip() + "{" + b + "}" for s, b in rules) + "}"
+DESIGN = dark_auto(re.sub(r"\s*\n\s*", "", re.sub(r"/\*.*?\*/", "", (ROOT / "tools" / "design.css").read_text(), flags=re.S))
+                   + OCTO_CSS + f":root{{{octo_vars(OCTO_SET['light'])}}}:root[data-theme=dark]{{{octo_vars(OCTO_SET['dark'])}}}")
+
+# Long pages close into parts that open with a round toggle: a class page into its weeks (the newest
+# open), the front page and Projects each project to its name and first sentence. The text stays in
+# the page, so searching it, printing it and following a link into it all still work.
+FOLD_JS = """(function(){var r=document.documentElement;if(/[?&]edit(=|&|$)/.test(location.search))return;
+var page=r.getAttribute('data-page'),folds=[],HUES=['sky','sage','straw','lilac','rose','tangerine'];
+function lvl(e){return/^H[1-6]$/.test(e.tagName)?+e.tagName[1]:0}
+function teaserOf(b){var p=b.querySelector('p');if(!p)return'';var t=p.textContent.replace(/\\s+/g,' ').trim(),m=t.match(/^.{20,}?[.!?](\\s|$)/);return(m?m[0]:t).trim()}
+function fold(sec,tag,openFirst,teaser){var hs=[].filter.call(sec.children,function(e){return e.tagName===tag}),n=lvl(hs[0]),mine=[];
+hs.forEach(function(h,i){var d=document.createElement('details'),s=document.createElement('summary'),b=document.createElement('div'),next=h.nextSibling;
+d.className='fold';b.className='fold-body';if(teaser)d.setAttribute('data-hue',HUES[i%HUES.length]);h.parentNode.insertBefore(d,h);s.appendChild(h);
+while(next){var nn=next.nextSibling;if(next.nodeType===1&&(lvl(next)&&lvl(next)<=n||next.tagName==='SCRIPT'))break;b.appendChild(next);next=nn}
+d.appendChild(s);d.appendChild(b);
+if(teaser){var t=teaserOf(b);if(t){var sp=document.createElement('span');sp.className='fold-teaser';sp.textContent=t;s.appendChild(sp)}}
+var files=b.querySelectorAll('.file').length;if(files){var m=document.createElement('span');m.className='fold-meta';m.textContent=files+(files===1?' file':' files');s.appendChild(m)}
+d.open=openFirst&&i===0;var f={d:d,def:d.open};folds.push(f);mine.push(f)});
+if(!mine.length)return;var all=document.createElement('button'),word=tag==='H2'&&page==='class'?'every week':'all';all.type='button';all.className='fold-all';
+function set(){all.textContent=(mine.every(function(f){return f.d.open||f.d.hidden})?'Close ':'Open ')+word}
+all.addEventListener('click',function(){var open=/^Open/.test(all.textContent);mine.forEach(function(f){if(!f.d.hidden)f.d.open=open});set()});
+mine.forEach(function(f){f.d.addEventListener('toggle',set)});sec.insertBefore(all,mine[0].d);set()}
+if(page!=='cv')[].forEach.call(document.querySelectorAll('main section'),function(sec){
+var c=function(t){return[].filter.call(sec.children,function(e){return e.tagName===t}).length};
+if(c('H2')>=4)fold(sec,'H2',true,false);else if(c('H3')>=3)fold(sec,'H3',false,true)});
+function reveal(id){var t=id&&document.getElementById(id),d=t&&t.closest('details.fold');if(d)d.open=true}
+reveal(decodeURIComponent(location.hash.slice(1)));addEventListener('hashchange',function(){reveal(decodeURIComponent(location.hash.slice(1)))});
+document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href*="#"]');if(a&&a.pathname===location.pathname)reveal(decodeURIComponent(a.hash.slice(1)))},true);
+var fi=document.querySelector('[data-find] input');if(fi)fi.addEventListener('input',function(){var q=fi.value.trim();[].forEach.call(document.querySelectorAll('.fold-all'),function(b){b.hidden=!!q});
+folds.forEach(function(f){if(!q){f.d.hidden=false;f.d.open=f.def}else{var hit=!!f.d.querySelector('mark.hit');f.d.hidden=!hit;f.d.open=hit}})})})();"""
+
 def prefixed(html_text, prefix):
     if not prefix: return html_text
     # &# starts an email address that Python-Markdown wrote as character codes: never a path.
     return re.sub(r"(href|src)=(['\"])(?!https?:|mailto:|#|/|&#)([^'\"]*)\2", lambda m: f"{m.group(1)}={m.group(2)}{prefix}{m.group(3)}{m.group(2)}", html_text)
 
-def shell(title, summary, inner, prefix, src=""):
-    # a nav entry is either a section of the front page (id) or a page of the site (href, from the site root)
-    nav = "".join(f"<a href='{prefix}{esc(n['href'])}'>{esc(n['title'])}</a>" if "href" in n else f"<a href='{prefix or ''}#{n['id']}'>{esc(n['title'])}</a>" for n in SITE["nav"])
+def shell(title, summary, inner, prefix, src="", page="page", hue="tangerine", here=""):
+    # a nav entry is either a section of the front page (id) or a page of the site (href, from the site root);
+    # the entry for the part of the site this page is in is marked
+    def item(n):
+        h = f"data-hue='{n.get('colour', 'tangerine')}'" + (" class='on' aria-current='true'" if here and n.get("href") == here else "")
+        return f"<a {h} href='{prefix}{esc(n['href'])}'>{esc(n['title'])}</a>" if "href" in n else f"<a {h} href='{prefix or ''}#{n['id']}'>{esc(n['title'])}</a>"
+    nav = "".join(item(n) for n in SITE["nav"])
     nav += "".join(f"<a href='{esc(x['href'])}' rel='noopener'>{esc(x['title'])} &#8599;</a>" for x in SITE.get("external", []))
     robots = "<meta name='robots' content='noindex'>" if SITE.get("noindex") else ""
     js = JS if not prefix else ""
@@ -385,11 +470,12 @@ def shell(title, summary, inner, prefix, src=""):
             "if(!t){location.replace(u+'?src='+encodeURIComponent(window.__edit.src)+'&return='+encodeURIComponent(location.href));return}"
             "var l=document.createElement('link');l.rel='stylesheet';l.href=u+'inplace.css';document.head.appendChild(l);"
             "var s=document.createElement('script');s.type='module';s.src=u+'inplace.js';document.head.appendChild(s)})();</script>") if src else ""
-    return f"""<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-{LOOK_HEAD}{edit}{robots}<title>{esc(title)}</title><meta name="description" content="{esc(summary)}"><style>{CSS}{look_css(prefix)}</style>{kcss}</head>
-<body><header class="top"><div class="wrap"><a class="brand" href="{prefix or ''}#top">{esc(SITE['name'])}</a><nav>{nav}</nav><button type="button" class="look-btn" aria-expanded="false" aria-controls="look" hidden><span aria-hidden="true">Aa</span>Appearance</button></div></header>{look_panel()}
+    mark = f"<span class='mark'>{octo('head', False)}</span>"
+    return f"""<!doctype html><html lang="en" data-page="{page}" data-hue="{hue}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+{LOOK_HEAD}{edit}{robots}<title>{esc(title)}</title><meta name="description" content="{esc(summary)}"><style>{CSS}{look_css(prefix)}{DESIGN}</style>{kcss}</head>
+<body><header class="top"><div class="wrap"><a class="brand" href="{prefix or ''}#top">{mark}{esc(SITE['name'])}</a><nav>{nav}</nav><button type="button" class="look-btn" aria-expanded="false" aria-controls="look" hidden><span aria-hidden="true">Aa</span>Appearance</button></div></header>{look_panel()}
 <main class="wrap">{inner}</main>
-<footer><div class="wrap">{SITE['footer']}</div></footer><script>{js}{LOOK_JS}</script>{kjs}</body></html>"""
+<footer><div class="wrap">{mark}<div>{SITE['footer']}</div></div></footer><script>{js}{LOOK_JS}{FOLD_JS}</script>{kjs}</body></html>"""
 
 meta, body = parse(CONTENT / "index.md")
 CURRENT[0] = "content/index.md"
@@ -397,17 +483,20 @@ def slugify(t): return re.sub(r"[^a-z0-9]+", "-", t.lower()).strip("-")
 parts = re.split(r"(?m)^## +(.+?) *$", body)   # [intro, title, text, title, text, ...]
 home_intro = render(parts[0])
 secs = []
+NAV_HUE = {n["id"]: n["colour"] for n in SITE["nav"] if "id" in n and n.get("colour")}
 for title, text in zip(parts[1::2], parts[2::2]):
-    secs.append(f"<section id='{slugify(title)}'><h2>{esc(title)}</h2>{render(text)}</section>")
+    sid = slugify(title); hue = f" data-hue='{NAV_HUE[sid]}'" if sid in NAV_HUE else ""
+    wave = f"<figure class='wave-octo octo-pic'>{octo('wave', False)}</figure>" if sid == "contact" else ""
+    secs.append(f"<section id='{sid}'{hue}><h2>{esc(title)}</h2>{wave}{render(text)}</section>")
 for n in SITE["nav"]:
     if "href" in n: continue
     if n["id"] not in {slugify(t) for t in parts[1::2]}: fail(f"The navigation links to #{n['id']}, but index.md has no ## heading that becomes it.")
-home = f"<div data-src='content/index.md'><section id='top'><h1>{esc(meta['title'])}</h1><p class='lede'>{esc(meta.get('summary',''))}</p>{home_intro}</section>{''.join(secs)}</div>"
+home = f"<div data-src='content/index.md'><section id='top'><figure class='hero-octo octo-pic' data-hue='sky'>{octo('basis')}</figure><h1>{esc(meta['title'])}</h1><p class='lede'>{esc(meta.get('summary',''))}</p>{home_intro}</section>{''.join(secs)}</div>"
 
 for child in PUBLIC.iterdir():
     if child.name in {"old", "edit"}: continue
     shutil.rmtree(child) if child.is_dir() else child.unlink()
-(PUBLIC / "index.html").write_text(shell(SITE['name'], meta.get('summary',''), home, "", "content/index.md"), encoding="utf-8")
+(PUBLIC / "index.html").write_text(shell(SITE['name'], meta.get('summary',''), home, "", "content/index.md", "home", "tangerine"), encoding="utf-8")
 
 # Pages can sit inside folders: content/pages/teaching/web-development-l6.md is the page at
 # teaching/web-development-l6/, and its address (slug) must match where the file is, because the
@@ -440,17 +529,28 @@ def local_links_ok(html_text, where):
         if path.rstrip("/") and path.rstrip("/").split("#")[0] not in ALL:
             fail(f"{where} links to {path}, but no page has that address.")
 
+def hue_of(slug):
+    # a page's colour is its own (colour: in its front matter), or the colour of the page it sits under
+    m = ALL[slug][2]
+    if m.get("colour"):
+        if m["colour"] not in HUES: fail(f"{ALL[slug][0].relative_to(ROOT)} has the colour {m['colour']}, but the colours are {', '.join(HUES)}.")
+        return m["colour"]
+    if m.get("up") in ALL: return hue_of(m["up"])
+    return {"projects": "sky", "cv": "lilac"}.get(slug.split("/")[0], "tangerine")
+
 def children_of(slug):
     kids = [(m.get("order", 99), m["title"], s, m) for s, (_, _, m, _) in ALL.items() if m.get("up") == slug and m.get("listed", True)]
     return [k[2:] for k in sorted(kids, key=lambda k: (k[0], k[1]))]
 
 # A class page keeps every week on one page. When it has four weeks or more, a box at the top
 # filters the page to the weeks that mention what a student types, and a list jumps to any week.
-def find_box(body_html):
+def find_box(body_html, prefix):
     weeks = re.findall(r'<h2 id="([^"]+)">(.*?)</h2>', body_html, re.S)
     if len(weeks) < 4: return ""
     items = "".join(f"<li><a href='#{i}'>{esc(re.sub(r'<[^>]+>', '', html.unescape(t)).strip().rstrip(':'))}</a></li>" for i, t in weeks)
-    return ("<div class='find' data-find><label for='find-q'>Search this page</label>"
+    return ("<div class='find' data-find>"
+            f"<span class='find-octo is-thinking'>{octo('thinking', False)}</span><span class='find-octo is-surprise' data-octo='{prefix}assets/octopus/surprise-site.svg'></span>"
+            "<label for='find-q'>Search this page</label>"
             "<input id='find-q' type='search' placeholder='A word, a date or a file name' autocomplete='off'>"
             "<p class='find-n' aria-live='polite'></p>"
             f"<details class='weeks'><summary>Weeks and sections ({len(weeks)})</summary><ol>{items}</ol></details></div>")
@@ -468,6 +568,8 @@ var r=document.createRange();r.setStart(t,i);r.setEnd(t,i+q.length);var m=docume
 input.addEventListener('input',function(){var raw=input.value.trim(),q=raw.toLowerCase(),shown=0;clear();
 groups.forEach(function(g){var hit=!q||g.els.some(function(e){return e.textContent.toLowerCase().indexOf(q)>=0});
 g.els.forEach(function(e){e.hidden=!hit});if(hit&&q){shown++;g.els.forEach(function(e){mark(e,q)})}});
+var none=!!q&&!shown,sp=box.querySelector('.is-surprise');box.classList.toggle('none',none);
+if(none&&sp&&!sp.firstChild&&!sp.dataset.asked){sp.dataset.asked=1;fetch(sp.dataset.octo).then(function(r){return r.ok?r.text():''}).then(function(t){sp.innerHTML=t}).catch(function(){})}
 note.textContent=!q?'':shown?(shown+(shown===1?' part of this page mentions':' parts of this page mention')+' “'+raw+'”.'):'Nothing on this page mentions “'+raw+'”.'})})();"""
 
 # A page with three headings or more gets a list of them. On a screen wide enough, it stands beside
@@ -551,18 +653,21 @@ for slug, (f, rel, m, b) in ALL.items():
     else:
         crumb = f"<a href='{prefix}#{esc(m.get('parent','what-i-am-working-on'))}'>&larr; {esc(m.get('parent_title','Current Stuff'))}</a>"
     kids = children_of(slug)
-    kids_html = ("<ul class='kids'>" + "".join(f"<li><a href='{prefix}{esc(s)}/'>{esc(km['title'])}</a>"
-                 + (f"<span class='n'>{esc(km.get('summary',''))}</span>" if km.get("summary") else "") + "</li>" for s, km in kids) + "</ul>") if kids else ""
+    kids_html = ("<ul class='kids'>" + "".join(f"<li data-hue='{km.get('colour') if km.get('colour') in HUES else ['sky', 'lilac', 'sage', 'straw', 'rose', 'tangerine'][i % 6]}'><a href='{prefix}{esc(s)}/'>{esc(km['title'])}</a>"
+                 + (f"<span class='n'>{esc(km.get('summary',''))}</span>" if km.get("summary") else "") + "</li>" for i, (s, km) in enumerate(kids)) + "</ul>") if kids else ""
     body_html = render(b)
     local_links_ok(body_html, CURRENT[0])
     note_uses(body_html, m["title"], slug + "/")
-    find_html = find_box(body_html) if m.get("up") == "teaching" and m.get("listed", True) else ""
+    is_class = m.get("up") == "teaching" and m.get("listed", True)
+    find_html = find_box(body_html, prefix) if is_class else ""
+    kind = "class" if is_class else slug if slug in ("teaching", "projects", "cv") else "page"
+    here = next((n["href"] for n in SITE["nav"] if n.get("href", "").rstrip("/") == slug.split("/")[0]), "")
     toc = toc_nav(body_html, side_only=bool(find_html))
     inner = (f"<section id='top' data-src='content/pages/{rel}'><p class='crumb'>{crumb}</p>"
              f"<h1>{esc(m['title'])}</h1><p class='lede'>{esc(m.get('summary',''))}</p>{kids_html}{toc}{find_html}{prefixed(body_html, prefix)}</section>"
              + (f"<script>{FIND_JS}</script>" if find_html else "") + (f"<script>{TOC_JS}</script>" if toc else ""))
     d = PUBLIC / slug; d.mkdir(parents=True, exist_ok=True)
-    (d / "index.html").write_text(shell(m["title"] + " | " + SITE['name'], m.get('summary',''), inner, prefix, f"content/pages/{rel}"), encoding="utf-8")
+    (d / "index.html").write_text(shell(m["title"] + " | " + SITE['name'], m.get('summary',''), inner, prefix, f"content/pages/{rel}", kind, hue_of(slug), here), encoding="utf-8")
     pages += 1
 if (CONTENT / "downloads").exists():
     shutil.copytree(CONTENT / "downloads", PUBLIC / "downloads")
@@ -571,6 +676,7 @@ if (CONTENT / "downloads").exists():
     (PUBLIC / "files.json").write_text(json.dumps({"files": index}, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
 if (CONTENT / "assets").exists():
     shutil.copytree(CONTENT / "assets", PUBLIC / "assets")
+    (PUBLIC / "assets" / "octopus" / "surprise-site.svg").write_text(octo("surprise", False), encoding="utf-8")
 viewers = 0
 for href in sorted(FILES):
     src = CONTENT / href
@@ -590,7 +696,7 @@ for href in sorted(FILES):
     viewers += 1
 local_links_ok(home, "content/index.md")
 # GitHub Pages shows 404.html for any address it does not know, at any depth, so its links start at the site root.
-missing = ("<section id='top'><h1>This page is not here</h1>"
+missing = (f"<section id='top'><figure class='lost-octo octo-pic'>{octo('surprise', False)}</figure><h1>This page is not here</h1>"
            "<p class='lede'>It may have moved when the site did.</p>"
            "<p>If you followed a link to one of my class pages, this year's classes are under <a href='/teaching/'>Teaching</a>. "
            "Longer series to work through on your own are under <a href='/projects/'>Projects</a>, and everything else starts on the <a href='/'>front page</a>.</p></section>")

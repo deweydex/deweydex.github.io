@@ -4,6 +4,7 @@ title: AI for Business
 summary: Three machine learning applications, and how to sort fact from fiction about them.
 up: teaching
 order: 6
+colour: tangerine
 ---
 ## Thinking Through our First Prompts:
 

@@ -4,6 +4,7 @@ title: L5 Computer Science
 summary: Our page for Database Methods and Web Authoring. The newest week is at the top.
 up: teaching
 order: 1
+colour: sky
 ---
 ## Winter Break
 

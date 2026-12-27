@@ -4,6 +4,7 @@ title: Web Development L6
 summary: Web Development 6N1277. The newest week is at the top.
 up: teaching
 order: 2
+colour: lilac
 ---
 ## Tuesday December 15th:
 

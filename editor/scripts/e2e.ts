@@ -84,8 +84,11 @@ ok(c2.actions.find((a: any) => a.file_path.endsWith(".md")).content.includes('::
 await page.screenshot({ path: "/tmp/rt/after-save.png" });
 
 // /Picture lists only pictures, and puts the chosen one in as a picture
-await page.locator(".milkdown .ProseMirror > p").last().click();
+// (focus rather than click: a click can land on a link in that paragraph and open its tooltip,
+// which then takes the Enter; and let the editor take up the new selection before typing)
+await page.locator(".milkdown .ProseMirror").focus();
 await page.evaluate(() => { const p = document.querySelector(".ProseMirror > p:last-of-type")!; const r = document.createRange(); r.selectNodeContents(p); r.collapse(false); const s = getSelection()!; s.removeAllRanges(); s.addRange(r); });
+await page.waitForTimeout(200);
 await page.keyboard.press("Enter");
 await page.keyboard.type("/Picture", { delay: 60 });
 await page.waitForTimeout(500);

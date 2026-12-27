@@ -134,9 +134,14 @@ slug: maths-worksheets          # the address of the page
 title: Maths worksheets
 summary: One sentence under the title and in link previews.
 parent: what-i-am-working-on    # the section of the front page that the back link returns to
+colour: sage                    # optional: tangerine, sky, lilac, sage, straw or rose
 draft: true                     # optional, keeps the page off the site
 ---
 ```
+
+A page's colour marks its title, its headings and its tile on the page above it. A page without one takes the colour of the page it sits under (`up:`), so the pages inside a class share the class's colour. Each class on the Teaching page has its own. The colour of each part of the site in the header, and of each section of the front page, is in `content/_site.yaml`.
+
+The octopus is in `content/assets/octopus/`, and its colours are in `settings.json` there. To change them, open `assets/octopus/` on the site, choose colours, press "Copy settings", and paste the result over `settings.json`. `tools/octopus/run.sh` redraws the octopus from the drawings in `tools/octopus/src/`.
 
 The front page is the single file `content/index.md`. Each `## heading` in it becomes a section, and the heading text, lower-cased with hyphens, is its address (`## About` becomes `#about`). The links in the header are listed in `content/_site.yaml` and must match a heading.
 
