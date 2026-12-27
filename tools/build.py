@@ -139,9 +139,19 @@ def deepen_lists(md):
             fence, shift = f.group(1), (len(new) - len(new.lstrip(" "))) - indent
     return "\n".join(out)
 
+# A paragraph holding only a picture becomes a figure: ![description](downloads/x.jpg "Caption")
+# shows the picture with the caption under it. The description stays as the picture's alt text,
+# for screen readers and for anyone whose browser cannot show it. A picture in a sentence stays inline.
+def figures(body_html):
+    def fig(m):
+        a = dict(re.findall(r'(\w+)="([^"]*)"', m.group(1)))
+        cap = f"<figcaption>{a['title']}</figcaption>" if a.get("title") else ""
+        return (f"<figure class='pic'><img src=\"{a.get('src', '')}\" alt=\"{a.get('alt', '')}\" loading=\"lazy\" decoding=\"async\">{cap}</figure>")
+    return re.sub(r"<p>\s*<img\b([^>]*?)\s*/?>\s*</p>", fig, body_html)
+
 def render(body):
-    return markdown.markdown(deepen_lists(blocks(body)), extensions=["tables", "fenced_code", "md_in_html", "attr_list", "toc", "pymdownx.arithmatex"],
-                             extension_configs={"pymdownx.arithmatex": {"generic": True}})
+    return figures(markdown.markdown(deepen_lists(blocks(body)), extensions=["tables", "fenced_code", "md_in_html", "attr_list", "toc", "pymdownx.arithmatex"],
+                             extension_configs={"pymdownx.arithmatex": {"generic": True}}))
 
 CSS = """
 :root{--ink:#1B2A4A;--paper:#fbfaf7;--muted:#5f6b7a;--line:#e5e2da;--card:#fff;--a:#B5531B;--accent:var(--a);--text-size:19px;--leading:1.65;--tracking:normal;--word-gap:normal;--measure:38rem;--font-body:Georgia,"Times New Roman",serif;--font-ui:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;--font-code:ui-monospace,Menlo,Consolas,monospace}
@@ -176,6 +186,10 @@ details{background:var(--card);border:1px solid var(--line);border-radius:8px;pa
 .pdf iframe{width:100%;height:32rem;border:1px solid var(--line);border-radius:6px;background:#fff}
 table{border-collapse:collapse;width:100%;display:block;overflow-x:auto}td,th{border:1px solid var(--line);padding:.4rem .7rem;text-align:left}
 pre{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:.8rem;overflow:auto;font-family:var(--font-code);font-size:.88rem}img{max-width:100%;height:auto}
+figure.pic{margin:1.8rem 0;text-align:center}figure.pic img{display:inline-block;vertical-align:top;border-radius:6px}
+figure.pic figcaption{margin:.6rem auto 0;max-width:34rem;font:.88rem/1.45 var(--font-ui);color:var(--muted)}
+:root[data-theme=dark] main img{background:#fbfaf7;border-radius:4px}:root[data-theme=dark] figure.pic img[src$=".svg"]{padding:.6rem}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) main img{background:#fbfaf7;border-radius:4px}:root:not([data-theme=light]) figure.pic img[src$=".svg"]{padding:.6rem}}
 .find{margin:1rem 0 1.6rem;padding:.8rem 1rem;background:var(--card);border:1px solid var(--line);border-radius:8px}.find label{display:block;font:600 .9rem var(--font-ui);color:var(--muted);margin-bottom:.35rem}.find input{width:100%;font:inherit;font-size:1rem;padding:.55rem .7rem;border:1px solid var(--line);border-radius:6px;background:var(--paper);color:var(--ink)}.find-n{margin:.45rem 0 0;color:var(--muted);font-size:.93rem}.find-n:empty{display:none}.find details{background:none;border:0;padding:0;margin:.5rem 0 0}.find summary{min-height:2.2rem;font-weight:normal;color:var(--accent)}.find ol{margin:.3rem 0 .2rem;padding-left:1.4rem;columns:2 13rem;column-gap:1.5rem}.find li{break-inside:avoid;margin:.15rem 0}mark.hit{background:#ffe58a;color:#1B2A4A;border-radius:2px;padding:0 .1em}[hidden]{display:none!important}
 .kids{list-style:none;padding:0;margin:1rem 0 1.6rem;display:grid;gap:.5rem}.kids li{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:6px;padding:.55rem .9rem}.kids a{font-weight:600}.kids .n{display:block;color:var(--muted);font-size:.93rem}
 .sheet{border-top:1px solid var(--line);padding:.2rem 0 .6rem}.sheet h4{margin:1rem 0 .2rem}.sheet p{margin:.2rem 0}.crumb{margin:1.4rem 0 0;font-size:.95rem}

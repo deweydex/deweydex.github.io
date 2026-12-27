@@ -114,13 +114,40 @@ export function relink(text: string, from: string, to: string): { text: string; 
   return { text: out, n };
 }
 
-/** Takes out the file cards (::file lines) that link to path. left counts the mentions that remain elsewhere, as in a worksheet list or a link. */
+/** Takes out the file cards (::file lines) and pictures (a line holding only ![…](path)) that show path. left counts the mentions that remain elsewhere, as in a worksheet list or a link. */
 export function unlinkCards(text: string, path: string): { text: string; cards: number; left: number } {
   let cards = 0;
   const card = new RegExp(`^::file\\{[^\\n]*\\bpath="${escapeRe(path)}"[^\\n]*\\}[ \\t]*\\n(?:[ \\t]*\\n)?`, "gm");
-  const out = text.replace(card, () => { cards++; return ""; });
+  const picture = new RegExp(`^!\\[[^\\]\\n]*\\]\\(/?${escapeRe(path)}(?:[ \\t]+"[^"\\n]*")?\\)[ \\t]*\\n(?:[ \\t]*\\n)?`, "gm");
+  const out = text.replace(card, () => { cards++; return ""; }).replace(picture, () => { cards++; return ""; });
   return { text: out, cards, left: (out.match(mention(path)) ?? []).length };
 }
+
+/** A picture a browser can show in a page. */
+export const isPicture = (p: string) => /\.(png|jpe?g|gif|webp|avif|svg)$/i.test(p);
+
+/** A fingerprint of how a picture looks (a difference hash): the picture is shrunk to 9 by 8 grey
+ * squares and each bit says whether a square is brighter than its right-hand neighbour. Copies that
+ * were resized, re-saved or converted keep nearly the same 64 bits; different pictures do not. */
+export async function pictureHash(blob: Blob): Promise<bigint | null> {
+  const url = URL.createObjectURL(blob);
+  try {
+    const img = new Image();
+    img.src = url;
+    await img.decode();
+    const c = document.createElement("canvas"); c.width = 9; c.height = 8;
+    const g = c.getContext("2d", { willReadFrequently: true });
+    if (!g || !img.naturalWidth) return null;
+    g.fillStyle = "#fff"; g.fillRect(0, 0, 9, 8);   // transparent parts count as white
+    g.drawImage(img, 0, 0, 9, 8);
+    const d = g.getImageData(0, 0, 9, 8).data, grey = (x: number, y: number) => { const i = (y * 9 + x) * 4; return d[i]! * 0.299 + d[i + 1]! * 0.587 + d[i + 2]! * 0.114; };
+    let h = 0n;
+    for (let y = 0; y < 8; y++) for (let x = 0; x < 8; x++) h = (h << 1n) | (grey(x, y) > grey(x + 1, y) ? 1n : 0n);
+    return h;
+  } catch { return null; } finally { URL.revokeObjectURL(url); }
+}
+/** How many of the 64 bits differ between two picture fingerprints. */
+export function hashDistance(a: bigint, b: bigint): number { let x = a ^ b, n = 0; while (x) { n += Number(x & 1n); x >>= 1n; } return n; }
 
 /** A file name that may wrap after its hyphens, underscores and dots rather than in the middle of a word. */
 export function breakable(name: string): (Node | string)[] {
