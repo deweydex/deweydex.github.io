@@ -24,6 +24,6 @@ The workshops for teachers, with code and without, are on the [AI literacy](ai-l
 
 ### Earlier years
 
-- [2025–26](old/Teaching/prior-teaching/2025-26/)
-- [2024–25](old/Teaching/prior-teaching/2024-2025/)
+- [2025–26](teaching/2025-26/)
+- [2024–25](teaching/2024-25/)
 - [Earlier teaching materials](teaching/earlier-materials/): lessons, workshops and an exam from before I came to Ireland.
