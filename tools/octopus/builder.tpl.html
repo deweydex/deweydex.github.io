@@ -41,8 +41,8 @@ legend{font-weight:650;margin-bottom:.45rem;padding:0}
 .stage .tag{font-weight:650;font-size:13px;margin:0 0 .4rem}
 .stage .big svg{display:block;width:100%;height:auto;max-height:52vh}
 .stage .small{display:flex;gap:.6rem;align-items:end;margin-top:.5rem}
-.stage .small>div{flex:1;cursor:pointer;border-radius:10px;padding:.2rem}
-.stage .small>div.on{background:rgba(127,127,127,.18)}
+.stage .small>button{flex:1;min-width:0;cursor:pointer;border-radius:10px;padding:.2rem;background:none;border:0;color:inherit}
+.stage .small>button.on{background:rgba(127,127,127,.18)}
 .stage .small svg{display:block;width:100%;height:auto}
 .stage .small .head{flex:.55}
 .stage svg *{cursor:pointer}
@@ -50,7 +50,25 @@ legend{font-weight:650;margin-bottom:.45rem;padding:0}
 .out textarea{width:100%;min-height:7rem;font:12px ui-monospace,monospace;background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:.6rem}
 .out .seg{margin:.4rem 0}
 .note{font-size:13px;color:var(--muted);min-height:1.2em;margin:.3rem 0 0}
-@media(max-width:56rem){.app{grid-template-columns:1fr}.controls{max-height:none;border-right:0}.view{position:static;max-height:none}.stages{grid-template-columns:1fr}}
+.view,.stage,.stages,.app>*{min-width:0}
+.view{align-content:center;min-height:calc(100vh - 6rem)}
+.tools{display:flex;flex-wrap:wrap;gap:.5rem;align-items:center;justify-content:space-between}
+#selection{margin:0;color:var(--muted)}
+#detail:disabled{opacity:.5;cursor:default}
+button:focus-visible{outline:3px solid currentColor;outline-offset:3px}
+@media(max-width:68rem){.stages{grid-template-columns:1fr}.stage:not(.editing){display:none}}
+@media(max-width:56rem){
+  .app{grid-template-columns:minmax(0,1fr)}
+  .top{padding:.75rem 1rem;justify-content:space-between}
+  .top p{display:none}
+  .controls{max-height:none;border-right:0}
+  .view{position:static;max-height:none;min-height:0;grid-row:1;gap:.7rem;padding:.9rem}
+  .stage .big svg{max-height:38vh}
+  .stage .small{max-width:24rem;margin:.5rem auto 0}
+  .tools .btn{font-size:.9rem}
+  .row{grid-template-columns:2.1rem minmax(0,1fr) auto}
+  .row select{font-size:.85rem;max-width:8rem}
+}
 /* the octopus */
 __OCTO_CSS__
 </style>
@@ -58,7 +76,7 @@ __OCTO_CSS__
 <body>
 <header class="top">
   <h1>Octopus colours</h1>
-  <p>Pick a part on the left or click it on the octopus, then choose its colour. Light and dark are set separately; the keyboard pattern is shared. Everything saves in this browser as you go.</p>
+  <p>Choose a part on the octopus, then a colour. Each theme has its own palette. The keyboard pattern is shared.</p>
   <div class="seg" role="group" aria-label="Which version to edit">
     <button type="button" data-edit="light" aria-pressed="true">Edit light</button>
     <button type="button" data-edit="dark" aria-pressed="false">Edit dark</button>
@@ -72,7 +90,7 @@ __OCTO_CSS__
     </fieldset>
     <fieldset>
       <legend>Site colours</legend>
-      <p class="hint">Click a part, then a colour here.</p>
+      <p class="hint">Changes are saved in this browser.</p>
       <div class="swatches" id="swatches"></div>
     </fieldset>
     <div id="parts"></div>
@@ -86,7 +104,6 @@ __OCTO_CSS__
       <div class="seg">
         <button type="button" class="btn main" id="copy">Copy settings</button>
         <button type="button" class="btn" id="link">Copy a link</button>
-        <button type="button" class="btn" id="svg">Download this SVG</button>
         <button type="button" class="btn" id="css">Copy CSS</button>
       </div>
       <p class="note" id="note" aria-live="polite"></p>
@@ -96,10 +113,18 @@ __OCTO_CSS__
     </fieldset>
   </div>
   <div class="view">
+    <div class="tools">
+      <div class="seg" role="group" aria-label="Preview area">
+        <button type="button" id="full" aria-pressed="true">Full logo</button>
+        <button type="button" id="detail" aria-pressed="false">Left keys</button>
+      </div>
+      <button type="button" class="btn main" id="svg">Download SVG</button>
+    </div>
     <div class="stages">
       <div class="stage" data-theme="light"><p class="tag">Light</p><div class="big"></div><div class="small"></div></div>
       <div class="stage" data-theme="dark"><p class="tag">Dark</p><div class="big"></div><div class="small"></div></div>
     </div>
+    <p id="selection" aria-live="polite"></p>
   </div>
 </div>
 <script>
@@ -129,7 +154,7 @@ const PARTS = [
   ["keyEdge", "Key outlines", null, "keyEdgeMode"],
   ["face", "Sides of the keys"],
 ];
-const CLASS_TO_PART = { "o-line": "line", "o-frame": "frame", "o-lens": "lens", "o-glint": "glint", "o-eye": "eye", "o-brow": "brow", "o-body": "body", "o-sucker": "sucker", "o-band": "band", "o-cup": "cup", "o-badge": "badge", "o-face": "face", "o-key": "key" };
+const CLASS_TO_PART = { "o-line": "line", "o-frame": "frame", "o-lens": "lens", "o-glint": "glint", "o-eye": "eye", "o-brow": "brow", "o-body": "body", "o-skin": "body", "o-sucker": "sucker", "o-band": "band", "o-cup": "cup", "o-badge": "badge", "o-face": "face", "o-key": "key" };
 const PATTERNS = [
   ["one", "One colour", "Every key the same."],
   ["space", "Long key", "The long key in accent 1, the rest plain."],
@@ -140,6 +165,7 @@ const PATTERNS = [
   ["paint", "By hand", "Click keys on the octopus to step each through keys, accent 1 to 4."],
 ];
 const KEY = "octopus-colours";
+let closeUp = false;
 let S = load(), editing = "light", pose = "basis", selected = "body";
 
 function clone(o) { return JSON.parse(JSON.stringify(o)); }
@@ -148,25 +174,46 @@ function load() {
   try { const s = localStorage.getItem(KEY); if (s) return merge(JSON.parse(s)); } catch (e) {}
   return clone(DEFAULTS);
 }
-function merge(s) { const d = clone(DEFAULTS); for (const t of ["light", "dark"]) Object.assign(d[t], (s || {})[t] || {}); Object.assign(d.keys, (s || {}).keys || {}); return d; }
+function merge(s) {
+  const d = clone(DEFAULTS);
+  for (const t of ["light", "dark"]) {
+    for (const [k, def] of Object.entries(d[t])) {
+      const val = s?.[t]?.[k];
+      if (val === undefined) continue;
+      const modes = { suckerMode: ["own","body","page"], keyEdgeMode: ["own","line","none"] };
+      const valid = modes[k] ? modes[k].includes(val) : typeof def === "boolean" ?
+        typeof val === "boolean" : typeof val === "string" && /^#[0-9a-f]{6}$/i.test(val);
+      if (!valid) throw new Error("Check " + t + " " + k + ".");
+      d[t][k] = val;
+    }
+  }
+  if (s?.keys) {
+    if (PATTERNS.some(([k]) => k === s.keys.pattern)) d.keys.pattern = s.keys.pattern;
+    d.keys.paint = {};
+    for (const [id,v] of Object.entries(s.keys.paint || {}))
+      if (/^[0-2]-([0-9]|10)$/.test(id) && Number.isInteger(v) && v >= 0 && v <= 4) d.keys.paint[id] = v;
+  }
+  return d;
+}
 function save(touched) { try { localStorage.setItem(KEY, JSON.stringify(S)); if (touched !== false) localStorage.setItem(KEY + ":touched", "1"); } catch (e) {} document.getElementById("paste").value = JSON.stringify(S, null, 1); }
 
 // which slot (0 plain, 1-4 accents) each key gets
-function slots(svg) {
-  const keys = [...svg.querySelectorAll(".o-key")], out = {};
-  for (const k of keys) {
-    const id = k.dataset.key, [r, c] = id.split("-").map(Number); let s = 0;
+function keySlot(id, long) {
+    const [r, c] = id.split("-").map(Number);
+    let s = 0;
     switch (S.keys.pattern) {
-      case "space": s = k.dataset.long ? 1 : 0; break;
+      case "space": s = long ? 1 : 0; break;
       case "rows": s = r % 3; break;
       case "checker": s = (r + c) % 2; break;
       case "scatter": s = [7, 13, 19, 26, 3].includes(r * 11 + c) ? 1 + ((r * 11 + c) % 4) : 0; break;
       case "rainbow": s = (c + 2 * r) % 5; break;
       case "paint": s = S.keys.paint[id] || 0; break;
     }
-    out[id] = s;
-  }
-  return out;
+    return s;
+}
+function slots(svg) {
+  return Object.fromEntries([...svg.querySelectorAll(".o-key")].map(k =>
+    [k.dataset.key, keySlot(k.dataset.key, k.dataset.long)]));
 }
 function vars(t) {
   const v = S[t], page = v.page, line = v.line;
@@ -183,7 +230,18 @@ function applyKeys(svg) {
   const s = slots(svg);
   for (const k of svg.querySelectorAll(".o-key")) { k.classList.remove("o-k1", "o-k2", "o-k3", "o-k4"); if (s[k.dataset.key]) k.classList.add("o-k" + s[k.dataset.key]); }
 }
+function showSelection() {
+  const name = PARTS.find(([k]) => k === selected)[1];
+  document.getElementById("selection").textContent = POSE_NAMES[pose] + " · " + editing + " · " + name +
+    (closeUp ? " · Downloads include the full logo." : "");
+}
 function render() {
+  if (pose === "head") closeUp = false;
+  document.getElementById("full").setAttribute("aria-pressed", !closeUp);
+  document.getElementById("detail").setAttribute("aria-pressed", closeUp);
+  document.getElementById("detail").disabled = pose === "head";
+  document.getElementById("svg").textContent = "Download " + editing + " SVG";
+  showSelection();
   for (const st of document.querySelectorAll(".stage")) {
     const t = st.dataset.theme, v = vars(t);
     st.style.background = S[t].page; st.style.color = S[t].line;
@@ -191,9 +249,12 @@ function render() {
     st.classList.toggle("editing", t === editing);
     const big = st.querySelector(".big");
     if (big.dataset.pose !== pose) { big.innerHTML = SVG[pose]; big.dataset.pose = pose; }
+    const main = big.querySelector("svg");
+    if (!main.dataset.full) main.dataset.full = main.getAttribute("viewBox");
+    main.setAttribute("viewBox", closeUp ? "0 448 344 288" : main.dataset.full);
     const small = st.querySelector(".small");
-    if (!small.childElementCount) small.innerHTML = POSES.map((p) => `<div class="${p === "head" ? "head" : ""}" data-pose="${p}" title="${POSE_NAMES[p]}">${SVG[p]}</div>`).join("");
-    for (const d of small.children) d.classList.toggle("on", d.dataset.pose === pose);
+    if (!small.childElementCount) small.innerHTML = POSES.map((p) => `<button type="button" aria-label="${POSE_NAMES[p]}" class="${p === "head" ? "head" : ""}" data-pose="${p}" title="${POSE_NAMES[p]}">${SVG[p]}</button>`).join("");
+    for (const d of small.children) d.setAttribute("aria-pressed", d.classList.toggle("on", d.dataset.pose === pose));
     for (const svg of st.querySelectorAll("svg")) applyKeys(svg);
   }
   document.body.classList.toggle("painting", S.keys.pattern === "paint");
@@ -203,7 +264,7 @@ function rowsHTML() {
   return `<fieldset><legend>Parts, ${editing}</legend>` + PARTS.map(([k, name, sub, extra]) => {
     let more = "", off = false;
     if (extra === "glintOn" || extra === "browRimOn") { more = `<label><input type="checkbox" data-flag="${extra}" ${v[extra] ? "checked" : ""}> on</label>`; off = !v[extra]; }
-    if (extra === "suckerMode") { more = `<select data-mode="suckerMode" aria-label="Suckers are"><option value="own"${v.suckerMode === "own" ? " selected" : ""}>own colour</option><option value="page"${v.suckerMode === "page" ? " selected" : ""}>page shows through</option><option value="body"${v.suckerMode === "body" ? " selected" : ""}>same as body</option></select>`; off = v.suckerMode !== "own"; }
+    if (extra === "suckerMode") { more = `<select data-mode="suckerMode" aria-label="Suckers are"><option value="own"${v.suckerMode === "own" ? " selected" : ""}>own colour</option><option value="page"${v.suckerMode === "page" ? " selected" : ""}>page colour</option><option value="body"${v.suckerMode === "body" ? " selected" : ""}>same as body</option></select>`; off = v.suckerMode !== "own"; }
     if (extra === "keyEdgeMode") { more = `<select data-mode="keyEdgeMode" aria-label="Key outlines are"><option value="line"${v.keyEdgeMode === "line" ? " selected" : ""}>outline colour</option><option value="own"${v.keyEdgeMode === "own" ? " selected" : ""}>own colour</option><option value="none"${v.keyEdgeMode === "none" ? " selected" : ""}>none</option></select>`; off = v.keyEdgeMode !== "own"; }
     if (!more) more = `<input class="hex" data-hex="${k}" value="${v[k]}" aria-label="${name}, hex">`;
     return `<div class="row${k === selected ? " sel" : ""}${off ? " off" : ""}" data-part="${k}"><input type="color" data-part="${k}" value="${v[k]}" aria-label="${name}"><span>${name}${sub ? `<span class="sub">${sub}</span>` : ""}</span>${more}</div>`;
@@ -226,13 +287,18 @@ function set(part, val) {
   if (part === "keyEdge") S[editing].keyEdgeMode = "own";
   save(); render();
   const row = document.querySelector(`.row[data-part="${part}"]`);
-  if (row) { row.querySelector("input[type=color]").value = S[editing][part]; const h = row.querySelector(".hex"); if (h && document.activeElement !== h) h.value = S[editing][part]; }
+  if (row) {
+    const flag = row.querySelector("[data-flag]"), mode = row.querySelector("[data-mode]");
+    if (flag) flag.checked = S[editing][flag.dataset.flag];
+    if (mode) mode.value = S[editing][mode.dataset.mode];
+    row.classList.remove("off");
+    row.querySelector("input[type=color]").value = S[editing][part]; const h = row.querySelector(".hex"); if (h && document.activeElement !== h) h.value = S[editing][part]; }
 }
 function select(part, scroll) {
-  selected = part;
+  selected = part; showSelection();
   for (const r of document.querySelectorAll(".row")) r.classList.toggle("sel", r.dataset.part === part);
   const row = document.querySelector(`.row[data-part="${part}"]`);
-  if (row && scroll) row.scrollIntoView({ block: "nearest", behavior: "smooth" });
+  if (row && scroll && matchMedia("(min-width:56.01rem)").matches) row.scrollIntoView({ block: "nearest", behavior: "smooth" });
 }
 // Inside Claude's artifact viewer the page sits in a frame: a link to the frame is no use to anyone,
 // so links point at the copy on the site, and files are saved through the viewer when it allows.
@@ -250,13 +316,27 @@ function cssText() {
   const block = (t) => Object.entries(vars(t)).map(([k, v]) => `  ${k}: ${v};`).join("\n");
   return `/* octopus colours */\n:root {\n${block("light")}\n}\n:root[data-theme=dark] {\n${block("dark")}\n}\n`;
 }
+// Export the original viewBox and named groups. Inline paint attributes are
+// portable to SVG readers that don't implement CSS variables or stylesheets.
 function bakedSVG(t) {
-  const st = document.querySelector(`.stage[data-theme="${t}"] .big svg`).cloneNode(true);
   const v = vars(t);
-  const style = st.querySelector("style") || document.createElementNS("http://www.w3.org/2000/svg", "style");
-  style.textContent = `svg{${Object.entries(v).map(([k, x]) => `${k}:${x}`).join(";")}}` + OCTO_CSS;
-  if (!style.parentNode) st.insertBefore(style, st.firstChild);
-  return '<?xml version="1.0" encoding="UTF-8"?>\n' + new XMLSerializer().serializeToString(st);
+  const css = OCTO_CSS.replace(/var\((--o-[a-z0-9-]+),(?:var\([^)]+\)|[^)]+)\)/g, (_,k) => v[k]);
+  const rules = {};
+  for (const [,selectors,body] of css.matchAll(/([^{}]+)\{([^{}]+)\}/g)) {
+    const props = Object.fromEntries(body.split(";").filter(Boolean).map(p => p.split(":")));
+    for (const selector of selectors.split(",")) {
+      const k = selector.trim().slice(1);
+      Object.assign(rules[k] ||= {}, props);
+    }
+  }
+  const svg = SVG[pose].replace(/<path class="(o-\w+)"([^>]*?)\/>/g, (_,part,attrs) => {
+    const slot = part === "o-key" && keySlot(attrs.match(/data-key="([^"]+)"/)[1], attrs.includes('data-long="1"'));
+    const accent = slot ? "o-k" + slot : "";
+    const props = {...rules["octo path"], ...rules[part], ...rules[accent]};
+    const paint = Object.entries(props).map(([k,val]) => ' ' + k + '="' + val + '"').join("");
+    return '<path class="' + part + (slot ? " " + accent : "") + '"' + attrs + paint + '/>';
+  });
+  return '<?xml version="1.0" encoding="UTF-8"?>\n' + svg;
 }
 const OCTO_CSS = document.querySelector("style").textContent.split("/* the octopus */")[1];
 
@@ -272,21 +352,33 @@ document.addEventListener("change", (e) => {
 });
 document.addEventListener("click", (e) => {
   const el = e.target;
+  if (el.id === "detail" || el.id === "full") { closeUp = el.id === "detail"; render(); return; }
   const row = el.closest(".row"); if (row && !el.matches("input,select,label")) select(row.dataset.part);
-  if (row && el.matches("input[type=color]")) select(row.dataset.part);
+  if (row && el.matches("input")) select(row.dataset.part);
   if (el.dataset.swatch) { set(selected, el.dataset.swatch); }
   if (el.dataset.edit) { editing = el.dataset.edit; drawControls(); render(); }
   if (el.dataset.preset) { const keepPattern = S.keys; S = merge(PRESETS[el.dataset.preset]); if (!PRESETS[el.dataset.preset].keys) S.keys = keepPattern; save(); drawControls(); render(); note("Started from " + el.dataset.preset + "."); }
   if (el.dataset.pattern) {
-    if (el.dataset.pattern === "paint" && S.keys.pattern !== "paint") { const svg = document.querySelector(".stage .big svg"); S.keys.paint = slots(svg); }
+    if (el.dataset.pattern === "paint" && S.keys.pattern !== "paint") { const svg = document.querySelector('.small [data-pose="basis"] svg'); S.keys.paint = slots(svg); }
     S.keys.pattern = el.dataset.pattern; save(); drawControls(); render();
   }
-  const small = el.closest(".small > div"); if (small) { pose = small.dataset.pose; render(); return; }
+  const small = el.closest(".small > button");
+  if (small) {
+    pose = small.dataset.pose;
+    editing = small.closest(".stage").dataset.theme;
+    drawControls(); render(); return;
+  }
   const stage = el.closest(".stage");
   if (stage && el.closest("svg")) {
-    if (stage.dataset.theme !== editing) { editing = stage.dataset.theme; drawControls(); }
+    if (stage.dataset.theme !== editing) { editing = stage.dataset.theme; drawControls(); render(); }
     const shape = el.closest("path");
-    if (!shape) return;
+    if (!shape) { select("page", true); return; }
+    const point = new DOMPoint(e.clientX, e.clientY).matrixTransform(shape.getScreenCTM().inverse());
+    if (shape.isPointInStroke?.(point) && getComputedStyle(shape).stroke !== "none") {
+      const part = shape.classList[0];
+      if (["o-key","o-face"].includes(part) && S.keys.pattern !== "paint") return select("keyEdge", true);
+      if (["o-body","o-sucker","o-band","o-cup","o-badge"].includes(part)) return select("line", true);
+    }
     if (S.keys.pattern === "paint" && shape.classList.contains("o-key")) {
       const id = shape.dataset.key; S.keys.paint[id] = ((S.keys.paint[id] || 0) + 1) % 5; save(); render(); select(S.keys.paint[id] ? "k" + S.keys.paint[id] : "key", true); return;
     }
@@ -305,7 +397,8 @@ drawControls(); render(); save(false);
 if (location.protocol !== "file:") fetch("settings.json").then((r) => (r.ok ? r.json() : null)).then((j) => {
   if (!j || !j.light) return;
   const fresh = !location.hash && !localStorage.getItem(KEY + ":touched");
-  DEFAULTS = merge(j); if (fresh) { S = clone(DEFAULTS); drawControls(); render(); }
+  DEFAULTS = merge(j); PRESETS["Site colours"] = DEFAULTS;
+  if (fresh) { S = clone(DEFAULTS); drawControls(); render(); save(false); }
 }).catch(() => {});
 </script>
 </body>

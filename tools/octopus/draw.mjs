@@ -1,0 +1,139 @@
+// The same contours serve all five marks. Coordinates are in the typing pose's
+// viewBox. Back arms go under the keyboard, fingertips over it, with no masks
+// or document-wide IDs (several marks can share a page).
+import {readFileSync, writeFileSync, mkdirSync} from 'node:fs';
+import {fileURLToPath} from 'node:url';
+
+const css = readFileSync(new URL('octo.css', import.meta.url), 'utf8').trim();
+const out = process.argv[2] || fileURLToPath(new URL('../../content/assets/octopus/', import.meta.url));
+mkdirSync(out, {recursive:true});
+
+const group = (name, ...parts) => '<g data-layer="' + name + '">' + parts.join('') + '</g>';
+function path(part, d, attrs='') {
+  return '<path class="o-' + part + '"' + attrs + ' d="' + d + '"/>';
+}
+function oval(part, x, y, rx, ry, angle=0) {
+  const turn = angle ? ' transform="rotate(' + [angle,x,y].join(' ') + ')"' : '';
+  const arc = 'a' + rx + ' ' + ry + ' 0 1 0 ';
+  return path(part, 'M' + (x-rx) + ' ' + y + arc + (rx*2) + ' 0' + arc + (-rx*2) + ' 0Z', turn);
+}
+const spots = (...points) => points.map(p => oval('sucker', ...p)).join('');
+
+// Each cap and its base use the same rounded, sheared rectangle. The base
+// extends down behind the cap. Even with outlines off there is no seam.
+function keyboard() {
+  const rows = [
+    // back edge, depth, width, distance between keys, height of the visible side
+    [562,38,55,64,13], [607,44,58,71,14], [658,51,62,78,18]
+  ];
+  return group('keyboard', ...rows.map(([y,h,width,pitch,side], r) => {
+    const keys = [];
+    for (let i=0; i<11; i++) {
+      const long = r===0 && i===4;
+      if (r===0 && (i===5 || i===6)) continue;
+      const col = r===0 && i>6 ? i-2 : i;
+      const w = long ? width+2*pitch : width;
+      const x = Math.round(484 + (i-5)*pitch - w/2 + (long ? pitch : 0));
+      const dx = (long ? 0 : i-5)*(3+r);
+      const a = x+dx, b = a+w, bottom = y+h, edge = bottom+side;
+      const slant = Math.round(dx*6/h);
+      const cap = `M${x+6} ${y} H${x+w-6} Q${x+w} ${y} ${x+w+slant} ${y+6}
+        L${b-slant} ${bottom-6} Q${b} ${bottom} ${b-6} ${bottom}
+        H${a+6} Q${a} ${bottom} ${a-slant} ${bottom-6}
+        L${x+slant} ${y+6} Q${x} ${y} ${x+6} ${y}Z`.replace(/\s+/g,' ');
+      // Only the inward-facing side is visible in perspective.
+      const right = dx < 0
+        ? `L${x+w-1} ${y+5} V${y+side-2} Q${x+w-1} ${y+side} ${x+w-1+slant} ${y+side+6} L${b-slant} ${edge-6} Q${b} ${edge} ${b-6} ${edge}`
+        : `L${b-1} ${bottom-4} V${edge-5} q0 5 -5 5`;
+      const left = dx > 0
+        ? `Q${a} ${edge} ${a-slant} ${edge-6} L${x+1+slant} ${y+side+6} Q${x+1} ${y+side} ${x+1} ${y+side-2} V${y+5}`
+        : `q-5 0 -5 -5 V${bottom-4}`;
+      const base = `M${x+6} ${y+4} H${x+w-6} ${right} H${a+6} ${left}Z`;
+      const id = r+'-'+col;
+      keys.push(group('key-'+id, path('face',base),
+        path('key',cap,' data-key="'+id+'"'+(long ? ' data-long="1"' : ''))));
+    }
+    return group('row-'+r, ...keys);
+  }));
+}
+
+const headphones = group('headphones',
+  path('band','M237 172C220 -216 775 -227 760 170L750 169C716 -168 277 -166 247 172Z'),
+  path('cup','M362 92C326 58 287 79 267 122C223 122 222 215 267 215C289 263 325 274 366 251Z'),
+  path('cup','M631 93C667 58 707 79 725 122C769 122 770 215 725 215C705 260 667 276 630 250Z'));
+
+const badge = group('badge',
+  path('badge','M530 359H621L630 389H521Z'),
+  path('badge','M533 465Q541 379 573 314Q615 381 622 446L589 411Z'));
+
+const wave = group('raised-arm',
+  path('body','M675 477C692 359 796 171 819 88C851 -37 798 -122 685 -120C557 -118 591 13 526 10C500 9 496 -24 519 -27C548 -28 538 -45 570 -94C604 -144 653 -157 697 -154C849 -153 898 -28 854 140C822 263 757 400 733 572L667 575Z'),
+  spots([813,177,8,17,20],[794,231,8,18,22],[788,286,9,17,19],[753,318,9,17,20],
+    [768,360,9,17,17],[734,385,9,17,18],[744,425,9,17,21],[710,457,9,17,10],[725,503,9,17,11]));
+
+const crown = 'C340 94 385 11 495 11C605 11 654 104 666 258';
+// Split the returning arms at the folds. Their un-stroked closing edges
+// overlap the mantle, leaving the gaps between curls open to the page.
+const leftFold = 'M182 563C151 431 122 292 159 252';
+const outline = 'M212 268Q213.4 286 213 300'+
+  'C207 428 215 551 251 554C273 558 279 512 291 454C306 386 316 311 321 258'+
+  crown+'C678 445 685 550 717 547C775 544 789 300 865 329';
+const rightFold = 'M841 368C840 419 830 465 783 563';
+const mantle = group('mantle',
+  path('skin',leftFold+'L173 225L196 229L'+outline.slice(1)+'L'+rightFold.slice(1)+'Z'),
+  path('line',leftFold+outline+rightFold),
+  spots([171,280,9,19,-9],[185,338,11,18,17],[168,386,10,17,-12],
+    [189,429,9,16,19],[188,483,9,18,-18],[205,535,11,18,-15],
+    [815,399,9,16,21],[812,443,9,16,19],[789,477,9,15,21],[774,530,9,16,21],[747,562,10,16,21]));
+const leftCurl = group('left-curl',
+  path('body','M54 705C15 682 -1 619 19 577C39 538 91 550 105 631Q109 657 99 669L87 675C78 646 78 608 59 608C34 608 50 662 76 669Z'),
+  spots([40,594,8,15,28],[31,641,7,14,-23]));
+const rightCurl = group('right-curl',
+  path('body','M858 623C932 585 969 666 940 680C922 688 890 649 882 690Q878 707 869 693C854 668 859 657 889 658Q914 653 895 641Z'));
+
+const leftArm = group('left-arm',
+  path('body','M212 268C203 148 96 190 87 330C78 447 124 526 149 610C156 644 178 645 173 610C161 519 105 403 132 309Q141 274 159 252'));
+const rightArm = group('right-arm',
+  path('body','M837 366C882 419 814 542 762 617Q737 658 777 634C906 541 921 357 870 331Q857 324 845 328'));
+
+const frontLeft = group('inner-left',
+  path('body','M364 565C350 548 324 468 366 437C393 416 434 439 442 485C451 542 463 547 480 565L418 568C405 534 412 468 389 476C368 483 385 537 396 565'),
+  spots([421,473,8,18,-32],[432,532,9,17,-27]));
+const frontRight = group('inner-right',
+  path('body','M506 564C535 504 572 460 605 465'),
+  path('line','M582 540Q574 549 565 565'),
+  spots([563,516,8,17,32],[545,555,8,15,27]));
+const finger = group('inner-right-tip',
+  path('body','M605 465C656 473 654 594 614 630C596 644 597 624 606 603C625 560 604 515 582 540'));
+
+function glasses(startled) {
+  return group('glasses',
+    oval('lens',372,166,102,102), oval('lens',598,169,102,102),
+    path('line','M323 255Q338 132 380 64M615 68Q657 125 665 247'),
+    path('glint','M298 138A78 78 0 0 1 339 95M524 141A78 78 0 0 1 565 98'),
+    path('frame','M473 152Q485 143 497 152'),
+    oval('frame',372,166,102,102),oval('frame',598,169,102,102),
+    group('eyes',oval('eye',437,165,19,19),oval('eye',529,165,19,19)),
+    group('brows',path('brow',startled
+      ? 'M380 -16Q402 -32 435 -43Q440 -45 443 -39L455 -14Q457 -9 451 -7Q423 1 397 18Q392 21 389 15L377 -9Q375 -13 380 -16Z'
+      : 'M386 126Q414 114 445 96Q451 93 454 98L469 124Q472 129 465 133Q439 148 403 161Q396 164 393 158L383 135Q380 129 386 126Z'),
+      path('brow',startled
+      ? 'M529 -46Q530 -52 537 -51Q568 -48 602 -32Q608 -29 606 -23L597 7Q595 14 589 11Q555 -4 524 -9Q517 -10 519 -17Z'
+      : 'M543 38Q546 27 557 29Q582 29 614 47Q624 52 621 63L614 85Q611 95 600 90Q573 77 545 74Q534 73 537 61Z')));
+}
+const poses = {
+  basis:['0 0 960 736','An octopus in round glasses, one eyebrow raised, typing on a keyboard'],
+  surprise:['0 -135 960 871','The octopus in headphones, both eyebrows shot up in surprise'],
+  thinking:['0 -135 960 871','The octopus in headphones, one eyebrow raised, thinking'],
+  wave:['0 -165 960 901','The octopus waving one tentacle, a badge on its chest'],
+  head:['260 0 450 280','An octopus head in round glasses']
+};
+for (const [name,[box,label]] of Object.entries(poses)) {
+  const face = glasses(name==='surprise');
+  const body = name==='head' ? group('head',path('body','M321 258'+crown+'L670 293H317Z'),face)
+    : [name==='wave' ? wave : '', ['thinking','surprise'].includes(name) ? headphones : '',
+       mantle,leftCurl,rightCurl,name==='wave' ? badge : '',frontLeft,frontRight,keyboard(),leftArm,rightArm,finger,face].join('');
+  const svg = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="'+box+'" class="octo octo-'+name+
+    '" role="img" aria-label="'+label+'"><style>'+css+'</style>'+body+'</svg>';
+  writeFileSync(out+'/'+name+'.svg',svg);
+}

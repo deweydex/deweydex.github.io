@@ -374,7 +374,7 @@ if('IntersectionObserver' in window){
 }
 """
 
-# The octopus. Its drawings are SVGs in content/assets/octopus (tools/octopus/run.sh traces them), every
+# The octopus. Its drawings are SVGs in content/assets/octopus (tools/octopus/run.sh generates them), every
 # part a path with a class that a stylesheet colours, and every key of its keyboard a path of its own.
 # settings.json beside them holds the colours the site gives it, in light and dark, and the pattern of
 # its keyboard, as the colour builder at assets/octopus/ writes them with "Copy settings".
