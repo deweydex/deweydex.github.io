@@ -6,10 +6,10 @@ order: 30
 ---
 ## GitHub Pages Portfolio - Development Process Reflection
 
-**Student Name:** [Your Name]  
-**Date:** [Today’s Date]  
-**GitHub Pages URL:** [[yourusername.github.io](http://yourusername.github.io)]  
-**GitHub Repository URL:** [[github.com/yourusername/yourusername.github.io](http://github.com/yourusername/yourusername.github.io)]
+**Student Name:** \[Your Name]  
+**Date:** \[Today’s Date]  
+**GitHub Pages URL:** \[[yourusername.github.io](http://yourusername.github.io)]  
+**GitHub Repository URL:** \[[github.com/yourusername/yourusername.github.io](http://github.com/yourusername/yourusername.github.io)]
 
 ---
 
@@ -17,13 +17,13 @@ order: 30
 
 **How did you decide what to include on your site?**
 
-[Write your response here. Consider:
+\[Write your response here. Consider:
 
 - What goals did you set for your site?
 - What did you want visitors to know about you?
 - How did you decide on the structure and content?]
 
-**Word count:** [Count]
+**Word count:** \[Count]
 
 ---
 
@@ -31,13 +31,13 @@ order: 30
 
 **What challenges did you face while building your site?**
 
-[Write your response here. Consider:
+\[Write your response here. Consider:
 
 - What technical problems did you encounter?
 - How did you solve them?
 - What resources did you use (documentation, tutorials, help from others)?]
 
-**Word count:** [Count]
+**Word count:** \[Count]
 
 ---
 
@@ -45,14 +45,14 @@ order: 30
 
 **How did you incorporate feedback from others?**
 
-[Write your response here. Consider:
+\[Write your response here. Consider:
 
 - Who gave you feedback?
 - What feedback did you receive?
 - What changes did you make based on feedback?
 - What feedback did you choose not to incorporate, and why?]
 
-**Word count:** [Count]
+**Word count:** \[Count]
 
 ---
 
@@ -60,20 +60,20 @@ order: 30
 
 **What did you learn about yourself professionally through this process?**
 
-[Write your response here. Consider:
+\[Write your response here. Consider:
 
 - What strengths did you discover?
 - What areas do you want to develop further?
 - How does this portfolio represent you professionally?
 - What would you do differently next time?]
 
-**Word count:** [Count]
+**Word count:** \[Count]
 
 ---
 
 ### Total Word Count
 
-**Total:** [Add up all sections]  
+**Total:** \[Add up all sections]  
 **Target:** 400-500 words
 
 ---
@@ -82,7 +82,7 @@ order: 30
 
 **Website Requirements:**
 
-- [ ] My GitHub Pages site is live at [yourusername].github.io
+- [ ] My GitHub Pages site is live at \[yourusername].github.io
 - [ ] My site has a professional homepage introducing myself
 - [ ] My site includes a link to download my CV as PDF
 - [ ] My site has a “What I Am Working On” section with current projects
@@ -108,6 +108,6 @@ order: 30
 
 **Submission:**
 
-- [ ] I am submitting this reflection as PDF: LastName_FirstName_GitHubReflection.pdf
+- [ ] I am submitting this reflection as PDF: LastName\_FirstName\_GitHubReflection.pdf
 - [ ] I have included my site URL and repository URL in the submission
 - [ ] I am ready to submit on Moodle by the deadline

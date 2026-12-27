@@ -10,7 +10,7 @@ order: 42
 
 **Type:** Skills Demonstration (15%) + Collection of Work (15%) = **30% of final grade**
 
-**Submission Deadline:** [To be announced]
+**Submission Deadline:** \[To be announced]
 
 ---
 
@@ -55,7 +55,7 @@ Required Content:
 
 ### Development Process Page
 
-Create a page on your site called “Development Process” (or “About This Site” or similar) that addresses the following questions. **Total length: ~400 words.**
+Create a page on your site called “Development Process” (or “About This Site” or similar) that addresses the following questions. **Total length: \~400 words.**
 
 Use the worksheet provided separately to draft your responses, then add this as a page to your site.
 

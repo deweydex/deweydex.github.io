@@ -18,7 +18,7 @@ Now that you have raw material from your brainstorming, this outline will help y
 
 #### What tone do you want to strike?
 
-Reflective · Curious · Honest · Warm · Playful · Serious · Exploratory · Direct · _____________
+Reflective · Curious · Honest · Warm · Playful · Serious · Exploratory · Direct · \_\_\_\_\_\_\_\_\_\_\_\_\_
 
 #### What will you include?
 
@@ -54,7 +54,7 @@ From your brainstorming, select what feels most important for this statement:
 
 #### What tone do you want to strike?
 
-Approachable · Professional · Friendly · Confident · Inviting · Conversational · Clear · _____________
+Approachable · Professional · Friendly · Confident · Inviting · Conversational · Clear · \_\_\_\_\_\_\_\_\_\_\_\_\_
 
 #### What will you include?
 

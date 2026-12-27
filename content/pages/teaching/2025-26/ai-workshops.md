@@ -4,4 +4,3 @@ title: AI Workshops for Teachers
 up: teaching/2025-26
 order: 50
 ---
-

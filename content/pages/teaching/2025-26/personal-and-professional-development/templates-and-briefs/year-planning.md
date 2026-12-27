@@ -7,7 +7,7 @@ order: 38
 ## Assessment Brief 3: Rest of Year Planning and Strategy
 
 **Weight:** 25% of final grade  
-**Submission Deadline:** [To be announced]
+**Submission Deadline:** \[To be announced]
 
 ---
 
@@ -65,7 +65,7 @@ Copy of Table 42
 - [ ] Part 6: Contingency plans for potential problems
 - [ ] Document is 3-4 pages
 - [ ] Document is proofread
-- [ ] Saved as PDF: LastName_FirstName_YearPlan.pdf
+- [ ] Saved as PDF: LastName\_FirstName\_YearPlan.pdf
 
 #### Presentation Requirements
 
@@ -77,7 +77,7 @@ Copy of Table 42
 - [ ] Explains one key change I am making
 - [ ] Audio is clear and understandable
 - [ ] Visuals are clear (if using slides)
-- [ ] Saved with filename: LastName_FirstName_Presentation.[mp4/pptx]
+- [ ] Saved with filename: LastName\_FirstName\_Presentation.\[mp4/pptx]
 
 #### Final Submission
 

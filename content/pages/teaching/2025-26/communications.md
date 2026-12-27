@@ -5,7 +5,7 @@ summary: Module for Advanced Ceramics and Design Techniques Level 6
 up: teaching/2025-26
 order: 45
 ---
-## Please Have a look at our Moodle Page for our Up to Date Briefs and for feedback on your assessments! :) 
+## Please Have a look at our Moodle Page for our Up to Date Briefs and for feedback on your assessments! :)
 
 ## March 9
 
@@ -27,7 +27,7 @@ Today we reviewed our plans for the website and introduced Solo(ist) as an optio
 
 ## February 23
 
-Rest of Jan and Feb was working on the previous work (and two weeks of work experience, followed by the midterm break). 
+Rest of Jan and Feb was working on the previous work (and two weeks of work experience, followed by the midterm break).
 
 Here is the updated **website brief** as promised:
 
@@ -67,19 +67,19 @@ Artist Statement Draft
 
 Learning markdown:
 
-This is markdown! [https://www.markdownguide.org](https://www.markdownguide.org)
+This is markdown! <https://www.markdownguide.org>
 
-You can learn it here! [https://www.markdowntutorial.com](https://www.markdowntutorial.com)
+You can learn it here! <https://www.markdowntutorial.com>
 
-This is a slightly better markdown editor that I recommend: [https://stackedit.io/app#](https://stackedit.io/app#)
+This is a slightly better markdown editor that I recommend: <https://stackedit.io/app#>
 
-(in class we used [https://markdownonline.org](https://markdownonline.org) )
+(in class we used <https://markdownonline.org> )
 
 The idea is to work on our artist statements (sample-brief down below in September) and by the end of December have a draft ready to discuss in January.
 
 ## November 17 & 24
 
-Today we will be working on our grant research projects with the aim to be finished in the second week of December (**Tentative Due Date:** December 14th depending on when folks finish). 
+Today we will be working on our grant research projects with the aim to be finished in the second week of December (**Tentative Due Date:** December 14th depending on when folks finish).
 
 We also introduced [Carrd.co](https://carrd.co) where we will eventually be doing our web pages and artist statements (there are other tools if folks prefer to use something else, happy to recommend other avenues).
 
@@ -88,7 +88,7 @@ For our Artist Statements we will split our focus two ways:
 1. An Artist Statement for the exhibition in February (for printing and putting on a wall/table near your pieces)
 2. An Artist statement for your web-page
 
-The goal would be to have a draft done by the 14th, but we will make this a timed exercise (30 mins + 15 mins edits) just so we have something we can use. 
+The goal would be to have a draft done by the 14th, but we will make this a timed exercise (30 mins + 15 mins edits) just so we have something we can use.
 
 ## November 3 & 10
 
@@ -100,7 +100,7 @@ Today we will be working on the Grants and Residences  Research Activity with an
 
 ## October 6 & 13
 
-Today we will be investigating some funding, learning and travel opportunities associated with your practice. If you are not sure if you want to do these, that’s okay, learning about what is out there and figuring out what you are not interested in can be just as important as finding your thing... and who knows, you might just find something you didn’t expect! (Several artists I know have talked about residencies or grants as being what made them decide to go full time, or to change their practice to being alongside a more traditional 9-5, everyone is different, the key for us here is finding out what is out there and maybe changing our idea about what is possible or realistic.) 
+Today we will be investigating some funding, learning and travel opportunities associated with your practice. If you are not sure if you want to do these, that’s okay, learning about what is out there and figuring out what you are not interested in can be just as important as finding your thing... and who knows, you might just find something you didn’t expect! (Several artists I know have talked about residencies or grants as being what made them decide to go full time, or to change their practice to being alongside a more traditional 9-5, everyone is different, the key for us here is finding out what is out there and maybe changing our idea about what is possible or realistic.)
 
 [Grants & Residencies Research Activity](teaching/2025-26/communications/grants-and-residencies/)
 
@@ -121,11 +121,11 @@ Today we will be investigating some funding, learning and travel opportunities a
 - Introductory Task
 - Communicating about Art and Process (A Youtube Example)
 
-### Introductory Task (1h): 
+### Introductory Task (1h):
 
 On a new word doc, let’s think through a few things involving communication with clients based on the following scenario:
 
-> A new local restaurant who you have never worked with before would like to commission your work (paintings, tableware, statue, mosaics, other endeavour relevant to your practice). 
+> A new local restaurant who you have never worked with before would like to commission your work (paintings, tableware, statue, mosaics, other endeavour relevant to your practice).
 
 1. What is the scope of the project? What will you be creating for them? If that has not yet been decided, how will you go about determining that?
 2. How will you be billing this person? How will you ascertain pricing and budgeting?
@@ -136,7 +136,7 @@ On a new word doc, let’s think through a few things involving communication wi
 
 ### Looking at an Example Together:
 
-Lets’s use the following prompts to discuss [this YouTube Video](https://www.youtube.com/watch?v=G43vl3RKN5s) together: as we watch through, see if you can address these points individually, not as general feedback or response, but specific to each question. 
+Lets’s use the following prompts to discuss [this YouTube Video](https://www.youtube.com/watch?v=G43vl3RKN5s) together: as we watch through, see if you can address these points individually, not as general feedback or response, but specific to each question.
 
 - What do you notice about the tone of the speaker?
 - What do you notice about the visuals, the focus, the lighting (cinematography)?
@@ -148,7 +148,7 @@ Lets’s use the following prompts to discuss [this YouTube Video](https://www.y
 
 ## September 15
 
-### Welcome to communications! 
+### Welcome to communications!
 
 My name is Josh—together we will embark on an adventure in communications this year!
 
@@ -168,13 +168,13 @@ If you have had communications in the past, you might find that my interpretatio
 
 50% Collection of Work: in and outside of class with 1:1 feedback
 
-### Next, let’s do something a bit quiet and relaxed on this Monday Morning: 
+### Next, let’s do something a bit quiet and relaxed on this Monday Morning:
 
 Please fill out the following form. Note, the more you type, the better I can understand your situation and tailor assignments and feedback to your specific background, circumstances and goals.
 
-### Introductory Task: 
+### Introductory Task:
 
-On a new word doc, please draft the following  scenario and then an email that outlines an initial communication with a client that has expressed interest in working with you on a creative project: 
+On a new word doc, please draft the following  scenario and then an email that outlines an initial communication with a client that has expressed interest in working with you on a creative project:
 
 1. What project are you working on with this person (can be real, or invented)
 2. How will you be billing this person?

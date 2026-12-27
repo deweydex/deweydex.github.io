@@ -72,8 +72,6 @@ This is a substantial project worth 70% of your module grade. The scope should r
 
 That said, a well-executed simple design is preferable to an overly ambitious design with technical problems. Focus on creating something that works reliably and demonstrates your skills clearly.
 
-### 
-
 ### Demonstration of Learning
 
 This project should show growth from your Assignment 1 portfolio. The technical requirements are more demanding (five pages vs three, Flexbox and Grid required, responsive design emphasized). Your planning should be more thorough. Your design should show greater sophistication.
@@ -134,8 +132,6 @@ This project runs for approximately three months. Divide the work into manageabl
 Adjust this timeline based on your individual circumstances, but avoid leaving everything until the final weeks.
 
 ---
-
-## 
 
 ---
 

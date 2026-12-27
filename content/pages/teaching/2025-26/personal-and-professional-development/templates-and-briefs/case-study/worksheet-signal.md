@@ -6,8 +6,8 @@ order: 35
 ---
 ## Organizational Case Study Worksheet: Signal
 
-**Student Name:** _____________________  
-**Date:** _____________________
+**Student Name:** \_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_  
+**Date:** \_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_
 
 ---
 
@@ -25,8 +25,8 @@ order: 35
 
 Before answering the questions below, explore these resources:
 
-- **Signal website:** [https://signal.org/](https://signal.org/)
-- **Signal blog:** [https://signal.org/blog/](https://signal.org/blog/)
+- **Signal website:** <https://signal.org/>
+- **Signal blog:** <https://signal.org/blog/>
 - **Financial model:** Search “How does Signal make money” or “Signal sustainability”
 - **Privacy approach:** Search “Signal encryption” or “Signal privacy features”
 
@@ -96,7 +96,7 @@ Before submitting, confirm you have:
 - [ ] Cited specific information (features, decisions, challenges)
 - [ ] Proofread for clarity and errors
 - [ ] Included your name and date at the top
-- [ ] Saved as PDF with filename: LastName_FirstName_Signal.pdf
+- [ ] Saved as PDF with filename: LastName\_FirstName\_Signal.pdf
 
 ---
 

@@ -15,17 +15,17 @@ What was easy/difficult/unexpected about our communication? (Eg. found we had to
 
 Any other reflections, areas you would like to improve or areas that you think went well.
 
-## Skills Demo 1 
+## Skills Demo 1
 
 ::file{title="Programming Design Principles Skills Demo.ipynb" path="downloads/teaching/2024-25/programming-design-principles/Programming-Design-Principles-Skills-Demo.ipynb"}
 
-## Skills Demo 2 
+## Skills Demo 2
 
 On Moodle or [Link to Colab](https://colab.research.google.com/drive/1iBUbw2NYNO0Bbia-nQDao69S0tF16huu?usp=sharing)
 
 ## Practice Problems for Python:
 
-Some practice problems for your python adventures—solutions will be provided as I make them, if there are any errors or issues please let me know! :) 
+Some practice problems for your python adventures—solutions will be provided as I make them, if there are any errors or issues please let me know! :)
 
 ::file{title="practice-problems-1.py" path="downloads/teaching/2024-25/programming-design-principles/practice-problems-1.py"}
 
@@ -45,13 +45,13 @@ Some practice problems for your python adventures—solutions will be provided a
 
 ::file{title="practice-problems-7.py" path="downloads/teaching/2024-25/programming-design-principles/practice-problems-7.py"}
 
-Khan Academy Class (Optional but Recommended): [https://www.khanacademy.org/join/MAR9BPAP](https://www.khanacademy.org/join/MAR9BPAP)
+Khan Academy Class (Optional but Recommended): <https://www.khanacademy.org/join/MAR9BPAP>
 
-[Our Group Code Experiments:](https://www.khanacademy.org/python-program/map-making-group-coding/4910017609646080)[https://www.khanacademy.org/python-program/map-making-group-coding/4910017609646080](https://www.khanacademy.org/python-program/map-making-group-coding/4910017609646080)
+[Our Group Code Experiments:https://www.khanacademy.org/python-program/map-making-group-coding/4910017609646080](https://www.khanacademy.org/python-program/map-making-group-coding/4910017609646080)
 
-[https://www.khanacademy.org/python-program/slicing/4824728708497408](https://www.khanacademy.org/python-program/slicing/4824728708497408)
+<https://www.khanacademy.org/python-program/slicing/4824728708497408>
 
-[https://www.khanacademy.org/python-program/reverse/6465531776253952](https://www.khanacademy.org/python-program/reverse/6465531776253952)
+<https://www.khanacademy.org/python-program/reverse/6465531776253952>
 
 ## Temporary Project Page for PDP
 
@@ -75,7 +75,7 @@ Hey there, future game developers! 😄 In this informal assignment, you'll be c
 
 **Comments are Help for Present and Future You: Make sure to comment on nearly every line of code. Comments serve as a way to remind yourself of your intentions for each line and to explain your code to others who may read it. This practice is essential for clear and maintainable code.**
 
-**Some things that might be fun to add:** 
+**Some things that might be fun to add:**
 
 - **Incorporate Flavor Text:** If your map is set in a specific place, whether fictional or real, see if you can find opportunities to include descriptive text for different areas of your map. This will enhance the narrative and make the user experience more immersive. Strings will be essential here.
 - **Provide Directions:** While certainly not required, it might be fun to implement a function to give directions from one point to another on the map. This could involve simple cardinal directions (north, south, east, west) or more detailed instructions. How might you implement or depict roads? Can you do so with just text or do you prefer a visual approach? Think about how you might represent these directions: how might they be calculated or shown to the user?

@@ -7,7 +7,7 @@ order: 40
 ## Assessment Brief 4: Professional Materials Package
 
 **Weight:** 20% of final grade  
-**Submission Deadline:** [To be announced]
+**Submission Deadline:** \[To be announced]
 
 ---
 
@@ -71,7 +71,7 @@ Copy of Table 41
 - [ ] Consistent formatting throughout
 - [ ] Professional font (10-12pt)
 - [ ] No spelling or grammar errors
-- [ ] Saved as PDF: LastName_FirstName_CV.pdf
+- [ ] Saved as PDF: LastName\_FirstName\_CV.pdf
 
 #### Cover Letter Requirements
 
@@ -85,7 +85,7 @@ Copy of Table 41
 - [ ] Closing paragraph with next steps
 - [ ] Professional closing and signature
 - [ ] No spelling or grammar errors
-- [ ] Saved as PDF: LastName_FirstName_CoverLetter.pdf
+- [ ] Saved as PDF: LastName\_FirstName\_CoverLetter.pdf
 
 #### LinkedIn Profile Requirements
 
@@ -97,7 +97,7 @@ Copy of Table 41
 - [ ] Education section visible
 - [ ] Profile is consistent with CV
 - [ ] Screenshot is clear and readable
-- [ ] Saved as PDF: LastName_FirstName_LinkedIn.pdf
+- [ ] Saved as PDF: LastName\_FirstName\_LinkedIn.pdf
 
 #### Job Posting Requirements
 
@@ -106,7 +106,7 @@ Copy of Table 41
 - [ ] Shows organization name
 - [ ] Shows job description and requirements
 - [ ] Position is relevant to your field
-- [ ] Saved as PDF: LastName_FirstName_JobPosting.pdf
+- [ ] Saved as PDF: LastName\_FirstName\_JobPosting.pdf
 
 #### Package Requirements
 

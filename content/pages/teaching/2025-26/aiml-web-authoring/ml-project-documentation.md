@@ -12,7 +12,7 @@ order: 21
 **Module:** Web Authoring 5N1910  
 **Teacher:** Joshua Aaron  
 **Weight:** 70%  
-**Due:** Final Feedback: March 23  Final Submission: April 29 
+**Due:** Final Feedback: March 23  Final Submission: April 29
 
 ---
 
@@ -32,7 +32,7 @@ Five documentation pages explaining your machine learning programming projects, 
 2. Language Detector (language.html)
 3. Markov Chain Text Generator (markov.html)
 4. Digit Analyzer (digits.html)
-5. Portfolio Overview (overview.html) - Table of contents and project summary
+5. Portfolio Overview (overview\.html) - Table of contents and project summary
 
 ---
 
@@ -42,7 +42,7 @@ Submit GitHub repository URL (same repo from Assignment 1) containing:
 
 **Documentation Pages:**
 
-- neuron.html, language.html, markov.html, digits.html, overview.html
+- neuron.html, language.html, markov.html, digits.html, overview\.html
 
 **Shared Resources:**
 
@@ -51,8 +51,8 @@ Submit GitHub repository URL (same repo from Assignment 1) containing:
 
 **Documentation:**
 
-- project_planning.md
-- project_readme.md
+- project\_planning.md
+- project\_readme.md
 - [maintenance.md](http://maintenance.md)
 - [testing.md](http://testing.md)
 
@@ -137,7 +137,7 @@ Each page documents one programming project and should include:
 - Testing and results
 - Reflection on learning
 
-#### Portfolio Overview Page (overview.html)
+#### Portfolio Overview Page (overview\.html)
 
 This page provides a comprehensive table of contents and project summary:
 
@@ -152,7 +152,7 @@ This page provides a comprehensive table of contents and project summary:
 
 ### Documentation Requirements
 
-#### [project_planning.md](teaching/2025-26/aiml-web-authoring/ml-project-documentation/planning-template/) Must Include
+#### [project\_planning.md](teaching/2025-26/aiml-web-authoring/ml-project-documentation/planning-template/) Must Include
 
 **Site Overview:**
 
@@ -184,7 +184,7 @@ This page provides a comprehensive table of contents and project summary:
 - Web standards and W3C validation approach
 - Accessibility considerations
 
-#### [project_readme.md](teaching/2025-26/aiml-web-authoring/ml-project-documentation/readme-template/) Must Include
+#### [project\_readme.md](teaching/2025-26/aiml-web-authoring/ml-project-documentation/readme-template/) Must Include
 
 1. Complete portfolio overview
 2. Description of all five pages

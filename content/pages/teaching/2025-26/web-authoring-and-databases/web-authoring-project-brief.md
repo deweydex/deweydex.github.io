@@ -225,8 +225,6 @@ Your website must demonstrate the following:
 
 ---
 
-### 
-
 ---
 
 ## Assessment Criteria

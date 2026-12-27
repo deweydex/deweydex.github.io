@@ -29,7 +29,7 @@ Please download the following and submit online if you would like to receive any
 
 ::file{title="FOOP Skills Demo 1 Brief Csharp.ipynb" path="downloads/teaching/2024-25/foundations-of-object-oriented-programming/FOOP-Skills-Demo-1-Brief-Csharp.ipynb"}
 
-**INPUT IN A POLYGLOT NOTEBOOK: This will be very helpful for both skills demos!****[https://github.com/dotnet/interactive/blob/main/docs/input-prompts.md](https://github.com/dotnet/interactive/blob/main/docs/input-prompts.md)**
+**INPUT IN A POLYGLOT NOTEBOOK: This will be very helpful for both skills demos!\*\*\*\*<https://github.com/dotnet/interactive/blob/main/docs/input-prompts.md>**
 
 ## Practice Problems
 

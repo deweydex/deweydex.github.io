@@ -6,8 +6,8 @@ order: 33
 ---
 ## Organizational Case Study Worksheet: Mozilla
 
-**Student Name:** _____________________  
-**Date:** _____________________
+**Student Name:** \_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_  
+**Date:** \_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_
 
 ---
 
@@ -25,8 +25,8 @@ order: 33
 
 Before answering the questions below, explore these resources:
 
-- **Mozilla website:** [https://www.mozilla.org/](https://www.mozilla.org/)
-- **Mozilla Manifesto:** [https://www.mozilla.org/en-US/about/manifesto/](https://www.mozilla.org/en-US/about/manifesto/)
+- **Mozilla website:** <https://www.mozilla.org/>
+- **Mozilla Manifesto:** <https://www.mozilla.org/en-US/about/manifesto/>
 - **Recent news:** Search “Mozilla restructuring 2024” or “Mozilla layoffs”
 - **Financial info:** Search “Mozilla revenue Google”
 
@@ -96,7 +96,7 @@ Before submitting, confirm you have:
 - [ ] Cited specific information (budget figures, announcements, decisions)
 - [ ] Proofread for clarity and errors
 - [ ] Included your name and date at the top
-- [ ] Saved as PDF with filename: LastName_FirstName_Mozilla.pdf
+- [ ] Saved as PDF with filename: LastName\_FirstName\_Mozilla.pdf
 
 ---
 

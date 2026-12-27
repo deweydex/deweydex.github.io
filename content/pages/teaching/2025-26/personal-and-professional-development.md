@@ -27,7 +27,7 @@ Let’s look at this sheet together, and see if we can add to it/change it based
 
 ## Week of March 2
 
-How to request an extension :) 
+How to request an extension :)
 
 Types of Extensions:
 
@@ -54,7 +54,7 @@ These can lead to extensions but are different things:
 
 what are reasons you might need an extension that are not covered above:
 
-procrastinating 
+procrastinating
 
 forgot about the thing
 
@@ -70,9 +70,9 @@ could not get given code to run
 
 Hello Professor Aaron,
 
-I am writing concerning the CA2 Multiple Worlds Assignment for your Future of Underwater Basket Weaving class due March 6th [in the future]: Unfortunately, I did allocate the necessary time to complete the CA2 over the past 2 weeks since it was assigned and, now that I have spent time creating a draft and going through some of the material [this needs to be an attachment] I am not convinced that I will be able to finish the assignment (or complete it to the best of my ability) by the due date. However, I have made the following plan in order to get the assignment done by March 10th. I understand that “bad planning” or “misunderstanding the scope of the assignment” does not normally qualify as a reason for an extension, so I will submit whatever I have on the 6th, but I would greatly appreciate the opportunity to send you an improved version on the 10th, would you be willing to give some additional feedback on that second version? (I am not asking you to grade both here, just to help me understand where I made mistakes or could improve.)
+I am writing concerning the CA2 Multiple Worlds Assignment for your Future of Underwater Basket Weaving class due March 6th \[in the future]: Unfortunately, I did allocate the necessary time to complete the CA2 over the past 2 weeks since it was assigned and, now that I have spent time creating a draft and going through some of the material \[this needs to be an attachment] I am not convinced that I will be able to finish the assignment (or complete it to the best of my ability) by the due date. However, I have made the following plan in order to get the assignment done by March 10th. I understand that “bad planning” or “misunderstanding the scope of the assignment” does not normally qualify as a reason for an extension, so I will submit whatever I have on the 6th, but I would greatly appreciate the opportunity to send you an improved version on the 10th, would you be willing to give some additional feedback on that second version? (I am not asking you to grade both here, just to help me understand where I made mistakes or could improve.)
 
-[Plan Goes here]
+\[Plan Goes here]
 
 Feedback, updates and planning
 
@@ -90,7 +90,7 @@ Summarize What we are doing for the rest of the year:
 
 **YEAR PLANNING DUE FRIDAY 13th at 11pm**
 
-My GitHub Page if you would like to have a look at templates and repositories: [https://github.com/deweydex](https://github.com/deweydex)
+My GitHub Page if you would like to have a look at templates and repositories: <https://github.com/deweydex>
 
 Here is where you can find fun templates if you would like:
 
@@ -131,12 +131,12 @@ Off due to exams!
 
 Plan for the semester!
 
-  - January:
-    - Finish Github Pages: [DRAFT Assessment Brief Github Pages](teaching/2025-26/personal-and-professional-development/draft-github-pages-brief/)
-    - Organizational Case Study: [DRAFT Organizational Case Study Brief](teaching/2025-26/personal-and-professional-development/draft-case-study-brief/)
-  - February:
-    - What the heck do you do here anyway? Job Roles and Organizations Piece
-  - March: Capstone and Future Planning, submission of remaining assignments
+- January:
+  - Finish Github Pages: [DRAFT Assessment Brief Github Pages](teaching/2025-26/personal-and-professional-development/draft-github-pages-brief/)
+  - Organizational Case Study: [DRAFT Organizational Case Study Brief](teaching/2025-26/personal-and-professional-development/draft-case-study-brief/)
+- February:
+  - What the heck do you do here anyway? Job Roles and Organizations Piece
+- March: Capstone and Future Planning, submission of remaining assignments
 
 ## Week of Dec 15
 
@@ -158,19 +158,19 @@ Here are some Markdown Resources, go ahead and try out images etc.
 
 #### Markdown Resources
 
-[https://www.markdownguide.org](https://www.markdownguide.org)
+<https://www.markdownguide.org>
 
 Github markdown Guide:
 
-[https://docs.github.com/en/get-started/writing-on-github/getting-started-with-writing-and-formatting-on-github/basic-writing-and-formatting-syntax](https://docs.github.com/en/get-started/writing-on-github/getting-started-with-writing-and-formatting-on-github/basic-writing-and-formatting-syntax)
+<https://docs.github.com/en/get-started/writing-on-github/getting-started-with-writing-and-formatting-on-github/basic-writing-and-formatting-syntax>
 
 Very slow Markdown Tutorial:
 
-[https://www.markdowntutorial.com](https://www.markdowntutorial.com)
+<https://www.markdowntutorial.com>
 
 #### Online Markdown Editor
 
-[http://stackedit.io/](http://stackedit.io/) (though you can just edit directly on GitHub)
+<http://stackedit.io/> (though you can just edit directly on GitHub)
 
 ### Some Key Content:
 
@@ -189,7 +189,7 @@ Can you make an image show up on your about me page?
 
 Today we did a quick vibe check about where we are headed, meaning a look at what we want to do in the coming weeks/months:
 
-**Things that I mentioned:** 
+**Things that I mentioned:**
 
 1. Create a professional profile on GitHub Pages:
    1. Static Site:[Check out these templates!](https://deweydex.github.io/WADB_Tutorials/#templates)
@@ -222,10 +222,10 @@ Instead we ended up doing the above! Sorry for the lack of updates until late No
 
 ## Week of Oct. 13 and 20
 
-### How LLM-Based AI Tools Work - 
+### How LLM-Based AI Tools Work -
 
 - We will have a look at [this video](https://www.youtube.com/watch?v=LPZh9BOjkQs&vl=en) together.
-- Reflections: Is this how you expected LLM’s to work? What is missing from the video that you would like to understand better? What did you think would play a role that didn’t what played a role that you didn’t expect? 
+- Reflections: Is this how you expected LLM’s to work? What is missing from the video that you would like to understand better? What did you think would play a role that didn’t what played a role that you didn’t expect?
 - These videos are part of a series, if you are interested, play on! There are also a variety of resources on this topic to be found on the following channels which I recommend:
   - Welch Labs
   - Primer
@@ -234,7 +234,7 @@ Instead we ended up doing the above! Sorry for the lack of updates until late No
 
 ## Week of Oct. 6
 
-### Using LLM-Based AI Tools 
+### Using LLM-Based AI Tools
 
 - Open a Word, Onenote, or Loop file and Give it the title “YOUR NAME AI Exploration”
 - See if you can find official prompt guides from the makers of the following models, each should be opened in a different tab.
@@ -253,7 +253,7 @@ Instead we ended up doing the above! Sorry for the lack of updates until late No
 - CV Investigations: what did you learn? What was unexpected? What resources did you settle on?
 - How would you assess your CV now?
 
-### Creating a Developer Profile 
+### Creating a Developer Profile
 
 There are three tools we will look at:
 
@@ -265,7 +265,7 @@ We will be looking at the following jupyter notebook today:
 
 ::file{title="Week1_DeveloperProfile.ipynb" path="downloads/teaching/2025-26/personal-and-professional-development/Week1_DeveloperProfile.ipynb"}
 
-You can also find it on colab here 
+You can also find it on colab here
 
 ### Planning for the next few weeks:
 
@@ -301,7 +301,7 @@ In a document let’s do the following, please be prepared to submit this to me 
 
 ## Week of Sept 15
 
-### Welcome to PPD 
+### Welcome to PPD
 
 My name is Josh—together we will embark on an adventure in learning a bit more about ourselves, understanding our goals and how to achieve them.
 
@@ -321,7 +321,7 @@ If you have had a Personal and Professional development class in the past, you m
 
 50% Portfolio/Collection of Work: in and outside of class with 1:1 feedback
 
-### Next, let’s do something a bit quiet and relaxed on this Tuesday: 
+### Next, let’s do something a bit quiet and relaxed on this Tuesday:
 
 Please fill out the following form. Note, the more you type, the better I can understand your situation and tailor assignments and feedback to your specific background, circumstances and goals.
 

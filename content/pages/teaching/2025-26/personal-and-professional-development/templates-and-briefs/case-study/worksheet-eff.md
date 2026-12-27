@@ -6,8 +6,8 @@ order: 36
 ---
 ## Organizational Case Study Worksheet: Electronic Frontier Foundation (EFF)
 
-**Student Name:** _____________________  
-**Date:** _____________________
+**Student Name:** \_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_  
+**Date:** \_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_
 
 ---
 
@@ -25,8 +25,8 @@ order: 36
 
 Before answering the questions below, explore these resources:
 
-- **EFF website:** [https://www.eff.org/](https://www.eff.org/)
-- **Issues:** [https://www.eff.org/issues](https://www.eff.org/issues)
+- **EFF website:** <https://www.eff.org/>
+- **Issues:** <https://www.eff.org/issues>
 - **Recent cases:** Browse current EFF litigation or campaigns
 - **Annual report:** Search “EFF annual report”
 
@@ -96,7 +96,7 @@ Before submitting, confirm you have:
 - [ ] Cited specific campaigns, cases, or policy work
 - [ ] Proofread for clarity and errors
 - [ ] Included your name and date at the top
-- [ ] Saved as PDF with filename: LastName_FirstName_EFF.pdf
+- [ ] Saved as PDF with filename: LastName\_FirstName\_EFF.pdf
 
 ---
 

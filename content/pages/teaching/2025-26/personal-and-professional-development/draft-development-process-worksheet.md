@@ -12,7 +12,7 @@ order: 43
 
 ---
 
-### Section A: Planning & Approach (~150 words)
+### Section A: Planning & Approach (\~150 words)
 
 **1. What were your initial goals for this site?**
 
@@ -30,7 +30,7 @@ I chose not to include… because…
 
 ---
 
-### Section B: Feedback & Iteration (~100 words)
+### Section B: Feedback & Iteration (\~100 words)
 
 **4. What feedback did you receive (from instructor, peers, or yourself)?**
 
@@ -42,7 +42,7 @@ Based on this feedback, I changed…
 
 ---
 
-### Section C: Reflection & Growth (~150 words)
+### Section C: Reflection & Growth (\~150 words)
 
 **6. How does this site support your career goals?**
 

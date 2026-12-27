@@ -53,18 +53,25 @@ class GameMap:
 #### Key OOP Concepts in GameMap
 
 1. **Class Definition**:
-  - We define a blueprint for creating map objects
-  - Each map will have the same structure but can have different images and dimensions
+
+- We define a blueprint for creating map objects
+- Each map will have the same structure but can have different images and dimensions
+
 1. **Constructor Method (**`**__init__**`**)**:
-  - This special method is called when a new `GameMap` object is created
-  - It initializes the object’s attributes with the provided values
-  - The `self` parameter refers to the specific instance being created
+
+- This special method is called when a new `GameMap` object is created
+- It initializes the object’s attributes with the provided values
+- The `self` parameter refers to the specific instance being created
+
 1. **Instance Attributes**:
-  - `self.width`, `self.height`, and `self.image_path` are unique to each GameMap instance
-  - These represent the object’s state (data)
+
+- `self.width`, `self.height`, and `self.image_path` are unique to each GameMap instance
+- These represent the object’s state (data)
+
 1. **Instance Methods**:
-  - Functions like `load_image()` and `is_valid_position()` define the object’s behavior
-  - They operate on the object’s data through the `self` parameter
+
+- Functions like `load_image()` and `is_valid_position()` define the object’s behavior
+- They operate on the object’s data through the `self` parameter
 
 ### The Marker Class
 
@@ -97,15 +104,20 @@ class Marker:
 #### Key OOP Concepts in Marker
 
 1. **Encapsulation**:
-  - The marker’s position (`x` and `y`) and other properties are bundled together
-  - Methods like `move()` operate on this encapsulated data
-  - The class provides a clean interface for interacting with the marker
+
+- The marker’s position (`x` and `y`) and other properties are bundled together
+- Methods like `move()` operate on this encapsulated data
+- The class provides a clean interface for interacting with the marker
+
 1. **Behavior and Data Together**:
-  - The `move()` method demonstrates how an object combines behavior with data
-  - It checks if a move is valid and updates the position if it is
+
+- The `move()` method demonstrates how an object combines behavior with data
+- It checks if a move is valid and updates the position if it is
+
 1. **Object Collaboration**:
-  - The `move()` method takes a `game_map` parameter, showing how objects can work together
-  - The marker asks the map if a position is valid before moving
+
+- The `move()` method takes a `game_map` parameter, showing how objects can work together
+- The marker asks the map if a position is valid before moving
 
 ### The MapApp Class - Bringing It All Together
 
@@ -133,24 +145,31 @@ class MapApp:
 #### Key OOP Concepts in MapApp
 
 1. **Composition**:
-  - MapApp contains a GameMap and a Marker
-  - This “has-a” relationship is a powerful way to build complex systems from simpler parts
+
+- MapApp contains a GameMap and a Marker
+- This “has-a” relationship is a powerful way to build complex systems from simpler parts
+
 1. **Separation of Concerns**:
-  - Each class has a specific responsibility
-  - MapApp handles the user interface
-  - GameMap manages the background and its properties
-  - Marker manages its position and movement logic
+
+- Each class has a specific responsibility
+- MapApp handles the user interface
+- GameMap manages the background and its properties
+- Marker manages its position and movement logic
+
 1. **Delegation**:
-  - MapApp delegates tasks to its component objects
-  - For example, it asks the marker to move, then updates the display
+
+- MapApp delegates tasks to its component objects
+- For example, it asks the marker to move, then updates the display
 
 ### Running the Application
 
 To run the application, you need:
 
 1. A folder named `images` with:
-  - A map image (e.g., `fantasy_map.jpg`)
-  - A marker image (e.g., `marker.png`)
+
+- A map image (e.g., `fantasy_map.jpg`)
+- A marker image (e.g., `marker.png`)
+
 1. Run the program:
 
 ```

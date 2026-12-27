@@ -109,25 +109,25 @@ Each LLM provider offers official documentation. These guides reflect how each s
 
 #### Claude (Anthropic)
 
-Official prompting guide: [https://docs.anthropic.com/en/docs/build-with-claude/prompt-engineering/overview](https://docs.anthropic.com/en/docs/build-with-claude/prompt-engineering/overview)
+Official prompting guide: <https://docs.anthropic.com/en/docs/build-with-claude/prompt-engineering/overview>
 
 Key emphasis: Clear instructions, examples, and chain-of-thought prompting. Anthropic’s guides are particularly strong on using XML tags for structure and providing detailed examples.
 
 #### ChatGPT (OpenAI)
 
-Official prompting guide: [https://platform.openai.com/docs/guides/prompt-engineering](https://platform.openai.com/docs/guides/prompt-engineering)
+Official prompting guide: <https://platform.openai.com/docs/guides/prompt-engineering>
 
 Key emphasis: Write clear instructions, provide reference text, split complex tasks into simpler subtasks, and give the model time to think. OpenAI emphasizes iterative refinement.
 
 #### Gemini (Google)
 
-Official prompting guide: [https://ai.google.dev/gemini-api/docs/prompting-intro](https://ai.google.dev/gemini-api/docs/prompting-intro)
+Official prompting guide: <https://ai.google.dev/gemini-api/docs/prompting-intro>
 
 Key emphasis: Be specific and clear, break down complex requests, and use examples. Google’s documentation particularly focuses on multimodal prompting (text + images).
 
 #### DeepSeek
 
-Official documentation: [https://api-docs.deepseek.com/](https://api-docs.deepseek.com/)
+Official documentation: <https://api-docs.deepseek.com/>
 
 Key emphasis: DeepSeek’s documentation focuses more on technical API usage. Their prompting guidance emphasizes clear, structured inputs and leveraging their model’s strong reasoning capabilities.
 

@@ -7,7 +7,7 @@ order: 10
 ---
 ## Other Resources:
 
-[https://sqltoerdiagram.com](https://sqltoerdiagram.com)
+<https://sqltoerdiagram.com>
 
 ## Week of April 14
 
@@ -105,9 +105,9 @@ Practice Exam:
 
 ::file{title="database_exam_1_wizards.ipynb" path="downloads/teaching/2025-26/web-authoring-and-databases/database_exam_1_wizards.ipynb"}
 
-A tutorial that might be helpful for combining python and SQL: [https://www.freecodecamp.org/news/connect-python-with-sql/](https://www.freecodecamp.org/news/connect-python-with-sql/)
+A tutorial that might be helpful for combining python and SQL: <https://www.freecodecamp.org/news/connect-python-with-sql/>
 
-One that’s from me: 
+One that’s from me:
 
 ::file{title="database_intro_sql_to_pandas.ipynb" path="downloads/teaching/2025-26/web-authoring-and-databases/database_intro_sql_to_pandas.ipynb"}
 
@@ -117,7 +117,7 @@ A Draft of our Brief:
 
 Let’s revisit our challenge from a couple weeks ago!
 
-Can you find a dataset from our [world in data](www.ourworldindata.org), either download or link it to your jupyter notebook and replicate one of the associated charts on the page you found it?
+Can you find a dataset from our [world in data](https://www.ourworldindata.org), either download or link it to your jupyter notebook and replicate one of the associated charts on the page you found it?
 
 If you have trouble, I’ll be coming around to bug you and see how things are going!
 
@@ -137,7 +137,7 @@ Bonus—untested tutorial! Might have bugs! Please let me know if so! :)
 
 Pandas and matplotlib challenge! Remake a chart from
 
-[www.ourworldindata.org](ourworldindata.org)
+[www.ourworldindata.org](https://ourworldindata.org)
 
 ## Week of January 13
 
@@ -147,9 +147,9 @@ No class bc of exams
 
 First things first: Let’s go through a few downloads:
 
-EDUPYTER: [https://www.edupyter.net/en/](https://www.edupyter.net/en/)
+EDUPYTER: <https://www.edupyter.net/en/>
 
-Then let’s download visual studio code: [https://code.visualstudio.com/download](https://code.visualstudio.com/download)
+Then let’s download visual studio code: <https://code.visualstudio.com/download>
 
 Let’s then install a series of libraries and extensions in VSCODE:
 
@@ -189,11 +189,11 @@ Wikipedia on [HTML](https://en.wikipedia.org/wiki/CSS) [CSS](https://en.wikipedi
 
 If you want to understand how color works on a computer:
 
-[https://developer.mozilla.org/en-US/blog/color-models-humans-devices/](https://developer.mozilla.org/en-US/blog/color-models-humans-devices/)
+<https://developer.mozilla.org/en-US/blog/color-models-humans-devices/>
 
 If you want to add your own domain to your GitHub Pages website:
 
-[https://docs.github.com/en/pages/configuring-a-custom-domain-for-your-github-pages-site/managing-a-custom-domain-for-your-github-pages-site](https://docs.github.com/en/pages/configuring-a-custom-domain-for-your-github-pages-site/managing-a-custom-domain-for-your-github-pages-site)
+<https://docs.github.com/en/pages/configuring-a-custom-domain-for-your-github-pages-site/managing-a-custom-domain-for-your-github-pages-site>
 
 ## Week of December 1
 
@@ -203,7 +203,7 @@ Go ahead and keep working on your web authoring assignment and, if you are feeli
 
 If you are keen to move forward on databases, we will be introducing Pandas and Matplotlib in the new year, as well as how to connect HTML to a Jupyter notebook.
 
-[This is is an OPTIONAL tutorial](https://colab.research.google.com/drive/1ZkYYUsMAfDMSDYSGN2k5loFSWysBa-9i?usp=sharing) in Pandas, a python library that we will use as a substitute for SQL now that we understand how SQL works (we will break pandas down more in the new year). Have a look and let me know what you think! 
+[This is is an OPTIONAL tutorial](https://colab.research.google.com/drive/1ZkYYUsMAfDMSDYSGN2k5loFSWysBa-9i?usp=sharing) in Pandas, a python library that we will use as a substitute for SQL now that we understand how SQL works (we will break pandas down more in the new year). Have a look and let me know what you think!
 
 ## Week of November 24
 
@@ -221,13 +221,13 @@ updated version (using another theme, but the check work button doesn't work sti
 
 ## Week of November 17
 
-This week we worked on our first website project on Tuesday and Wednesday, by the end of Wednesday we discussed your timeline for completing the assignment (just a rough timeline with some dates stating when the major parts of the website will be done is sufficient). Then we talked about your individual progress on the HTML for the website, as well as how to begin thinking about CSS. We addressed template and content questions as well as 
+This week we worked on our first website project on Tuesday and Wednesday, by the end of Wednesday we discussed your timeline for completing the assignment (just a rough timeline with some dates stating when the major parts of the website will be done is sufficient). Then we talked about your individual progress on the HTML for the website, as well as how to begin thinking about CSS. We addressed template and content questions as well as
 
 ## Week of November 10
 
 This week we are working on the assignment brief as well as going through the tutorials that can be found here: [Learn HTML, CSS, GitHub, and More! - Build Your First Website](https://deweydex.github.io/WADB_Tutorials/)
 
-be sure to check out the github lessons to go through how to make your website visible. :) On Friday we will go through some database practice :) 
+be sure to check out the github lessons to go through how to make your website visible. :) On Friday we will go through some database practice :)
 
 ## Week of November 3
 
@@ -239,7 +239,7 @@ Today we will discuss the brief and get working on setting up our repository and
 
 ## Week of October 27
 
-Term Break! 
+Term Break!
 
 ## Week of October 20
 
@@ -250,13 +250,13 @@ Today we will go through the basics of Github and figure out how to correct a pi
 ## Week of October 13
 
 - Make sure you have a GitHub account with your college email attached
-- Go to this link and see if you can make a change to the files there—perhaps first by downloading them and seeing what the code runs. Can you change the background or text to make the first paragraphs more visible?[https://github.com/deweydex/HTML-CSS-SQL-JS](https://github.com/deweydex/HTML-CSS-SQL-JS)
+- Go to this link and see if you can make a change to the files there—perhaps first by downloading them and seeing what the code runs. Can you change the background or text to make the first paragraphs more visible?<https://github.com/deweydex/HTML-CSS-SQL-JS>
 - See if you can create a change and get me to both notice the change and adopt it in my code... what needs to happen for you to do that? What systems or computers are involved?
 - What terminology do you come across? What challenges did you face? Were there any resources that you used?
 
 ## Friday October 10
 
-— What we are doing today: tutorials, 
+— What we are doing today: tutorials,
 
 — Continuing on from Wednesday: What challenges did you face? can you create a totally new web page from scratch? How are the exercises going in the guided version?
 
@@ -282,12 +282,12 @@ Download the following zip file [Break and Make a Website.zip](downloads/teachin
 
 ### If you finish or would like to have a project more relevant to future assignments:
 
-See if you can create a GitHub pages “page” using Jekyll 
+See if you can create a GitHub pages “page” using Jekyll
 
-- [https://docs.github.com/en/pages/quickstart](https://docs.github.com/en/pages/quickstart)
-- [https://docs.github.com/en/pages/setting-up-a-github-pages-site-with-jekyll/creating-a-github-pages-site-with-jekyll](https://docs.github.com/en/pages/setting-up-a-github-pages-site-with-jekyll/creating-a-github-pages-site-with-jekyll)
+- <https://docs.github.com/en/pages/quickstart>
+- <https://docs.github.com/en/pages/setting-up-a-github-pages-site-with-jekyll/creating-a-github-pages-site-with-jekyll>
 
-Can you create a personal web page? How does the CMS work? 
+Can you create a personal web page? How does the CMS work?
 
 ## Web Authoring Foundations
 
@@ -344,15 +344,15 @@ We will discuss [this resource today](https://colab.research.google.com/drive/1F
 ### Tutorials: How to navigate a messy internet
 
 - See if you can find 3-5 different HTML/CSS tutorials online that we have not discussed in the past week and compare and contrast them.
-- Using Markdown cells in a Jupyter Notebook, 
--  Some questions you might ask:
-  - How is the tutorial structured, what media are used? Is it a series of lessons? Projects? Videos? 
-  - What is your first impression of the tutorial site itself, before even beginning the tutorial? Is it flashy, minimal, fun/funny, professional... is it free or paid?
-  - How long do you think it would take to do this tutorial? Does the site say how long? How deep/broad does this tutorial go?
-  - How do you know if this resource is credible or up to date? When was it last updated
-  - Is Javascript involved? How much knowledge is expected? what are the prerequisites? 
-  - What other questions might you have, can you think of three more that matter to you?
-  - Would you personally use this resource?
+- Using Markdown cells in a Jupyter Notebook,
+- Some questions you might ask:
+- How is the tutorial structured, what media are used? Is it a series of lessons? Projects? Videos?
+- What is your first impression of the tutorial site itself, before even beginning the tutorial? Is it flashy, minimal, fun/funny, professional... is it free or paid?
+- How long do you think it would take to do this tutorial? Does the site say how long? How deep/broad does this tutorial go?
+- How do you know if this resource is credible or up to date? When was it last updated
+- Is Javascript involved? How much knowledge is expected? what are the prerequisites?
+- What other questions might you have, can you think of three more that matter to you?
+- Would you personally use this resource?
 - Reflections: How did this exercise go, what made it different or similar to previous exercises you have done in technical classes?
 
 ## Wednesday Sept 17: Databases
@@ -360,10 +360,10 @@ We will discuss [this resource today](https://colab.research.google.com/drive/1F
 What we are up to today:
 
 - Investigating some of the resources we discussed yesterday
-- A couple of recommendations: 
+- A couple of recommendations:
   - [SQL on Codecademy](https://www.codecademy.com/learn/learn-sql)
   - [SQL on W3Schools](https://www.w3schools.com/sql/)
-  - [SQL on SQL-Easy](https://www.sql-easy.com/) 
+  - [SQL on SQL-Easy](https://www.sql-easy.com/)
 - [Investigate Our World in Data](https://ourworldindata.org/) for a Dataset (and topic) that you will find interesting for your project. This can be any dataset that has more than 4 columns (most do)—look for pretty charts as a hint that this dataset might be worth investing time in. We will walk through some practices over the course of class.
 
 ## Tuesday Sept 16 Web Authoring:
@@ -387,7 +387,7 @@ Tasks for today:
 - Moodle is coming
 - This site is where a lot of stuff will live
 
-### Module Descriptors: 
+### Module Descriptors:
 
 ::file{title="WebAuthoring5N1910 v2 2013.pdf" path="downloads/teaching/2025-26/web-authoring-and-databases/WebAuthoring5N1910-v2-2013.pdf"}
 

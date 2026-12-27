@@ -40,12 +40,12 @@ Research grants and residency opportunities from the following categories and se
 
 **Irish National Level:**
 
-- Arts Council of Ireland / An Chomhairle Ealaíon (www.artscouncil.ie)
+- Arts Council of Ireland / An Chomhairle Ealaíon ([www.artscouncil.ie](http://www.artscouncil.ie))
   - Look at: Awards, Bursaries, Project Awards, Next Generation scheme
 
 **Local Council & Libraries:**
 
-- Dublin City Council Arts Office (www.dublincity.ie/arts)
+- Dublin City Council Arts Office ([www.dublincity.ie/arts](http://www.dublincity.ie/arts))
 - Your own local county council (Dún Laoghaire-Rathdown, Fingal, South Dublin, etc.)
 - Public libraries artist support programs (check individual branch programs)
 
@@ -202,7 +202,7 @@ This is not assessed on:
 
 ---
 
-### Due Date: [To be announced]
+### Due Date: \[To be announced]
 
 **Questions?** This research can be overwhelming. If you're stuck, bring your questions to class or office hours. Part of the learning here is realizing that grant-seeking is a skill that develops over time—you're not expected to have it all figured out in one assignment.
 

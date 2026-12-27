@@ -135,7 +135,7 @@ Organised into six sections:
 - **LO 4:** Apply SQL data types appropriately
 - **LO 5:** Proficiency with CREATE, INSERT, SELECT, DELETE syntax
 
-#### Web Authoring (5N1910)*
+#### Web Authoring (5N1910)\*
 
 - **LO 1:** Create web pages with HTML structure and semantic markup
 - **LO 2:** Apply CSS for styling and layout
@@ -146,7 +146,7 @@ Organised into six sections:
 - **LO 7:** Evaluate for usability and accessibility
 - **LO 8:** Multi-page navigable websites
 
-#### Software Architecture (5N0541)*
+#### Software Architecture (5N0541)\*
 
 - **LO 1:** Role of modern methodologies in software development
 - **LO 2:** Apply design patterns
@@ -157,7 +157,7 @@ Organised into six sections:
 - **LO 7:** Document decisions and rationale
 - **LO 8:** Work in teams with defined roles
 
-** Web Authoring and Software Architecture LOs reconstructed from assessment materials — verify against QQI module descriptors.*
+\*\* Web Authoring and Software Architecture LOs reconstructed from assessment materials — verify against QQI module descriptors.\*
 
 ---
 

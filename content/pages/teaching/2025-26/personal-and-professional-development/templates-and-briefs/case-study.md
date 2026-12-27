@@ -7,7 +7,7 @@ order: 31
 ## Assessment Brief 2: Organizational Case Study
 
 **Weight:** 25% of final grade  
-**Submission Deadline:** [To be announced]
+**Submission Deadline:** \[To be announced]
 
 ---
 
@@ -79,7 +79,7 @@ Copy of Table 43
 - [ ] Typed in clear, readable format
 - [ ] Proofread for spelling and grammar errors
 - [ ] Included name and date at top
-- [ ] Saved as PDF with filename: LastName_FirstName_OrganizationName.pdf
+- [ ] Saved as PDF with filename: LastName\_FirstName\_OrganizationName.pdf
 - [ ] File is properly named and ready to upload
 
 #### Final Submission

@@ -8,10 +8,10 @@ order: 20
 
 ### Portfolio Landing Page Documentation
 
-**Student Name:** [Your name]  
+**Student Name:** \[Your name]  
 **Assignment:** Web Authoring Assignment 1  
-**Repository:** [Link to your GitHub repository]  
-**Live Site:** [Link to your GitHub Pages deployment]
+**Repository:** \[Link to your GitHub repository]  
+**Live Site:** \[Link to your GitHub Pages deployment]
 
 ---
 
@@ -30,14 +30,14 @@ Complete this file **after you’ve finished your portfolio**, or update it as y
 *Describe your portfolio in 2-3 sentences as if explaining to someone who hasn’t seen it*
 
 **Your answer:**  
-[Explain what your portfolio is and its purpose]
+\[Explain what your portfolio is and its purpose]
 
 #### What makes your portfolio effective?
 
 *Think about: What design choices make it work well? What are you particularly proud of?*
 
 **Your answer:**  
-[Describe what makes your portfolio successful - 2-3 sentences]
+\[Describe what makes your portfolio successful - 2-3 sentences]
 
 ---
 
@@ -46,47 +46,47 @@ Complete this file **after you’ve finished your portfolio**, or update it as y
 #### Header Section
 
 **What appears in your header?**  
-[Describe the header content and layout]
+\[Describe the header content and layout]
 
 **Why did you structure it this way?**  
-[Explain your reasoning]
+\[Explain your reasoning]
 
 #### Introduction Section
 
 **What information did you include about yourself?**  
-[Describe the content of your introduction]
+\[Describe the content of your introduction]
 
 **How does this introduction serve your portfolio’s purpose?**  
-[Explain your approach]
+\[Explain your approach]
 
 #### Projects Section
 
 **How did you present the four ML projects?**  
-[Describe your layout and content approach]
+\[Describe your layout and content approach]
 
 **What information do you provide about each project?**  
-[List what details you included]
+\[List what details you included]
 
 **Why did you present them this way?**  
-[Explain your design choice]
+\[Explain your design choice]
 
 #### Navigation
 
 **Where is navigation located and what does it include?**  
-[Describe your navigation placement and links]
+\[Describe your navigation placement and links]
 
 **How does the navigation work on different screen sizes?**  
-[Explain responsive behavior if different from desktop]
+\[Explain responsive behavior if different from desktop]
 
 #### Footer Section
 
 **What appears in your footer?**  
-[Describe footer content]
+\[Describe footer content]
 
 #### Additional Sections
 
 **Did you include any other sections?**  
-[List and describe any additional sections, or write “None”]
+\[List and describe any additional sections, or write “None”]
 
 ---
 
@@ -96,13 +96,13 @@ Complete this file **after you’ve finished your portfolio**, or update it as y
 
 *Think about: Interactive elements, animations, particularly effective use of CSS, creative solutions to design challenges*
 
-**Feature 1:** [Describe feature and why it’s notable]
+**Feature 1:** \[Describe feature and why it’s notable]
 
-**Feature 2:** [Describe feature and why it’s notable]
+**Feature 2:** \[Describe feature and why it’s notable]
 
-**Feature 3:** [Describe feature and why it’s notable]
+**Feature 3:** \[Describe feature and why it’s notable]
 
-[Continue if you have more features worth highlighting, or write “No additional special features”]
+\[Continue if you have more features worth highlighting, or write “No additional special features”]
 
 ---
 
@@ -110,41 +110,41 @@ Complete this file **after you’ve finished your portfolio**, or update it as y
 
 #### Core Technologies
 
-**HTML version:** [e.g., “HTML5”]
+**HTML version:** \[e.g., “HTML5”]
 
-**CSS version:** [e.g., “CSS3”]
+**CSS version:** \[e.g., “CSS3”]
 
 #### Development Tools
 
-**Text editor:** [What you used to write code]
+**Text editor:** \[What you used to write code]
 
-**Browsers tested:** [List all browsers you tested in]
+**Browsers tested:** \[List all browsers you tested in]
 
-**Wireframing tool:** [What you used for planning]
+**Wireframing tool:** \[What you used for planning]
 
-**Color tool:** [What you used to choose colors]
+**Color tool:** \[What you used to choose colors]
 
-**Version control:** [Git and GitHub]
+**Version control:** \[Git and GitHub]
 
-**Other tools:** [Any other tools used]
+**Other tools:** \[Any other tools used]
 
 #### Key HTML Elements
 
 **List the main HTML elements you used:**
 
-- [Element, e.g., “header - for page header”]
-- [Element]
-- [Element]
-- [Continue listing significant elements]
+- \[Element, e.g., “header - for page header”]
+- \[Element]
+- \[Element]
+- \[Continue listing significant elements]
 
 #### Key CSS Techniques
 
 **List the main CSS techniques you implemented:**
 
-- [Technique, e.g., “Flexbox - for navigation layout”]
-- [Technique]
-- [Technique]
-- [Continue listing significant techniques]
+- \[Technique, e.g., “Flexbox - for navigation layout”]
+- \[Technique]
+- \[Technique]
+- \[Continue listing significant techniques]
 
 ---
 
@@ -171,7 +171,7 @@ cd [repository-name]
 
 #### GitHub Pages URL
 
-**Live site:** [Your full GitHub Pages URL]
+**Live site:** \[Your full GitHub Pages URL]
 
 **Example:** `https://username.github.io/repository-name`
 
@@ -197,41 +197,41 @@ repository-name/
 
 **Colors used:**
 
-- Primary: [Color name and hex code]
-- Secondary: [Color name and hex code]
-- Accent: [Color name and hex code]
-- Background: [Color name and hex code]
-- Text: [Color name and hex code]
+- Primary: \[Color name and hex code]
+- Secondary: \[Color name and hex code]
+- Accent: \[Color name and hex code]
+- Background: \[Color name and hex code]
+- Text: \[Color name and hex code]
 
 **Why this scheme?**  
-[Explain your color choices and how they support your goals]
+\[Explain your color choices and how they support your goals]
 
 **Accessibility:**  
-[Confirm that contrast ratios meet accessibility standards and how you verified this]
+\[Confirm that contrast ratios meet accessibility standards and how you verified this]
 
 #### Typography
 
 **Fonts used:**
 
-- Headings: [Font name]
-- Body text: [Font name]
+- Headings: \[Font name]
+- Body text: \[Font name]
 
 **Why these fonts?**  
-[Explain your typography choices]
+\[Explain your typography choices]
 
 **How do they contribute to your design?**  
-[Describe the effect these fonts create]
+\[Describe the effect these fonts create]
 
 #### Layout
 
 **Layout approach:**  
-[Describe your overall layout structure]
+\[Describe your overall layout structure]
 
 **Responsive design:**  
-[Explain how your layout adapts to different screen sizes]
+\[Explain how your layout adapts to different screen sizes]
 
 **Why this layout works:**  
-[Explain why this layout serves your portfolio effectively]
+\[Explain why this layout serves your portfolio effectively]
 
 ---
 
@@ -241,13 +241,13 @@ repository-name/
 
 **Images:**
 
-- [Image filename: Source and attribution if not your own]
-- [e.g., “profile.jpg: Personal photo”]
+- \[Image filename: Source and attribution if not your own]
+- \[e.g., “profile.jpg: Personal photo”]
 - [e.g., “background.jpg: [Unsplash.com](http://Unsplash.com), photographer John Doe”]
 
 **Fonts:**
 
-- [Font name and source, e.g., “Roboto from Google Fonts”]
+- \[Font name and source, e.g., “Roboto from Google Fonts”]
 
 **Color scheme:**
 
@@ -255,25 +255,25 @@ repository-name/
 
 **Code snippets or tutorials:**
 
-- [Attribution for any code you adapted, e.g., “Navigation flexbox approach based on MDN tutorial”]
+- \[Attribution for any code you adapted, e.g., “Navigation flexbox approach based on MDN tutorial”]
 
 **Icons (if used):**
 
-- [Icon source and attribution]
+- \[Icon source and attribution]
 
 #### External Resources Consulted
 
 **Tutorials:**
 
-- [List any tutorials you followed]
+- \[List any tutorials you followed]
 
 **Documentation:**
 
-- [List any documentation you referenced heavily]
+- \[List any documentation you referenced heavily]
 
 **Inspiration:**
 
-- [Any websites or designs that inspired your approach]
+- \[Any websites or designs that inspired your approach]
 
 ---
 
@@ -283,23 +283,23 @@ repository-name/
 
 **Challenge 1:**
 
-- **Problem:** [Describe what wasn’t working or was difficult]
-- **Solution:** [Explain how you solved it]
-- **What you learned:** [What did this teach you?]
+- **Problem:** \[Describe what wasn’t working or was difficult]
+- **Solution:** \[Explain how you solved it]
+- **What you learned:** \[What did this teach you?]
 
 **Challenge 2:**
 
-- **Problem:** [Describe the challenge]
-- **Solution:** [Explain your solution]
-- **What you learned:** [What did this teach you?]
+- **Problem:** \[Describe the challenge]
+- **Solution:** \[Explain your solution]
+- **What you learned:** \[What did this teach you?]
 
 **Challenge 3:**
 
-- **Problem:** [Describe the challenge]
-- **Solution:** [Explain your solution]
-- **What you learned:** [What did this teach you?]
+- **Problem:** \[Describe the challenge]
+- **Solution:** \[Explain your solution]
+- **What you learned:** \[What did this teach you?]
 
-[Add more challenges if relevant, or note “No additional major challenges”]
+\[Add more challenges if relevant, or note “No additional major challenges”]
 
 ---
 
@@ -309,31 +309,31 @@ repository-name/
 
 *Think about: What HTML concepts became clearer? What surprised you? What will you do differently next time?*
 
-[Write 2-3 paragraphs reflecting on your HTML learning]
+\[Write 2-3 paragraphs reflecting on your HTML learning]
 
 #### What did you learn about CSS?
 
 *Think about: What CSS techniques did you master? What was challenging? What creative solutions did you discover?*
 
-[Write 2-3 paragraphs reflecting on your CSS learning]
+\[Write 2-3 paragraphs reflecting on your CSS learning]
 
 #### What did you learn about web development workflow?
 
 *Think about: Planning, version control, testing, deployment - what process insights did you gain?*
 
-[Write 2-3 paragraphs reflecting on workflow and process]
+\[Write 2-3 paragraphs reflecting on workflow and process]
 
 #### What would you do differently next time?
 
 *Think about: What would you change about your approach? What would you plan better? What techniques would you use?*
 
-[Write 1-2 paragraphs on what you’d improve]
+\[Write 1-2 paragraphs on what you’d improve]
 
 #### How does this portfolio represent your learning?
 
 *Think about: What does this portfolio demonstrate about your capabilities? How does it show your growth?*
 
-[Write 1-2 paragraphs connecting your portfolio to your learning journey]
+\[Write 1-2 paragraphs connecting your portfolio to your learning journey]
 
 ---
 
@@ -343,23 +343,23 @@ repository-name/
 
 **Content additions:**
 
-- [What content would you add?]
+- \[What content would you add?]
 
 **Design improvements:**
 
-- [What design changes would you make?]
+- \[What design changes would you make?]
 
 **Technical enhancements:**
 
-- [What technical features would you implement?]
+- \[What technical features would you implement?]
 
 **Accessibility improvements:**
 
-- [What could make the site more accessible?]
+- \[What could make the site more accessible?]
 
 **Other ideas:**
 
-- [Any other enhancements you’ve thought of?]
+- \[Any other enhancements you’ve thought of?]
 
 ---
 
@@ -369,55 +369,55 @@ repository-name/
 
 **HTML Validation:**
 
-- Tool used: [W3C HTML Validator]
-- Result: [Pass/Fail - if failed initially, how did you fix errors?]
-- Final status: [Describe final validation status]
+- Tool used: \[W3C HTML Validator]
+- Result: \[Pass/Fail - if failed initially, how did you fix errors?]
+- Final status: \[Describe final validation status]
 
 **CSS Validation:**
 
-- Tool used: [W3C CSS Validator]
-- Result: [Pass/Fail - note any acceptable warnings]
-- Final status: [Describe final validation status]
+- Tool used: \[W3C CSS Validator]
+- Result: \[Pass/Fail - note any acceptable warnings]
+- Final status: \[Describe final validation status]
 
 #### Browser Testing
 
 **Browsers tested:**
 
-- [Browser name and version: Result]
-- [Browser name and version: Result]
-- [Continue for all browsers tested]
+- \[Browser name and version: Result]
+- \[Browser name and version: Result]
+- \[Continue for all browsers tested]
 
 **Known browser-specific issues:**  
-[Note any issues specific to certain browsers, or write “None identified”]
+\[Note any issues specific to certain browsers, or write “None identified”]
 
 #### Responsive Testing
 
 **Screen sizes tested:**
 
-- [Device/size: Result]
-- [Device/size: Result]
-- [Continue for all sizes tested]
+- \[Device/size: Result]
+- \[Device/size: Result]
+- \[Continue for all sizes tested]
 
 **Responsive behavior:**  
-[Describe how the site adapts to different screens]
+\[Describe how the site adapts to different screens]
 
 #### Accessibility Testing
 
 **Color contrast:**
 
-- [Tool used and results]
+- \[Tool used and results]
 
 **Keyboard navigation:**
 
-- [Result of keyboard testing]
+- \[Result of keyboard testing]
 
 **Alt text:**
 
-- [Confirmation that all images have descriptive alt text]
+- \[Confirmation that all images have descriptive alt text]
 
 **Other accessibility considerations:**
 
-- [Any other accessibility features or testing]
+- \[Any other accessibility features or testing]
 
 ---
 
@@ -425,23 +425,23 @@ repository-name/
 
 #### Repository Link
 
-**GitHub Repository:** [Full URL to your repository]
+**GitHub Repository:** \[Full URL to your repository]
 
 #### Branch Information
 
-**Main branch:** [Branch name, typically “main” or “master”]
+**Main branch:** \[Branch name, typically “main” or “master”]
 
-**GitHub Pages deployment branch:** [Same as main branch, or note if different]
+**GitHub Pages deployment branch:** \[Same as main branch, or note if different]
 
 #### Commit History
 
-**Number of commits:** [Approximate number]
+**Number of commits:** \[Approximate number]
 
-**Commit message approach:** [How did you write commit messages? Were they descriptive?]
+**Commit message approach:** \[How did you write commit messages? Were they descriptive?]
 
 **Best practices followed:**
 
-- [List any Git best practices you implemented]
+- \[List any Git best practices you implemented]
 
 ---
 
@@ -449,16 +449,16 @@ repository-name/
 
 #### Student Information
 
-**Name:** [Your name]
+**Name:** \[Your name]
 
-**Course:** [Web Authoring 5N1910]
+**Course:** \[Web Authoring 5N1910]
 
-**Term:** [Current academic term]
+**Term:** \[Current academic term]
 
 #### Feedback
 
 **Questions or feedback about this portfolio?**  
-[How should someone contact you? Email? GitHub issues?]
+\[How should someone contact you? Email? GitHub issues?]
 
 ---
 
@@ -466,12 +466,12 @@ repository-name/
 
 *Optional: Use this space for any final thoughts, acknowledgments, or notes about your portfolio*
 
-[Your final notes here]
+\[Your final notes here]
 
 ---
 
-**Documentation completed:** [Date]
+**Documentation completed:** \[Date]
 
-**Portfolio status:** [Complete/In progress]
+**Portfolio status:** \[Complete/In progress]
 
-**Last updated:** [Date of last significant update]
+**Last updated:** \[Date of last significant update]

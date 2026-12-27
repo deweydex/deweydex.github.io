@@ -6,8 +6,8 @@ order: 34
 ---
 ## Organizational Case Study Worksheet: Wikimedia Foundation
 
-**Student Name:** _____________________  
-**Date:** _____________________
+**Student Name:** \_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_  
+**Date:** \_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_
 
 ---
 
@@ -25,8 +25,8 @@ order: 34
 
 Before answering the questions below, explore these resources:
 
-- **Wikimedia website:** [https://www.wikimedia.org/](https://www.wikimedia.org/)
-- **Wikimedia movement:** [https://meta.wikimedia.org/](https://meta.wikimedia.org/)
+- **Wikimedia website:** <https://www.wikimedia.org/>
+- **Wikimedia movement:** <https://meta.wikimedia.org/>
 - **Annual report:** Search “Wikimedia Foundation annual report”
 - **Controversy:** Search “Wikipedia systemic bias” or “Wikipedia gender gap”
 
@@ -96,7 +96,7 @@ Before submitting, confirm you have:
 - [ ] Cited specific information (budget, policies, initiatives)
 - [ ] Proofread for clarity and errors
 - [ ] Included your name and date at the top
-- [ ] Saved as PDF with filename: LastName_FirstName_Wikimedia.pdf
+- [ ] Saved as PDF with filename: LastName\_FirstName\_Wikimedia.pdf
 
 ---
 

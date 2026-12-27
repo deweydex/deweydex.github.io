@@ -33,13 +33,13 @@ Resources for Probability and Statistics Using Python:
 
 ### Resources on Statistics and Probability
 
-Primer: [https://youtu.be/6YzrVUVO9M0](https://youtu.be/6YzrVUVO9M0)
+Primer: <https://youtu.be/6YzrVUVO9M0>
 
-3 Blue 1 Brown Probability Playlist: [https://www.youtube.com/watch?v=HZGCoVF3YvM&list=PLiAulSm0XXgvCGe63mrAkda9UQ9478YQv](https://www.youtube.com/watch?v=HZGCoVF3YvM&list=PLiAulSm0XXgvCGe63mrAkda9UQ9478YQv)
+3 Blue 1 Brown Probability Playlist: <https://www.youtube.com/watch?v=HZGCoVF3YvM&list=PLiAulSm0XXgvCGe63mrAkda9UQ9478YQv>
 
 Other 3Blue 1 Brown Video that is Good To Start with:
 
-[https://www.youtube.com/watch?v=8idr1WZ1A7Q](https://www.youtube.com/watch?v=8idr1WZ1A7Q)
+<https://www.youtube.com/watch?v=8idr1WZ1A7Q>
 
 Week 1: Random Variables, Means, Medians, Modes, (Expected Value) and Variance
 
@@ -57,27 +57,27 @@ Week 4: Probability Games and Visualizations
 
 ### Some General Resources (at various levels)
 
-- [https://atmamani.github.io/projects/math/math-practical-odyssey-1/](https://atmamani.github.io/projects/math/math-practical-odyssey-1/)
-- [https://www.freecodecamp.org/news/unit-circle-chart-and-trig-calculator/](https://www.freecodecamp.org/news/unit-circle-chart-and-trig-calculator/)
+- <https://atmamani.github.io/projects/math/math-practical-odyssey-1/>
+- <https://www.freecodecamp.org/news/unit-circle-chart-and-trig-calculator/>
 
 Week 1: Intro to Complex Numbers, Unit Circle, Trig Functions
 
 Things to watch:
 
-[https://www.youtube.com/playlist?list=PLiaHhY2iBX9g6KIvZ_703G3KJXapKkNaF](https://www.youtube.com/playlist?list=PLiaHhY2iBX9g6KIvZ_703G3KJXapKkNaF)
+<https://www.youtube.com/playlist?list=PLiaHhY2iBX9g6KIvZ_703G3KJXapKkNaF>
 
 Things to read:
 
-[https://realpython.com/python-complex-numbers/](https://realpython.com/python-complex-numbers/)
+<https://realpython.com/python-complex-numbers/>
 
-[https://www.audiolabs-erlangen.de/resources/MIR/PCP/PCP_06_complex.html](https://www.audiolabs-erlangen.de/resources/MIR/PCP/PCP_06_complex.html)
+<https://www.audiolabs-erlangen.de/resources/MIR/PCP/PCP_06_complex.html>
 
 Week 2: Trig functions and how they relate to complex numbers
 
 - Review of exponential functions and linear programming for assignment
 - Pythagorean Triples and trigonometric ratios
 - Trigonometry on the Unit Circle (principle: all right triangles have a hypotenuse of length 1)
-- A review of *interesting questions* and fourth roots of -1 $\sqrt{i} \
+- A review of *interesting questions* and fourth roots of -1 \$\sqrt{i} \\
 
 Week 3: Complex Numbers trigonometry
 
@@ -87,15 +87,15 @@ Week 4: Assignment Review and Trigonometry Review
 
 ### Resources for Calculus:
 
-#### 3Blue1Brown Youtube Series: [https://www.youtube.com/watch?v=WUvTyaaNkzM](https://www.youtube.com/watch?v=WUvTyaaNkzM)
+#### 3Blue1Brown Youtube Series: <https://www.youtube.com/watch?v=WUvTyaaNkzM>
 
 #### General Courses and Resources
 
-[https://www.freecodecamp.org/news/learn-college-calculus-in-free-course/](https://www.freecodecamp.org/news/learn-college-calculus-in-free-course/)
+<https://www.freecodecamp.org/news/learn-college-calculus-in-free-course/>
 
-### Math through python: 
+### Math through python:
 
-[https://www.freecodecamp.org/learn/college-algebra-with-python/#build-three-math-games-project](https://www.freecodecamp.org/learn/college-algebra-with-python/#build-three-math-games-project)[https://www.freecodecamp.org/news/freecodecamp-foundational-math-curriculum/](https://www.freecodecamp.org/news/freecodecamp-foundational-math-curriculum/)
+<https://www.freecodecamp.org/learn/college-algebra-with-python/#build-three-math-games-project><https://www.freecodecamp.org/news/freecodecamp-foundational-math-curriculum/>
 
 ### December 20: (2h)
 
@@ -187,7 +187,7 @@ Quadratics and Linear Equation Practice
 
 Transformations: Translations, Reflections Scaling (No rotations for now)
 
-### November 8: Quadratic (Polynomial) Practice 
+### November 8: Quadratic (Polynomial) Practice
 
 ::file{title="polynomial_practice.pdf" path="downloads/teaching/2024-25/maths-for-it/polynomial_practice.pdf"}
 
@@ -207,7 +207,7 @@ Mathematical Notation
 
 ### Khan Academy Link (Optional but Highly Recommended):
 
-[https://www.khanacademy.org/join/BDBED472](https://www.khanacademy.org/join/BDBED472)
+<https://www.khanacademy.org/join/BDBED472>
 
 ### Youtube:
 
@@ -242,7 +242,7 @@ Today, as usual, we have a couple options of the work we will do today.
    5. Operations on Polynomials (Simplify (-3x^2+ 3x) + (4x^2 - x/2 ), think of addition, subtraction, multiplication etc.)
    6. Factoring Polynomials
    7. Working with Logarithms (general operations, conversions)
-   8. Sketching and graphing functions and polynomials (lines, parabolas, and more! 
+   8. Sketching and graphing functions and polynomials (lines, parabolas, and more!
    9. Exponential and logarithmic Functions (graphing, interpreting, simplifying)
    10. Derivative Rules (derivatives of polynomials, operations with derivatives, combinations of derivatives, chain rule)
    11. Integration Rules (integrating polynomials, u substitution, chain rule)
@@ -250,5 +250,4 @@ Today, as usual, we have a couple options of the work we will do today.
    13. Operations with complex numbers (i, sqrt(-1))
    14. Functions (or trigonometric functions) with complex numbers (e^ix, factoring and graphing (x^4 + 1)
 3. [This link](https://forms.office.com/e/huXkP8EbkC) will take you to a form where you will be asked to create an *independent learning plan* based on some of the topics we discussed last time as causing some trouble. For more on Independent Learning Plans, [check out this page](teaching/independent-learning-plan/)!
-4. If you would prefer to work on eomsething else more independently, you can work on Khan Academy (the class code [can be found here](https://www.khanacademy.org/join/BDBED472) if you choose to make an account, but you don’t need one to do exercises) or another resource that you have discussed with me. 
-
+4. If you would prefer to work on eomsething else more independently, you can work on Khan Academy (the class code [can be found here](https://www.khanacademy.org/join/BDBED472) if you choose to make an account, but you don’t need one to do exercises) or another resource that you have discussed with me.

@@ -6,10 +6,10 @@ order: 41
 ---
 ## Professional Materials Package
 
-**Student Name:** [Your Name]  
-**Date:** [Today’s Date]  
-**Position Applied For:** [Job Title]  
-**Organization:** [Company/Organization Name]
+**Student Name:** \[Your Name]  
+**Date:** \[Today’s Date]  
+**Position Applied For:** \[Job Title]  
+**Organization:** \[Company/Organization Name]
 
 ---
 
@@ -73,7 +73,7 @@ Your CV must include the following sections:
 - [ ] Appropriate use of bold, italics, bullets
 - [ ] White space for readability
 - [ ] No spelling or grammar errors
-- [ ] Saved as PDF with filename: LastName_FirstName_CV.pdf
+- [ ] Saved as PDF with filename: LastName\_FirstName\_CV.pdf
 
 #### Content Requirements
 
@@ -96,7 +96,7 @@ Your cover letter must follow this structure:
   - Your contact information
   - Date
   - Employer contact information
-  - Professional greeting (Dear [Hiring Manager Name] or Dear Hiring Manager)
+  - Professional greeting (Dear \[Hiring Manager Name] or Dear Hiring Manager)
 - [ ] **Opening Paragraph** (2-3 sentences)
   - State the position you are applying for
   - How you found the position
@@ -127,7 +127,7 @@ Your cover letter must follow this structure:
 - [ ] Proper spacing (single-spaced, blank line between paragraphs)
 - [ ] Addressed to actual organization
 - [ ] No spelling or grammar errors
-- [ ] Saved as PDF with filename: LastName_FirstName_CoverLetter.pdf
+- [ ] Saved as PDF with filename: LastName\_FirstName\_CoverLetter.pdf
 
 #### Content Requirements
 
@@ -179,7 +179,7 @@ Take a screenshot of your LinkedIn profile showing:
 - [ ] Shows headline and about section completely
 - [ ] Shows at least some experience and education
 - [ ] No personal/private information visible that should not be public
-- [ ] Saved as PDF or image: LastName_FirstName_LinkedIn.pdf
+- [ ] Saved as PDF or image: LastName\_FirstName\_LinkedIn.pdf
 
 #### Profile Content Requirements
 
@@ -202,7 +202,7 @@ Take a screenshot of your LinkedIn profile showing:
   - Company/organization name
   - Job description/requirements
   - How to apply (or that it is a real posting)
-- [ ] Saved as PDF: LastName_FirstName_JobPosting.pdf
+- [ ] Saved as PDF: LastName\_FirstName\_JobPosting.pdf
 
 #### Position Requirements
 
@@ -219,10 +219,10 @@ The job posting you choose must:
 
 #### All Files Ready
 
-- [ ] CV (PDF): LastName_FirstName_CV.pdf
-- [ ] Cover Letter (PDF): LastName_FirstName_CoverLetter.pdf
-- [ ] LinkedIn Screenshot (PDF): LastName_FirstName_LinkedIn.pdf
-- [ ] Job Posting (PDF): LastName_FirstName_JobPosting.pdf
+- [ ] CV (PDF): LastName\_FirstName\_CV.pdf
+- [ ] Cover Letter (PDF): LastName\_FirstName\_CoverLetter.pdf
+- [ ] LinkedIn Screenshot (PDF): LastName\_FirstName\_LinkedIn.pdf
+- [ ] Job Posting (PDF): LastName\_FirstName\_JobPosting.pdf
 
 #### Quality Check
 

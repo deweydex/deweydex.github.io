@@ -25,19 +25,19 @@ Click or tap the little triangle/arrow on the left to collapse/expand the conten
 
 ::file{title="Semester_Review_Worksheet_Landscape.docx" path="downloads/teaching/2025-26/research-and-study-skills/Semester_Review_Worksheet_Landscape.docx"}
 
-## Review and Feedback During Exam Period by Appointment 
+## Review and Feedback During Exam Period by Appointment
 
 ## Last Class: April 13 and 14th!
 
-It has been a blast learning with you these past months! To finish off we will have time for some teams presentations and feedback during class. If you would like some one on one feedback outside of our normal class time, go ahead and book some time on teams with me—I am also (usually) available after or before your exams so feel free to book time with me then as well. 
+It has been a blast learning with you these past months! To finish off we will have time for some teams presentations and feedback during class. If you would like some one on one feedback outside of our normal class time, go ahead and book some time on teams with me—I am also (usually) available after or before your exams so feel free to book time with me then as well.
 
 ## Spring Break until April 13!
 
-If you have any questions or concerns I will not be available for most of the break but I will do my best the Monday I get back to address any issues or inquiries that arise! :) 
+If you have any questions or concerns I will not be available for most of the break but I will do my best the Monday I get back to address any issues or inquiries that arise! :)
 
 ## Week of March 23
 
-Today we will just go through the mechanics (with a fun live demo!) how how to record yourself for your presentation with Microsoft Teams as well as go through any lingering questions about the final briefs. 
+Today we will just go through the mechanics (with a fun live demo!) how how to record yourself for your presentation with Microsoft Teams as well as go through any lingering questions about the final briefs.
 
 #### Final Briefs and Guides Again:
 
@@ -79,7 +79,7 @@ Draft of our Final Brief: Due April 17th
 
 ::file{title="Draft_of_Research_study_skills_Year_Reflection_Portfolio.docx" path="downloads/teaching/2025-26/research-and-study-skills/Draft_of_Research_study_skills_Year_Reflection_Portfolio.docx"}
 
-Today we went through our final brief where you can give feedback and contribute: I welcome your feedback and engagement and am glad that the previous brief seems to have allowed for your own voices and choices to shine through! Remember, these briefs are a chance for you to demonstrate your knowledge as well as your process, not chances for us teachers to torture you! 
+Today we went through our final brief where you can give feedback and contribute: I welcome your feedback and engagement and am glad that the previous brief seems to have allowed for your own voices and choices to shine through! Remember, these briefs are a chance for you to demonstrate your knowledge as well as your process, not chances for us teachers to torture you!
 
 As always I am available after class as well as via Teams by appointment.
 
@@ -209,7 +209,7 @@ Remember, if you need an extension: just send me an email at least a day in adva
 
 ## Week of December 1
 
-This week was about working on drafts: it was lovely to see the progress being made on your various pieces! I could see tons of creativity and real focus on how you best represent your frame and meet the needs of your audience while accomplishing your organization's goals. 
+This week was about working on drafts: it was lovely to see the progress being made on your various pieces! I could see tons of creativity and real focus on how you best represent your frame and meet the needs of your audience while accomplishing your organization's goals.
 
 ### Some General Feedback
 
@@ -249,7 +249,7 @@ We went through the first half of this today and will discuss the remainder in D
 
 Continuing on from before the break we just worked on our banana framing research!
 
-## Week of Oct. 20 
+## Week of Oct. 20
 
 Today we will discuss where folks are currently with their banana framing research and go through a process for understanding what contributes to a frame.
 
@@ -257,24 +257,24 @@ Some FAQ:
 
 1. **When will the brief be released?** Since we have had such fluctuations with folks being sick (including myself) we will discuss the actual brief after the reading week (so first week of November)
 2. **What do we need to submit?** You will need to submit:
-   1.  A draft the piece of media associated with your choice of frame (of the four discussed): you will receive feedback on me on this draft using Moodle
+   1. A draft the piece of media associated with your choice of frame (of the four discussed): you will receive feedback on me on this draft using Moodle
    2. a reflection documenting your process including discussion of your sources and challenges/joys of the process
       1. to help with this you my use some resources that we will discuss today and after break including the Resource Evaluation Guide which we will discuss today and in Nov.  
-Link if file below doesn’t work: [Source_Evaluation_Guide.docx](https://etbddl-my.sharepoint.com/:w:/g/personal/joshuaaaron_dcfe_ie/ER3msCGtqo1AqXugV1JFUPwBbx34sLW_lUiPVl0K8EKjIw?e=y7rG8s)  
-[Source\_Evaluation\_Guide\_unfilled.docx](downloads/teaching/2025-26/research-and-study-skills/Source_Evaluation_Guide_unfilled.docx)
+         Link if file below doesn’t work: [Source\_Evaluation\_Guide.docx](https://etbddl-my.sharepoint.com/:w:/g/personal/joshuaaaron_dcfe_ie/ER3msCGtqo1AqXugV1JFUPwBbx34sLW_lUiPVl0K8EKjIw?e=y7rG8s)  
+         [Source\_Evaluation\_Guide\_unfilled.docx](downloads/teaching/2025-26/research-and-study-skills/Source_Evaluation_Guide_unfilled.docx)
 
       2. you are welcome to reflect upon your process in a variety of ways or using a variety of media (we will discuss this more in nov.)
    3. A final version incorporating feedback from the draft you submitted
 
 ### Schedule for Nov/Dec:
 
-Today (briefly) Resource Exercise part 1: 
+Today (briefly) Resource Exercise part 1:
 
-Link if file below doesn’t work: [Source_Evaluation_Guide.docx](https://etbddl-my.sharepoint.com/:w:/g/personal/joshuaaaron_dcfe_ie/ER3msCGtqo1AqXugV1JFUPwBbx34sLW_lUiPVl0K8EKjIw?e=y7rG8s)
+Link if file below doesn’t work: [Source\_Evaluation\_Guide.docx](https://etbddl-my.sharepoint.com/:w:/g/personal/joshuaaaron_dcfe_ie/ER3msCGtqo1AqXugV1JFUPwBbx34sLW_lUiPVl0K8EKjIw?e=y7rG8s)
 
 ### Source Evaluation Guide
 
-https://docs.google.com/document/d/1Y2cfhtXoTWCYYJsIJQ5EPCTmYm3XS4RK/edit?usp=share_link&ouid=102018272372926373759&rtpof=true&sd=true
+<https://docs.google.com/document/d/1Y2cfhtXoTWCYYJsIJQ5EPCTmYm3XS4RK/edit?usp=share_link&ouid=102018272372926373759&rtpof=true&sd=true>
 
 Week 1-2: Review Banana Framing Assignment Brief:
 
@@ -284,7 +284,7 @@ Week 1-2: Review Banana Framing Assignment Brief:
 - Resource Exercise Part 2
 - The process of drafting
 
-Week 3: 
+Week 3:
 
 - The process of drafting (continued)
 - Work on draft
@@ -295,7 +295,7 @@ Week 4: How feedback works in functional documents
 - What types of editing and feedback are there? How do we respond to each?
 - Incorporating feedback: ask questions and work on on your draft
 
-Week 5: Incorporating feedback: questions, comments, complaints, concerns! :) 
+Week 5: Incorporating feedback: questions, comments, complaints, concerns! :)
 
 Week 6: Incorporating feedback: tips for submission, formatting, how to be clear, how to request an extension, extenuating circumstances etc.
 
@@ -349,7 +349,7 @@ Framing Project
   - Dreams
   - Smell
   - Taste
-  - 
+  -
 - What types of knowledge might require presence?
   - Events
   - Hug/Contact
@@ -360,19 +360,19 @@ Framing Project
 
 ### Some Sources Worth Exploring:
 
-- [https://cor.inquirygroup.org/videos/](https://cor.inquirygroup.org/videos/)
-- This is from: [https://www.inquirygroup.org](https://www.inquirygroup.org)
-- An Irish Equivalent: [https://www.webwise.ie/teachers/digital_literacy/](https://www.webwise.ie/teachers/digital_literacy/)
-- Media Literacy more broadly[https://thecrashcourse.com/topic/medialiteracy/](https://thecrashcourse.com/topic/medialiteracy/)
+- <https://cor.inquirygroup.org/videos/>
+- This is from: <https://www.inquirygroup.org>
+- An Irish Equivalent: <https://www.webwise.ie/teachers/digital_literacy/>
+- Media Literacy more broadly<https://thecrashcourse.com/topic/medialiteracy/>
 
 #### A look at Sources and Evidence:
 
-- https://youtu.be/hxhbOvR2TGk
-- Part of This Series: Have a look on your own time! :) https://www.youtube.com/watch?v=L4aNmdL3Hr0&list=PL8dPuuaLjXtN07XYqqWSKpPrtNDiCHTzU
+- <https://youtu.be/hxhbOvR2TGk>
+- Part of This Series: Have a look on your own time! :) <https://www.youtube.com/watch?v=L4aNmdL3Hr0&list=PL8dPuuaLjXtN07XYqqWSKpPrtNDiCHTzU>
 
 ## Week of Sept. 22
 
-### Introductory Task: 
+### Introductory Task:
 
 On a new word doc please answer the following questions and go through the process below:
 
@@ -385,7 +385,7 @@ On a new word doc please answer the following questions and go through the proce
 
 ### How we use and judge sources:
 
-Video activity: 
+Video activity:
 
 Let’s watch the introduction to this video and see if we can learn something about both the topic and how the creators navigate a complex set of sources and circumstances:
 
@@ -397,7 +397,7 @@ Let’s watch the introduction to this video and see if we can learn something a
 
 ## Week of Sept. 15
 
-### Welcome to Research and Study Skills! 
+### Welcome to Research and Study Skills!
 
 My name is Josh—together we will embark on an adventure in how we know what we know!
 
@@ -417,11 +417,11 @@ If you have had a research and study skills class in the past, you might find th
 
 60% Portfolio/Collection of Work: in and outside of class with 1:1 feedback
 
-### Next, let’s do something a bit quiet and relaxed on this Tuesday: 
+### Next, let’s do something a bit quiet and relaxed on this Tuesday:
 
 Please fill out the following form. Note, the more you type, the better I can understand your situation and tailor assignments and feedback to your specific background, circumstances and goals.
 
-### Introductory Task: 
+### Introductory Task:
 
 On a new word doc please answer the following questions and go through the process below:
 

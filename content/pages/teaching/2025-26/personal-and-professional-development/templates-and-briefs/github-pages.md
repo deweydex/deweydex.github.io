@@ -7,7 +7,7 @@ order: 29
 ## Assessment Brief 1: GitHub Pages Portfolio
 
 **Weight:** 30% of final grade  
-**Submission Deadline:** [To be announced]
+**Submission Deadline:** \[To be announced]
 
 ---
 
@@ -69,7 +69,7 @@ Copy of Table 44
 - [ ] Word count is 400-500 words total
 - [ ] Used specific examples from your process
 - [ ] Proofread for errors
-- [ ] Saved as PDF: LastName_FirstName_GitHubReflection.pdf
+- [ ] Saved as PDF: LastName\_FirstName\_GitHubReflection.pdf
 - [ ] Included website URL and repository URL in submission
 
 #### Final Submission

@@ -5,7 +5,7 @@ summary: Dundrum
 up: teaching/2024-25
 order: 63
 ---
-## My Email: [joshuaaaron@dcfe.ie](joshuaaaron@dcfe.ie) or [joshuaaaron@bfei.ie](joshuaaaron@bfei.ie) 
+## My Email: [joshuaaaron@dcfe.ie](mailto:joshuaaaron@dcfe.ie) or [joshuaaaron@bfei.ie](mailto:joshuaaaron@bfei.ie)
 
 ## Introduction
 
@@ -44,9 +44,9 @@ I would like to be addressed as Josh or Joshua, not sir or mister or any other t
 
 I have recently, in August, moved to Dublin from Toronto, where I lived for two years. Before Toronto I lived in Berlin for 8 years, and before that I lived in several cities throughout North America. I have taught, whether formally or informally, in three different cities, I have an academic background in computer science and mathematics, specifically artificial intelligence and machine learning and their relationship to education. I have run a cafe-community center in Berlin as well as managed teams in Education technology startups and social service oriented nonprofits. I hope my diverse background equips me with a breadth of examples and applications for this course.
 
-I was brought to this class by Michael Foley, the principle of this college, as an attempt to see whether LinkedIn Learning could meet the academic needs of a course on AI, specifically in a non-technical capacity. 
+I was brought to this class by Michael Foley, the principle of this college, as an attempt to see whether LinkedIn Learning could meet the academic needs of a course on AI, specifically in a non-technical capacity.
 
-As a new teacher to Ireland with a background in the subject, I am excited to learn from you and better understand what you are looking for in a course about AI, as there are so many out there in the ether these days. 
+As a new teacher to Ireland with a background in the subject, I am excited to learn from you and better understand what you are looking for in a course about AI, as there are so many out there in the ether these days.
 
 I am surprised at how quickly the educational applications of AI have been rolled out by the likes of Khan Academy, a site we will discuss later in this course.
 
@@ -122,8 +122,6 @@ Die Geschwindigkeit der KI in der Bildung
 Wir werden diese Wandlung erforschen,  
 Während wir diesen Kurs gemeinsam bestreiten.
 
-#### 
-
 ### Some Questions for us to Consider
 
 1. How do we determine a tool is fit to purpose?
@@ -143,7 +141,7 @@ Während wir diesen Kurs gemeinsam bestreiten.
 
 #### Original
 
-Before we jump into how Artificial Intelligence (AI) and Machine Learning (ML) work I would like for us to look at a few different tools together. Sometimes the applications we use everyday have aspects that are based on ML and AI and we don’t even know it! When we look at a given application there are at least three lenses we might employ: understanding the right context in which to use that tool, what difficulties and pitfalls might arise, and how we might engage these tools safely and conscientiously. As we go through these applications there are a few questions and ideas we might consider: what does the tool claim to do and how? What data is collected? How is that data used? (For a more full list see below, but feel free to add your own!) Each of the tools (or applications) below use AI/ML in a variety of ways in order to help you accomplish various tasks. You may already have accounts for some of these sites, and while it is not required to make an account for this course, you might find it useful to do so for your professional goals. 
+Before we jump into how Artificial Intelligence (AI) and Machine Learning (ML) work I would like for us to look at a few different tools together. Sometimes the applications we use everyday have aspects that are based on ML and AI and we don’t even know it! When we look at a given application there are at least three lenses we might employ: understanding the right context in which to use that tool, what difficulties and pitfalls might arise, and how we might engage these tools safely and conscientiously. As we go through these applications there are a few questions and ideas we might consider: what does the tool claim to do and how? What data is collected? How is that data used? (For a more full list see below, but feel free to add your own!) Each of the tools (or applications) below use AI/ML in a variety of ways in order to help you accomplish various tasks. You may already have accounts for some of these sites, and while it is not required to make an account for this course, you might find it useful to do so for your professional goals.
 
 #### Tool 1: Summarize
 
@@ -247,8 +245,6 @@ We will use a form to start creating our learning plan, and every few weeks we w
 
 [Independent Learning Plan](teaching/independent-learning-plan/)
 
-### 
-
 ### Loose Structure of Course:
 
 - November: Tools and Precursors to Modern LLM/AI Systems
@@ -274,7 +270,7 @@ We will use a form to start creating our learning plan, and every few weeks we w
 Today lets see if we can get a couple (very different feeling) things sorted:
 
 1. Create a LinkedIn account, if you have one already move on to the next step!
-2. Ensure that your LinkedIn profile is both up to date and reflects your goals using some of the tools we have discussed previously, are there any text-generators that you found particularly useful? 
+2. Ensure that your LinkedIn profile is both up to date and reflects your goals using some of the tools we have discussed previously, are there any text-generators that you found particularly useful?
 3. While working on this, take a couple minutes to complete the following: For this week, create a plan for what type of online presence you would like to create and maintain, our independent learning plan sheet might be a good place to start. Next week we will see where AI-Tools can help you achieve those goals, and where we might need help from our fellow humans or where we need to put our nose to the grindstone, roll up our sleeves and any other metaphor for “sit down on our tuchus and do it” that comes to mind.
 
 ## 7: Using AI Tools for our ILPs
@@ -288,7 +284,7 @@ Today lets see if we can get a couple (very different feeling) things sorted:
 
 Plan for Today:
 
-- Go to LinkedIn and Google/Gemini and log in. 
+- Go to LinkedIn and Google/Gemini and log in.
 - Compose 2 distinct multiline prompts for Gemini (or another LLM of your choice) toward creating either a personal statement for your LinkedIn or another professional, public facing text (Cover Letter, etc.). Be sure to include the **3 features** we discussed last time in your *multiline* prompts:
   - Remember, LLM’s are not search engines, getting good responses often means adding some additional sentences of explanation and preference to your instruction or query. (We want to avoid using one line prompts until you get a hang of how these things work, and when they don’t work, if you are not sure if these factors help, do an experiment in two different Gemini windows, one with the following and one without!).
   - **Context:** What is your why and for whom and other w’s? (is this for a company? where will this be shown? who do you want to reach?)
@@ -296,14 +292,14 @@ Plan for Today:
   - **Tone:** how do you want your response and to sound? Do you want a more upbeat, humorous message? Perhaps something more professional or even academic? What level of formality or diction would you like to use? How do you want your reader to feel after reading the response (or your edits to your response)
 - Have fun!
 
-An Example of what we did in class below: 
+An Example of what we did in class below:
 
 What are we trying to write? A coverletter  
 What help are we trying to get from the chatbot? We would like a draft of a coverletter  
 What information do we need to give the chatbot to do its task?  
- Tone: We would like the tone to be professional but with words that are not too full of jargon, or corporate sounding. In the end, we want this coverletter to be friendly and approachable.  
- Format: We would like this draft to be at least 3 paragraphs, with a general introduction connecting our experience to the role, a main body describing some key aspects of our experience in more detail (and how those relate to the job description), and a conclusion that emphasizes our appreciation and excitement for the role.  
- Context: What information would someone (or something, including an ai Chatbot) need to be able to complete this task?  
+Tone: We would like the tone to be professional but with words that are not too full of jargon, or corporate sounding. In the end, we want this coverletter to be friendly and approachable.  
+Format: We would like this draft to be at least 3 paragraphs, with a general introduction connecting our experience to the role, a main body describing some key aspects of our experience in more detail (and how those relate to the job description), and a conclusion that emphasizes our appreciation and excitement for the role.  
+Context: What information would someone (or something, including an ai Chatbot) need to be able to complete this task?  
 I would need to give it a list of experiences (with job titles and descriptions) that I have had, as well as a few achievements or projects that I am proud of.  
 Job Description: either from the employer or summarized by you (perhaps you can even include a document with that information on it!) You could give the text of the advertisement (Links usually wont work on these things for reasons we will talk about, so lets think of it as copy-paste for now).  
 Why you would be a good fit for the job...
@@ -314,7 +310,7 @@ Address and specific contact details of employer (salutation, other technical pa
 
 ### Reflections
 
-1. What did you find challenging or rewarding about writing your prompt? 
+1. What did you find challenging or rewarding about writing your prompt?
 2. When you input the same prompt into each LLM that we are using in class (Gemini, Claude, Copilot, OpenAI etc.) what do you find happens? What are some similarities and differences between the responses?
 3. In terms of Tone, Format, and Context, what do you notice about the responses? Is every component addressed?
 4. How do these responses compare to the 1-line or search-query responses you’ve tried?
@@ -334,8 +330,8 @@ Welcome back from break! For today we will be exploring LinkedIn Learning and co
 
 1. Please sign into LinkedIn and navigate to LinkedInLearning (Should be the button on the upper right of the page) and click [this Link](https://www.linkedin.com/learning-login/share?account=237718738&forceAccount=true&redirect=https%3A%2F%2Fwww%2Elinkedin%2Ecom%2Flearning%2Fpaths%2Fdublin-and-dun-laoghaire-etb-ddletb-foundations-of-ai-for-business%3FshareId=8dd6258c-dfdb-4395-a534-54c07171883b) to navigate to our learning plan
 2. Have a look around! What courses might be interesting to you? Let’s think about what each of your independent learning plans might be for the next few months as we move into applying what we have learned about Prompts to various AI tools.
-3. Toward the end of our session, let’s reflect on what we have done so far and what you would like to accomplish over the next few weeks individually. If you are up for it, have a look at the [Independent Learning Plan Template](teaching/independent-learning-plan/). 
-4. Have a look at this video over the next week! Feel free to pause and ponder, rewatch parts that don’t make sense or note your questions for class! https://www.youtube.com/watch?v=LPZh9BOjkQs
+3. Toward the end of our session, let’s reflect on what we have done so far and what you would like to accomplish over the next few weeks individually. If you are up for it, have a look at the [Independent Learning Plan Template](teaching/independent-learning-plan/).
+4. Have a look at this video over the next week! Feel free to pause and ponder, rewatch parts that don’t make sense or note your questions for class! <https://www.youtube.com/watch?v=LPZh9BOjkQs>
 
 ## 13: Using LinkedIn and AI for our Independent Learning Plans
 
@@ -364,7 +360,7 @@ Today will be a bit of review of some of the concepts and methods we have discus
 ### Review:
 
 - Different boxes, different skills: how different tools, search, chatbots, and more, use and respond to our words differently
-- 3 Parts of a Prompt: 
+- 3 Parts of a Prompt:
 - Prompts and Queries across different tools:
 
 ### Plan for March:

@@ -6,8 +6,8 @@ order: 37
 ---
 ## Organizational Case Study Worksheet: Creative Commons
 
-**Student Name:** _____________________  
-**Date:** _____________________
+**Student Name:** \_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_  
+**Date:** \_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_
 
 ---
 
@@ -25,10 +25,10 @@ order: 37
 
 Before answering the questions below, explore these resources:
 
-- **Creative Commons website:** [https://creativecommons.org/](https://creativecommons.org/)
-- **CC Licenses:** [https://creativecommons.org/licenses/](https://creativecommons.org/licenses/)
+- **Creative Commons website:** <https://creativecommons.org/>
+- **CC Licenses:** <https://creativecommons.org/licenses/>
 - **AI and CC:** Search “Creative Commons AI” or “Creative Commons generative AI”
-- **Global work:** [https://creativecommons.org/network/](https://creativecommons.org/network/)
+- **Global work:** <https://creativecommons.org/network/>
 
 ---
 
@@ -96,7 +96,7 @@ Before submitting, confirm you have:
 - [ ] Cited specific licenses, initiatives, or responses
 - [ ] Proofread for clarity and errors
 - [ ] Included your name and date at the top
-- [ ] Saved as PDF with filename: LastName_FirstName_CreativeCommons.pdf
+- [ ] Saved as PDF with filename: LastName\_FirstName\_CreativeCommons.pdf
 
 ---
 

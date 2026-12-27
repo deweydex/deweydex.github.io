@@ -7,14 +7,14 @@ order: 53
 ## Machine Learning Toward AI Session 2
 
 - 0-45 mins: Notebooks and Tutorials (as much as we get to)
-  - Our goal (which we will supersede): [https://playground.tensorflow.org/](https://playground.tensorflow.org/)
-  - Learning a Line Tutorial: 
+  - Our goal (which we will supersede): <https://playground.tensorflow.org/>
+  - Learning a Line Tutorial:
 
 ::file{title="Tutorial_Learning_a_Line_v2.ipynb" path="downloads/teaching/2025-26/ai-workshops/technical/day-2-and-3/Tutorial_Learning_a_Line_v2.ipynb"}
 
 - 45-90 mins: From Neurons to networks
   - Loss Function and Training Loop Intuition: Loss Surface
-  - Expanding from one neuron to many: Forward pass, Parameter Space, 
+  - Expanding from one neuron to many: Forward pass, Parameter Space,
   - Backwards Pass: Hand-wavey explanation involving “attribution”
   - Data and Training: MNIST
   - Encoding visual “concepts” and connection to LLM Embeddings/embedding space
