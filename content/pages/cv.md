@@ -17,23 +17,24 @@ My educational programmes are built from the ground up, designing outcomes, inte
 
 ## Selected Professional Experience
 
-**Program Lead, Computer Science and Maths Lecturer** · DDLETB, Dublin *2024 – Present*
+**Program Lead, Computer Science and Maths Teacher/Lecturer** · DDLETB (Dublin College Dundrum, Formerly DCFE & Dublin College Blackrock, Formerly BFEI), Dublin, Ireland *2024 – Present*
 
-- Teach Level 5 and 6 computer science, mathematics, web development, databases, AI and study skills
+- Teach Level 5 and 6 modules across computer science, mathematics, web development, databases, AI, research and study skills, communications, and personal and professional development
 - Created and lead the Computer Science and Machine Learning (AI) Foundations programme at Dublin College Dundrum, where learners build the mathematics themselves through code
-- Manage its admissions and induction, and lead work on progression into TU Dublin degrees
-- Shaped curriculum, AI pedagogy and validation documents for the 2+2 programme with TU Dublin
+- Teach through problem-oriented, exploratory work in pairs and small groups, with high learner autonomy and multi-level materials that meet adult learners across diverse entry points
+- Manage Foundations admissions and induction, and lead work on progression into TU Dublin degrees
+- Shaped curriculum, AI pedagogy and QQI validation documentation for the joint 2+2 Computer Networking and Cybersecurity programme with TU Dublin
 - Redesigned database teaching at Dundrum and Blackrock around Python and SQL
-- Integrated Maths for IT with Python programming
+- Integrated Maths for IT with Python, and co-redesigned Object-Oriented Programming for Game Design
 - Lead professional development for colleagues on AI-informed teaching and AI literacy
 - Publish course materials openly at [dewlab](https://deweydex.github.io/dewlab), [everlearning](https://github.com/deweydex/everlearning) and [jsaaron.com](https://jsaaron.com)
 
 **Manager of Tech Programmes** · Youth Employment Services, Toronto *2023 – 2024*
 
-- Led 14 career counselors and instructors serving 300+ youth seeking cybersecurity and cloud credentials
+- Led 14 career counselors and instructors serving 300+ youth seeking credentials in cybersecurity and cloud computing across three government-supported programmes
 - Saved an average of 12 hours per week per team member by optimising programme processes
-- Tripled the percentage of high-quality interviewed candidates with an automated intake system
-- Renegotiated and expanded partnerships with IBM, AWS Restart and Practera
+- Tripled the percentage of high-quality interviewed candidates with an automated Airtable intake system
+- Renegotiated and expanded partnerships with IBM, AWS Restart and Practera, and created new corporate partnerships to secure employment and internships for learners
 - Moved programmes from cohort to continuous intake, effectively tripling capacity
 
 **Tutor Manager & STEM Tutor** · Paper Inc., Toronto *2022 – 2023*
@@ -41,15 +42,16 @@ My educational programmes are built from the ground up, designing outcomes, inte
 - Coached a team of 100 tutors; over 90% of those coached improved their quality review scores
 - Analysed STEM sessions and tutor population to identify correlates of instructional success
 - Developed and delivered a 3-part STEM pedagogy workshop to improve tutor performance
+- Identified opportunities and gaps across STEM sessions (70% of all sessions) using Tableau and Airtable
 
 **Edwin Educator** · Nelson Education Ltd., Toronto *2022 – 2023*
 
-- Created mathematics and coding content for a curriculum-based ed-tech platform
+- Created mathematics and coding content for a curriculum-based ed-tech platform, and shaped strategy for STEM-oriented content beyond role responsibilities
 - Educated teachers on platform capabilities, tailoring presentations to specific stakeholder needs
 
 **Programme Director** · Archetyp Berlin, Prenzlauer Berg *2018 – 2021*
 
-- Grew a café popup into a full community space with podcast studio and arts and education events
+- Grew a café popup into a full community space with podcast studio and arts and education events, hitting two-year membership targets from launch
 - Created technology meetups, exhibitions and a digital literacy programme for community members
 - Closed sponsorships with Acast, National Geographic and Recup, leading to full sponsorship of the studio
 - Prepared the business for sale to a successor after the pandemic suspended in-person events
@@ -77,7 +79,7 @@ My educational programmes are built from the ground up, designing outcomes, inte
 
 **MSc Human-Centered Artificial Intelligence** · Technical University of Dublin *2024 – 2026*
 
-> *Thesis: 'Evaluating the Evaluators: How Are LLM-Based Tutoring Systems Evaluated in STEM Education?'*
+> *Thesis: 'Evaluating the Evaluators: How Are LLM-Based Tutoring Systems Evaluated in STEM Education?', supervised by Dr Keith Quille*
 >
 > *Systematic review of 109 papers, producing an original five-level evaluation maturity spectrum*
 
