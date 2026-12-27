@@ -1,7 +1,8 @@
 """Build the one-page site from content/ into public/index.html. Run: python3 tools/build.py
 content/index.md is the whole front page. Each ## heading in it becomes a section and a link target.
 Blocks are directives, see docs/blocks.md:  ::file{title="..." path="..."}   :::callout{type="tip"} ... :::"""
-import re, html, yaml, markdown, shutil, os, pathlib
+import re, html, json, yaml, markdown, shutil, os, pathlib
+from urllib.parse import unquote
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -153,9 +154,10 @@ header.top{position:sticky;top:0;z-index:10;background:var(--paper);border-botto
 .wrap{max-width:calc(var(--measure) + 2rem);margin:0 auto;padding:0 1rem}
 header.top .wrap{display:flex;flex-wrap:wrap;gap:.2rem 1.2rem;align-items:center;padding:.7rem 1rem;max-width:max(calc(var(--measure) + 2rem),50rem)}
 .brand{font-size:1.1rem;color:var(--ink);text-decoration:none;margin-right:auto}
-nav{display:flex;flex-wrap:wrap;gap:.1rem 1.1rem}
-nav a{color:var(--ink);text-decoration:none;font-size:.95rem;padding:.15rem 0;border-bottom:2px solid transparent}
-nav a:hover,nav a.on{color:var(--accent);border-bottom-color:var(--accent)}
+header.top nav{display:flex;flex-wrap:wrap;gap:.1rem 1.1rem}
+header.top nav a{color:var(--ink);text-decoration:none;font-size:.95rem;padding:.15rem 0;border-bottom:2px solid transparent}
+header.top nav a:hover,header.top nav a.on{color:var(--accent);border-bottom-color:var(--accent)}
+main{overflow-wrap:break-word}main a,main :not(pre)>code{overflow-wrap:anywhere}
 section{scroll-margin-top:5.5rem;padding-top:1rem}section+section{border-top:1px solid var(--line);margin-top:2.5rem}
 h1{font-weight:normal;font-size:2rem;line-height:1.2;margin:2.2rem 0 .4rem}
 h2{font-weight:normal;font-size:1.55rem;line-height:1.3;margin:1.2rem 0 .6rem}h3{font-weight:normal;font-size:1.25rem;line-height:1.35;margin:2rem 0 .3rem;color:var(--accent)}
@@ -208,6 +210,29 @@ footer{border-top:1px solid var(--line);margin-top:4rem;padding:1.5rem 0;color:v
 .look-reset{width:100%;min-height:2.6rem;margin-top:.3rem;border:1px solid var(--accent);border-radius:999px;background:none;color:var(--accent);font:600 .9rem var(--font-ui);cursor:pointer}
 .look :focus-visible,.look-btn:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 @media print{.look,.look-btn{display:none!important}}
+main :is(h2,h3,h4)[id]{scroll-margin-top:5rem}@media(max-width:34rem){main :is(h2,h3,h4)[id]{scroll-margin-top:1rem}}
+.toc details{margin:1rem 0 1.4rem}.toc summary{font:600 .95rem var(--font-ui);gap:.5rem}.toc summary::after{content:'+';color:var(--accent);font-size:1.15rem;margin-left:auto}.toc details[open] summary::after{content:'\2013'}html.toc-side .toc summary::after{content:none}
+.toc ol,.toc-sheet ol{list-style:none;margin:.1rem 0 .7rem;padding:0;font:.9rem/1.35 var(--font-ui);letter-spacing:normal;word-spacing:normal}
+.toc ol ol,.toc-sheet ol ol{margin:0 0 0 .85rem}
+.toc ol a,.toc-sheet ol a{display:block;padding:.3rem .6rem;border-left:2px solid var(--line);color:var(--ink);text-decoration:none}
+.toc ol ol a,.toc-sheet ol ol a{color:var(--muted);font-size:.86rem}
+.toc ol a:hover,.toc-sheet ol a:hover{color:var(--accent)}
+.toc ol a.on,.toc-sheet ol a.on{border-left-color:var(--accent);color:var(--accent);font-weight:600}
+.toc a:focus-visible,.toc-sheet a:focus-visible,.toc-pill:focus-visible,.toc-x:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.toc .toc-top{display:none}.toc.side-only{display:none}
+html.toc-side .toc{display:block;position:fixed;z-index:5;overflow:auto;overscroll-behavior:contain;scrollbar-width:thin;padding-bottom:1rem}
+html.toc-side .toc details{background:none;border:0;padding:0;margin:0}
+html.toc-side .toc summary{pointer-events:none;list-style:none;min-height:0;padding:0 0 .5rem .6rem;font:600 .74rem var(--font-ui);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+html.toc-side .toc summary::-webkit-details-marker{display:none}
+html.toc-side .toc .toc-top{display:block;margin:.2rem 0 0 .6rem;font:.85rem var(--font-ui);color:var(--muted)}
+.toc-pill{position:fixed;z-index:55;right:1rem;bottom:1rem;display:inline-flex;align-items:center;gap:.45rem;min-height:2.75rem;padding:0 1.1rem;border:1px solid var(--line);border-radius:999px;background:var(--card);color:var(--ink);font:600 .9rem var(--font-ui);box-shadow:0 4px 14px rgb(0 0 0/.16);cursor:pointer}
+.toc-pill [aria-hidden]{color:var(--accent);font-size:1.05rem}.toc-pill[aria-expanded=true]{border-color:var(--accent)}
+.toc-sheet{position:fixed;z-index:60;left:.6rem;right:.6rem;bottom:.6rem;max-height:min(70vh,34rem);overflow:auto;overscroll-behavior:contain;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:12px;box-shadow:0 10px 30px rgb(0 0 0/.22);padding:0 .9rem .6rem}
+@media(min-width:34rem){.toc-sheet{left:auto;right:1rem;bottom:4.4rem;width:min(22rem,calc(100vw - 2rem))}}
+.toc-sheet-head{display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;background:var(--card);padding:.45rem 0 .3rem;font:600 1rem var(--font-ui)}
+.toc-x{font:1.5rem/1 var(--font-ui);width:2.4rem;height:2.4rem;border:0;border-radius:6px;background:none;color:var(--ink);cursor:pointer}
+:root[data-toc=off] .toc{display:none!important}
+@media print{.toc,.toc-pill,.toc-sheet{display:none!important}}
 """
 
 # The Appearance panel. Each choice is kept in the browser under one key, and only when it is not
@@ -254,7 +279,7 @@ def look_css(prefix):
             + f"@media(prefers-color-scheme:dark){{:root[data-contrast=high]:not([data-theme=light]){{{hc_dark}}}}}" + fonts + rest)
 
 LOOK_HEAD = """<script>(function(){var r=document.documentElement,K='deweydex:appearance';
-window.__look={key:K,apply:function(s){['theme','contrast','font','accent','spacing','width'].forEach(function(k){s[k]?r.setAttribute('data-'+k,s[k]):r.removeAttribute('data-'+k)});
+window.__look={key:K,apply:function(s){['theme','contrast','font','accent','spacing','width','toc'].forEach(function(k){s[k]?r.setAttribute('data-'+k,s[k]):r.removeAttribute('data-'+k)});
 s.size?r.style.setProperty('--text-size',s.size+'px'):r.style.removeProperty('--text-size');s.leading?r.style.setProperty('--leading',s.leading):r.style.removeProperty('--leading')}};
 try{window.__look.apply(JSON.parse(localStorage.getItem(K)||'{}'))}catch(e){}})();</script>"""
 
@@ -276,6 +301,7 @@ def look_panel():
             + rng("leading", "Line spacing", 1.3, 2.3, 0.05, 1.65, "")
             + seg("spacing", "Space between letters and words", [("", "Normal"), ("wide", "Wide"), ("wider", "Wider")])
             + seg("width", "Line width", [("narrow", "Narrow"), ("", "Medium"), ("wide", "Wide")])
+            + seg("toc", "Contents of long pages, on a wide screen", [("", "Right"), ("left", "Left"), ("off", "Hidden")])
             + f"<fieldset><legend>Colour of links and headings</legend><div class='seg'>{swatches}</div></fieldset>"
             + "<button type='button' class='look-reset'>Back to the usual look</button></div>")
 
@@ -298,7 +324,7 @@ document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!p.hidden)c
 document.addEventListener('click',function(e){if(!p.hidden&&!p.contains(e.target)&&!b.contains(e.target))close(false)});
 window.addEventListener('storage',function(e){if(e.key===L.key){L.apply(load());if(!p.hidden)sync()}});})();"""
 JS = """
-const links=[...document.querySelectorAll('nav a[href^="#"]')];
+const links=[...document.querySelectorAll('header.top nav a[href^="#"]')];
 if('IntersectionObserver' in window){
   const io=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){
     links.forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+e.target.id));}});},
@@ -415,6 +441,76 @@ groups.forEach(function(g){var hit=!q||g.els.some(function(e){return e.textConte
 g.els.forEach(function(e){e.hidden=!hit});if(hit&&q){shown++;g.els.forEach(function(e){mark(e,q)})}});
 note.textContent=!q?'':shown?(shown+(shown===1?' part of this page mentions':' parts of this page mention')+' “'+raw+'”.'):'Nothing on this page mentions “'+raw+'”.'})})();"""
 
+# A page with three headings or more gets a list of them. On a screen wide enough, it stands beside
+# the text (on the right unless the reader chose otherwise in Appearance) and marks where the reader
+# is. On a narrower screen it is a box at the top that opens, and a Contents button appears once the
+# reader has scrolled past it. Class pages already list their weeks in the search box, so there the
+# list only appears beside the text and from the button.
+def toc_nav(body_html, side_only=False):
+    heads = [(int(l), i, html.unescape(re.sub(r"<[^>]+>", "", t)).strip().rstrip(":"))
+             for l, i, t in re.findall(r'<h([23])[^>]*\bid="([^"]+)"[^>]*>(.*?)</h\1>', body_html, re.S)]
+    if len(heads) < 3: return ""
+    top = min(l for l, _, _ in heads)
+    groups = []
+    for l, i, t in heads:
+        if l > top and groups: groups[-1][1].append((i, t))
+        else: groups.append(((i, t), []))
+    link = lambda i, t: f"<a href='#{esc(i)}'>{esc(t)}</a>"
+    items = "".join(f"<li>{link(*g)}" + (f"<ol>{''.join(f'<li>{link(*k)}</li>' for k in kids)}</ol>" if kids else "") + "</li>" for g, kids in groups)
+    return (f"<nav class='toc{' side-only' if side_only else ''}' aria-label='On this page' data-toc><details><summary>On this page</summary>"
+            f"<ol>{items}</ol><a class='toc-top' href='#top'>&uarr; Back to the top</a></details></nav>")
+
+TOC_JS = """(function(){var nav=document.querySelector('nav[data-toc]');if(!nav)return;
+if(/[?&]edit(=|&|$)/.test(location.search)){nav.hidden=true;return}
+var r=document.documentElement,box=nav.querySelector('details'),main=document.querySelector('main'),head=document.querySelector('header.top'),sideOnly=nav.classList.contains('side-only'),side=false,ticking=false,first=true;
+var sheet=document.createElement('div');sheet.className='toc-sheet';sheet.hidden=true;sheet.setAttribute('role','dialog');sheet.setAttribute('aria-label','On this page');
+sheet.innerHTML='<div class="toc-sheet-head"><span>On this page</span><button type="button" class="toc-x" aria-label="Close">&times;</button></div>';
+sheet.appendChild(nav.querySelector('ol').cloneNode(true));
+var pill=document.createElement('button');pill.type='button';pill.className='toc-pill';pill.hidden=true;pill.setAttribute('aria-expanded','false');
+pill.innerHTML='<span aria-hidden="true">&#9776;</span>Contents';document.body.appendChild(sheet);document.body.appendChild(pill);
+function links(c){return[].slice.call(c.querySelectorAll('ol a'))}
+var A=links(nav),B=links(sheet),H=A.map(function(a){return document.getElementById(decodeURIComponent(a.hash.slice(1)))}),many=A.length>14;
+function em(){return parseFloat(getComputedStyle(r).fontSize)||16}
+function stuck(){return head&&getComputedStyle(head).position==='sticky'?head.offsetHeight:0}
+function keep(c,a){var t=a.offsetTop,b=t+a.offsetHeight,m=2*em();if(t<c.scrollTop+m)c.scrollTop=t-m;else if(b>c.scrollTop+c.clientHeight-m)c.scrollTop=b-c.clientHeight+m}
+function spy(){ticking=false;var y=stuck()+1.6*em(),cur=-1;
+for(var i=0;i<H.length;i++){var h=H[i];if(!h||!h.offsetParent)continue;if(h.getBoundingClientRect().top<=y)cur=i;else break}
+[[A,nav],[B,sheet]].forEach(function(p){var L=p[0];L.forEach(function(a,i){var on=i===cur;a.classList.toggle('on',on);on?a.setAttribute('aria-current','location'):a.removeAttribute('aria-current');a.parentNode.hidden=!!(H[i]&&H[i].hidden)});
+if(many){var top=cur<0?null:L[cur].parentNode;top=top&&(top.parentNode.closest('li')||top);[].forEach.call(p[1].querySelectorAll('li>ol'),function(ol){ol.hidden=ol.parentNode!==top})}});
+if(cur>=0){if(side)keep(nav,A[cur]);if(!sheet.hidden)keep(sheet,B[cur])}
+var mark=sideOnly?(document.querySelector('[data-find]')||nav.parentNode.querySelector('h1')):box;
+pill.hidden=side||r.getAttribute('data-toc')==='off'||(sheet.hidden&&!(mark&&mark.getBoundingClientRect().bottom<0))}
+function layout(){var mode=r.getAttribute('data-toc')||'',R=main.getBoundingClientRect(),pad=parseFloat(getComputedStyle(main).paddingLeft)||0,k=em(),gap=2.5*k,left=mode==='left',
+room=left?R.left+pad-gap-k:r.clientWidth-(R.right-pad)-gap-k,was=side;side=mode!=='off'&&room>=9.5*k;
+var hold=side!==was&&!sideOnly?(first&&location.hash&&document.getElementById(decodeURIComponent(location.hash.slice(1))))||H.filter(function(h){return h&&h.offsetParent&&h.getBoundingClientRect().top<=stuck()+1.6*k}).pop():null,y0=hold&&hold.getBoundingClientRect().top;
+r.classList.toggle('toc-side',side);
+if(side){close(false);var w=Math.min(room,16*k);nav.style.width=w+'px';nav.style.left=(left?R.left+pad-gap-w:R.right-pad+gap)+'px';nav.style.top=(stuck()+1.2*k)+'px';nav.style.maxHeight='calc(100vh - '+(stuck()+2.2*k)+'px)';box.open=true}
+else{nav.style.width=nav.style.left=nav.style.top=nav.style.maxHeight='';if(was)box.open=false}
+if(hold)scrollBy({top:hold.getBoundingClientRect().top-y0,behavior:'instant'});first=false;spy()}
+function open(){sheet.hidden=false;pill.setAttribute('aria-expanded','true');spy();var a=sheet.querySelector('a.on')||B[0];if(a)a.focus({preventScroll:true})}
+function close(back){if(sheet.hidden)return;sheet.hidden=true;pill.setAttribute('aria-expanded','false');if(back)pill.focus()}
+pill.addEventListener('click',function(){sheet.hidden?open():close(true)});
+sheet.querySelector('.toc-x').addEventListener('click',function(){close(true)});
+sheet.addEventListener('click',function(e){if(e.target.closest('a'))close(false)});
+nav.querySelector('summary').addEventListener('click',function(e){if(side)e.preventDefault()});
+document.addEventListener('keydown',function(e){if(e.key==='Escape')close(true)});
+document.addEventListener('click',function(e){if(!sheet.hidden&&!sheet.contains(e.target)&&!pill.contains(e.target))close(false)});
+document.addEventListener('input',function(e){if(e.target.id==='find-q')setTimeout(spy,0)});
+addEventListener('scroll',function(){if(!ticking){ticking=true;requestAnimationFrame(spy)}},{passive:true});
+addEventListener('resize',layout);
+new MutationObserver(layout).observe(r,{attributes:true,attributeFilter:['style','data-toc','data-width','data-font','data-spacing']});
+layout()})();"""
+
+# The editor shows which pages use each file in downloads/, so a file already on the site can be
+# linked again rather than uploaded twice. The build records it here and writes it to files.json.
+USES = {}
+def note_uses(html_text, title, url):
+    for h in re.findall(r"(?:href|src)=['\"]([^'\"]+)", html_text):
+        p = unquote(re.split(r"[#?]", html.unescape(h))[0]).replace("../", "").lstrip("./")
+        if p.startswith("downloads/") and [title, url] not in USES.setdefault(p, []):
+            USES[p].append([title, url])
+
+note_uses(home, "Front page", "")
 pages = 0
 for slug, (f, rel, m, b) in ALL.items():
     CURRENT[0] = f"content/pages/{rel}"
@@ -430,15 +526,20 @@ for slug, (f, rel, m, b) in ALL.items():
                  + (f"<span class='n'>{esc(km.get('summary',''))}</span>" if km.get("summary") else "") + "</li>" for s, km in kids) + "</ul>") if kids else ""
     body_html = render(b)
     local_links_ok(body_html, CURRENT[0])
+    note_uses(body_html, m["title"], slug + "/")
     find_html = find_box(body_html) if m.get("up") == "teaching" and m.get("listed", True) else ""
+    toc = toc_nav(body_html, side_only=bool(find_html))
     inner = (f"<section id='top' data-src='content/pages/{rel}'><p class='crumb'>{crumb}</p>"
-             f"<h1>{esc(m['title'])}</h1><p class='lede'>{esc(m.get('summary',''))}</p>{kids_html}{find_html}{prefixed(body_html, prefix)}</section>"
-             + (f"<script>{FIND_JS}</script>" if find_html else ""))
+             f"<h1>{esc(m['title'])}</h1><p class='lede'>{esc(m.get('summary',''))}</p>{kids_html}{toc}{find_html}{prefixed(body_html, prefix)}</section>"
+             + (f"<script>{FIND_JS}</script>" if find_html else "") + (f"<script>{TOC_JS}</script>" if toc else ""))
     d = PUBLIC / slug; d.mkdir(parents=True, exist_ok=True)
     (d / "index.html").write_text(shell(m["title"] + " | " + SITE['name'], m.get('summary',''), inner, prefix, f"content/pages/{rel}"), encoding="utf-8")
     pages += 1
 if (CONTENT / "downloads").exists():
     shutil.copytree(CONTENT / "downloads", PUBLIC / "downloads")
+    index = {f.relative_to(CONTENT).as_posix(): {"size": f.stat().st_size, "pages": USES.get(f.relative_to(CONTENT).as_posix(), [])}
+             for f in sorted((CONTENT / "downloads").rglob("*")) if f.is_file()}
+    (PUBLIC / "files.json").write_text(json.dumps({"files": index}, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
 if (CONTENT / "assets").exists():
     shutil.copytree(CONTENT / "assets", PUBLIC / "assets")
 viewers = 0
