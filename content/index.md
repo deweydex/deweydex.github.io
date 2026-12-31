@@ -8,19 +8,19 @@ My projects often start as something I notice might help my students or colleagu
 
 ### [Teaching](teaching/)
 
-Classrooms, questions and the occasional glorious tangent. Computer science, mathematics, and whatever else we need to make sense of them.
+Classrooms, questions and the occasional glorious tangent: computer science, mathematics and beyond.
 
 ### [Current projects](projects/#current-projects)
 
-Things I am tinkering with, most of them built because a class needed something that did not exist yet.
+Works in progress, mostly born from gaps spotted in class.
 
-### [My CV](cv/)
+### [CV](cv/)
 
-Where I have been, and what I got up to while I was there.
+Places, posts, studies, talks and publications.
 
-### [My code on GitHub](https://github.com/deweydex)
+### [Code on GitHub](https://github.com/deweydex)
 
-The workshop floor, shavings and all.
+The workshop floor, sawdust included.
 
 ## About
 
