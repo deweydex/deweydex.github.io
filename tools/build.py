@@ -562,16 +562,17 @@ def shell(title, summary, inner, prefix, src="", page="page", hue="tangerine", h
 
 # "Current stuff" is drawn as tiles: each ### heading, linked to where it leads, and the text
 # under it. They stay ordinary Markdown, so they can be rewritten in the editor.
-def tiles(text):
+def tiles(text, hues=("tangerine", "sky", "lilac", "straw", "sage", "rose")):
+    text, *after = re.split(r"(?m)^---\s*$", text, maxsplit=1)  # what follows a --- goes under the tiles
     intro, *rest = re.split(r"(?m)^### +(.+?) *$", text)
     out = []
     for i, (head, words) in enumerate(zip(rest[::2], rest[1::2])):
         link = re.fullmatch(r"\[(.+)\]\((\S+)\)", head)
         if not link: fail(f"content/index.md: the tile heading '{head}' needs a link, like ### [Teaching](teaching/).")
         title, url = link.groups()
-        hue = ["tangerine", "sky", "lilac", "straw", "sage", "rose"][i % 6]
+        hue = hues[i % len(hues)]
         out.append(f"<li data-hue='{hue}'><a href='{esc(url)}'>{esc(title)}</a><div class='n'>{render(words)}</div></li>")
-    return render(intro) + (f"<ul class='kids'>{''.join(out)}</ul>" if out else "")
+    return render(intro) + (f"<ul class='kids'>{''.join(out)}</ul>" if out else "") + render("".join(after))
 
 meta, body = parse(CONTENT / "index.md")
 CURRENT[0] = "content/index.md"
@@ -584,7 +585,7 @@ NAV_HUE = {"current-stuff": "straw", **{n["id"]: n["colour"] for n in SITE["nav"
 for title, text in zip(parts[1::2], parts[2::2]):
     sid = slugify(title); hue = f" data-hue='{NAV_HUE[sid]}'" if sid in NAV_HUE else ""
     wave = f"<figure class='wave-octo octo-pic'>{octo('wave', False)}</figure>" if sid == "contact" else ""
-    secs.append(f"<section id='{sid}'{hue}><h2>{esc(title)}</h2>{wave}{tiles(text) if sid == 'current-stuff' else render(text)}</section>")
+    secs.append(f"<section id='{sid}'{hue}><h2>{esc(title)}</h2>{wave}{tiles(text) if sid == 'current-stuff' else tiles(text, ('rose', 'sage')) if sid == 'contact' else render(text)}</section>")
 for n in SITE["nav"]:
     if "href" in n: continue
     if n["id"] not in {slugify(t) for t in parts[1::2]}: fail(f"The navigation links to #{n['id']}, but index.md has no ## heading that becomes it.")

@@ -36,8 +36,14 @@ Most of my earlier teaching materials belong to the organisations I made them fo
 
 ## Contact
 
-To reach me about a class, write to my college address, [joshuaaaron@dcfe.ie](mailto:joshuaaaron@dcfe.ie), or send me a message on Teams. For anything else, use the form.
+### [About a class](mailto:joshuaaaron@dcfe.ie)
 
-::link{title="Write to me through a form" url="https://tally.so/r/Z9jMYa" note="Opens a short form that reaches me by email"}
+Email joshuaaaron@dcfe.ie or send a message on Teams.
+
+### [Anything else](https://tally.so/r/Z9jMYa)
+
+A short form for projects, workshops and other questions.
+
+---
 
 If you are asking about a project, please include a rough timeline and budget as well as whatever description you feel comfortable sharing. If you represent a public school or a nonprofit and worry about cost, please write anyway. I am confident that we can find an arrangement that suits your context.
