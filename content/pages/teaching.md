@@ -5,7 +5,7 @@ summary: My classes for 2026–27 at Dublin College Dundrum. Some pages cover mo
 parent: top
 parent_title: Home
 ---
-The newest week is at the top of each class page, and a file from class sits under the week it was handed out.
+On each class page, a file from class sits under the week it was handed out.
 
 To reach me about a class, write to my college address, [joshuaaaron@dcfe.ie](mailto:joshuaaaron@dcfe.ie), or send me a message on Teams.
 

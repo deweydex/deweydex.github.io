@@ -1,7 +1,7 @@
 ---
 slug: teaching/compsci-and-ml-l5
 title: Computer Science and Machine Learning L5
-summary: Maths and web done differently. The newest week is at the top.
+summary: Maths and web done differently.
 up: teaching
 order: 3
 colour: sage

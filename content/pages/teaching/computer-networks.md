@@ -1,7 +1,7 @@
 ---
 slug: teaching/computer-networks
 title: Computer Networks 2+2
-summary: Maths and programming done differently. The newest week is at the top.
+summary: Maths and programming done differently.
 up: teaching
 order: 4
 colour: straw

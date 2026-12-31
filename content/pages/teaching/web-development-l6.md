@@ -1,7 +1,7 @@
 ---
 slug: teaching/web-development-l6
 title: Web Development L6
-summary: Web Development 6N1277. The newest week is at the top.
+summary: Web Development 6N1277.
 up: teaching
 order: 2
 colour: lilac
