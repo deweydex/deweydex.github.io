@@ -6,13 +6,21 @@ I teach computer science, mathematics, critical literacy, and the foundations of
 
 ## What I am working on
 
-This year I teach L5 Computer Science, Web Development L6, Computer Science and Machine Learning L5, Computer Networks 2+2, Research and Study Skills, and AI for Business. Each class has its own page under [Teaching](teaching/).
+### [Teaching](teaching/)
 
-Alongside the classes I am building tools for them, among them [dewlab](https://deweydex.github.io/dewlab), where students learn programming, mathematics, databases and web development in the browser, and [dewcode](https://dewcode.ie/), a notebook for learning to program. I also run AI literacy workshops for teachers and parents. All of these are described under [current projects](projects/#current-projects).
+Classrooms, questions and the occasional glorious tangent. Computer science, mathematics, and whatever else we need to make sense of them.
 
-::link{title="My CV" url="cv/" note="Experience, education, talks and publications"}
+### [Current projects](projects/#current-projects)
 
-::link{title="My code on GitHub" url="https://github.com/deweydex" note="github.com/deweydex"}
+Things I am tinkering with, most of them built because a class needed something that did not exist yet.
+
+### [My CV](cv/)
+
+Where I have been, and what I got up to while I was there.
+
+### [My code on GitHub](https://github.com/deweydex)
+
+The workshop floor, shavings and all.
 
 ## About
 
