@@ -93,7 +93,7 @@ Submit a GitHub repository URL containing:
 
 ### Documentation Requirements
 
-#### [planning.md](http://planning.md) Must Include
+#### `planning.md` Must Include
 
 1. Portfolio purpose and target audience
 2. Content plan for the landing page
@@ -105,7 +105,7 @@ Submit a GitHub repository URL containing:
 8. Explanation of 4 HTML tags you’ll use
 9. Explanation of 4 CSS properties you’ll implement
 
-#### [readme.md](http://readme.md) Must Include
+#### `readme.md` Must Include
 
 1. Overview of portfolio purpose
 2. Description of page contents

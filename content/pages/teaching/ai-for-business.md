@@ -18,8 +18,6 @@ Format: this is the format (meaning everything from using bullet points and emoj
 
 Goal: concretely what you want to achieve—not what you want to do, and not what you think needs to happen, and not anything about what you like. Concretely is partially addressed by the other three categories above! (Format, tone, context…) but also might be something measurable (a document that summarizes the following…) or something physical (an image that represents something specific).
 
-## I will update this week! Sorry about that!
-
 ## Week 1 & 2
 
 ### My Email: [joshuaaaron@dcfe.ie](mailto:joshuaaaron@dcfe.ie)

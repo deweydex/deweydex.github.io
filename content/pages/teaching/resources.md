@@ -85,7 +85,6 @@ listed: false
 
 ### Tutorial Repositories
 
-- **[AIML Tutorials Step by Step](https://deweydex.github.io/AIML_WA/)** — Step-by-step web authoring tutorials created for the AIML Web Authoring class; fork or download the whole repository to use the template. *From: AIML Web Authoring*
 - **[Learn HTML, CSS, GitHub, and More](https://deweydex.github.io/WADB_Tutorials/)** — Additional tutorials covering HTML, CSS, and GitHub for students who want to go further. *From: AIML Web Authoring*
 
 ### Going Further

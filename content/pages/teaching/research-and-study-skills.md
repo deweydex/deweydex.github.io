@@ -8,13 +8,13 @@ colour: rose
 ---
 ## Briefs (Also On Moodle)
 
-::file{title="news media brief 2" path="downloads/teaching/research-and-study-skills/news_media_brief_2.docx"}
+::file{title="News media brief 2" path="downloads/teaching/research-and-study-skills/news_media_brief_2.docx"}
 
 ## Guides and Tools:
 
 ::file{title="News Media sustainability investigation worksheet 3" path="downloads/teaching/research-and-study-skills/news_media_sustainability_investigation_worksheet_3.docx"}
 
-::file{title="news media guide 4" path="downloads/teaching/research-and-study-skills/news_media_guide_4.docx"}
+::file{title="News media guide 4" path="downloads/teaching/research-and-study-skills/news_media_guide_4.docx"}
 
 ## December 10
 
@@ -24,9 +24,9 @@ For this it might be helpful to use the following sheet which we will use both t
 
 ::file{title="News Media sustainability investigation worksheet 3" path="downloads/teaching/research-and-study-skills/news_media_sustainability_investigation_worksheet_3.docx"}
 
-::file{title="news media brief 2" path="downloads/teaching/research-and-study-skills/news_media_brief_2.docx"}
+::file{title="News media brief 2" path="downloads/teaching/research-and-study-skills/news_media_brief_2.docx"}
 
-::file{title="news media guide 4" path="downloads/teaching/research-and-study-skills/news_media_guide_4.docx"}
+::file{title="News media guide 4" path="downloads/teaching/research-and-study-skills/news_media_guide_4.docx"}
 
 ## December 3
 
@@ -36,7 +36,7 @@ Today we went through our world in data and selected two datasets based on two c
 
 For Next Week:
 
-1. Please select at least 2 claims form the brief that you find interesting and engaging and find corresponding pages on [https://ourworldindata.org](https://ourworldindata.org) to ground your claims
+1. Please select at least 2 claims from the brief that you find interesting and engaging and find corresponding pages on [https://ourworldindata.org](https://ourworldindata.org) to ground your claims
 2. Have a read through of the Breakdown and Guide below, fill in whatever parts of the breakdown you find useful
 
 **New version of brief at the top (minimal changes based on our discussion—just lengthened the presentation so folks weren’t worried about going over the time).**

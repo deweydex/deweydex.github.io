@@ -53,7 +53,7 @@ Submit GitHub repository URL (same repo from Assignment 1) containing:
 
 - project\_planning.md
 - project\_readme.md
-- [maintenance.md](http://maintenance.md)
+- `maintenance.md`
 - [testing.md](http://testing.md)
 
 **Assets:**
