@@ -204,7 +204,7 @@ a.card .k{font:600 .78rem var(--font-ui);letter-spacing:.08em;text-transform:upp
 .callout.info{border-left-color:#2b6cb0}.callout.info::before{content:"Information";color:#2b6cb0}
 .callout.warning{border-left-color:#b7791f}.callout.warning::before{content:"Warning";color:#b7791f}
 .callout>p:last-child{margin-bottom:0}
-a.dl-btn{background:var(--accent);color:var(--paper);min-height:2.75rem;padding:0 1.3rem}a.dl-btn::after{content:" \2197"}
+a.dl-btn{background:var(--accent);color:var(--paper);min-height:2.75rem;padding:0 1.3rem}a.dl-btn::after{content:" ↗"}
 details{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:.1rem 1rem;margin:1rem 0}summary{cursor:pointer;min-height:2.4rem;display:flex;align-items:center;font-weight:600}
 .pdf iframe{width:100%;height:32rem;border:1px solid var(--line);border-radius:6px;background:#fff}
 table{border-collapse:collapse;width:100%;display:block;overflow-x:auto}td,th{border:1px solid var(--line);padding:.4rem .7rem;text-align:left}
@@ -249,7 +249,7 @@ footer{border-top:1px solid var(--line);margin-top:4rem;padding:1.5rem 0;color:v
 .look :focus-visible,.look-btn:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 @media print{.look,.look-btn{display:none!important}}
 main :is(h2,h3,h4)[id]{scroll-margin-top:5rem}@media(max-width:34rem){main :is(h2,h3,h4)[id]{scroll-margin-top:1rem}}
-.toc details{margin:1rem 0 1.4rem}.toc summary{font:600 .95rem var(--font-ui);gap:.5rem}.toc summary::after{content:'+';color:var(--accent);font-size:1.15rem;margin-left:auto}.toc details[open] summary::after{content:'\2013'}html.toc-side .toc summary::after{content:none}
+.toc details{margin:1rem 0 1.4rem}.toc summary{font:600 .95rem var(--font-ui);gap:.5rem}.toc summary::after{content:'+';color:var(--accent);font-size:1.15rem;margin-left:auto}.toc details[open] summary::after{content:'−'}html.toc-side .toc summary::after{content:none}
 .toc ol,.toc-sheet ol{list-style:none;margin:.1rem 0 .7rem;padding:0;font:.9rem/1.35 var(--font-ui);letter-spacing:normal;word-spacing:normal}
 .toc ol ol,.toc-sheet ol ol{margin:0 0 0 .85rem}
 .toc ol a,.toc-sheet ol a{display:block;padding:.3rem .6rem;border-left:2px solid var(--line);color:var(--ink);text-decoration:none}
@@ -763,7 +763,12 @@ for slug, (f, rel, m, b) in ALL.items():
     find_html = find_box(body_html, prefix) if is_class else ""
     kind = "class" if is_class else slug if slug in ("teaching", "projects", "cv") else "page"
     here = next((n["href"] for n in SITE["nav"] if n.get("href", "").rstrip("/") == slug.split("/")[0]), "")
-    toc = toc_nav(body_html, side_only=bool(find_html))
+    # On the Teaching page, text above a --- rule goes over the class tiles, and the
+    # rule then separates them from the rest, which is short enough to need no contents panel.
+    above, rule, below = body_html.partition("<hr />") if slug == "teaching" else ("", "", body_html)
+    if rule: kids_html, body_html = prefixed(above, prefix) + kids_html + "<hr />", below
+    else: body_html = above + rule + below
+    toc = "" if rule else toc_nav(body_html, side_only=bool(find_html))
     inner = (f"<section id='top' data-src='content/pages/{rel}'><p class='crumb'>{crumb}</p>"
              f"<h1>{esc(m['title'])}</h1><p class='lede'>{esc(m.get('summary',''))}</p>{kids_html}{toc}{find_html}{prefixed(body_html, prefix)}</section>"
              + (f"<script>{FIND_JS}</script>" if find_html else "") + (f"<script>{TOC_JS}</script>" if toc else ""))

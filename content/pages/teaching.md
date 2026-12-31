@@ -5,9 +5,13 @@ summary: My classes for 2026–27 at Dublin College Dundrum. Some pages cover mo
 parent: top
 parent_title: Home
 ---
-Each class group has a page, and some pages cover more than one module. The newest week is at the top, and a file from class sits under the week it was handed out. To find something from earlier in the year, scroll down, or use the search box near the top of a class page, where there is one.
+The newest week is at the top of each class page, and a file from class sits under the week it was handed out.
 
 To reach me about a class, write to my college address, [joshuaaaron@dcfe.ie](mailto:joshuaaaron@dcfe.ie), or send me a message on Teams.
+
+---
+
+Below the classes are the AI literacy workshops I run for teachers, a few guides that are useful in any class, and the materials from earlier years.
 
 ### AI workshops for teachers
 
