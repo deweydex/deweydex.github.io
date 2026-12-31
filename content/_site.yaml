@@ -6,6 +6,6 @@ footer: "<p>Joshua Aaron, Dublin. Teaching material is shared under <a href='htt
 nav:
   - {href: teaching/, title: Teaching, colour: tangerine}
   - {href: projects/, title: Projects, colour: sky}
-  - {id: about, title: About, colour: sage}
   - {href: cv/, title: CV, colour: lilac}
   - {id: contact, title: Contact, colour: rose}
+  - {id: about, title: About, colour: sage}

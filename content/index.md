@@ -2,7 +2,7 @@
 title: Joshua Aaron
 summary: I am an insatiable learner based in Ireland, though I come from lots of places. If you are looking for my teaching material, my thoughts on education, or a way to reach me for work, you have come to the right place.
 ---
-## Current projects and teaching
+## Current stuff
 
 My projects often start as something I notice might help my students or colleagues (or is a tool I can't find for my own teaching): then they grow into something general enough that hopefully by posting them publicly they prove useful for other teachers and learners.
 

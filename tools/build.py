@@ -560,7 +560,7 @@ def shell(title, summary, inner, prefix, src="", page="page", hue="tangerine", h
 <main class="wrap">{inner}</main>
 <footer><div class="wrap">{mark}<div>{SITE['footer']}</div></div></footer><a class="to-top" href="#top" aria-label="Back to top" hidden>&uarr;</a><script>{js}{LOOK_JS}{FOLD_JS}{TOP_JS}</script>{kjs}</body></html>"""
 
-# "Current projects and teaching" is drawn as tiles: each ### heading, linked to where it leads, and the text
+# "Current stuff" is drawn as tiles: each ### heading, linked to where it leads, and the text
 # under it. They stay ordinary Markdown, so they can be rewritten in the editor.
 def tiles(text):
     intro, *rest = re.split(r"(?m)^### +(.+?) *$", text)
@@ -580,11 +580,11 @@ parts = re.split(r"(?m)^## +(.+?) *$", body)   # [intro, title, text, title, tex
 home_intro = render(parts[0])
 secs = []
 # a section's colour comes from its menu entry; the tiles' section is not in the menu
-NAV_HUE = {"current-projects-and-teaching": "straw", **{n["id"]: n["colour"] for n in SITE["nav"] if "id" in n and n.get("colour")}}
+NAV_HUE = {"current-stuff": "straw", **{n["id"]: n["colour"] for n in SITE["nav"] if "id" in n and n.get("colour")}}
 for title, text in zip(parts[1::2], parts[2::2]):
     sid = slugify(title); hue = f" data-hue='{NAV_HUE[sid]}'" if sid in NAV_HUE else ""
     wave = f"<figure class='wave-octo octo-pic'>{octo('wave', False)}</figure>" if sid == "contact" else ""
-    secs.append(f"<section id='{sid}'{hue}><h2>{esc(title)}</h2>{wave}{tiles(text) if sid == 'current-projects-and-teaching' else render(text)}</section>")
+    secs.append(f"<section id='{sid}'{hue}><h2>{esc(title)}</h2>{wave}{tiles(text) if sid == 'current-stuff' else render(text)}</section>")
 for n in SITE["nav"]:
     if "href" in n: continue
     if n["id"] not in {slugify(t) for t in parts[1::2]}: fail(f"The navigation links to #{n['id']}, but index.md has no ## heading that becomes it.")

@@ -16,9 +16,9 @@ Tone: how you would like the LLM to respond to you. Also, this is about how (wit
 
 Format: this is the format (meaning everything from using bullet points and emoji, to a word doc, to modifying an existing template) that you would like your answer to be in.
 
-Goal: concretely what you want to achieve—not what you want to do, and not what you think needs to happen, and not anything about what you like. Concretely is partially addressed by the other three categories above! (Format, tone, context…) but also might be something measureable (a document that summarizes the following…) or something physical (an image that represents something specific).
+Goal: concretely what you want to achieve—not what you want to do, and not what you think needs to happen, and not anything about what you like. Concretely is partially addressed by the other three categories above! (Format, tone, context…) but also might be something measurable (a document that summarizes the following…) or something physical (an image that represents something specific).
 
-## I will update this this week! Sorry about that!
+## I will update this week! Sorry about that!
 
 ## Week 1 & 2
 

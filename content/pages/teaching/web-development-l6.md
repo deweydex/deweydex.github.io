@@ -8,7 +8,7 @@ colour: lilac
 ---
 ## Tuesday December 15th:
 
-UPDATE: Due Date on webiste assignment extended to January 9th!
+UPDATE: Due Date on website assignment extended to January 9th!
 
 OPTIONAL: Feel free to come in for feedback on your website, otherwise you are welcome to just work on that at home and submit.
 
