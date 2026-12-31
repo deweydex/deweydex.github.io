@@ -47,7 +47,7 @@ Extenuating Circumstances, “Compassionate Consideration”:
 
 - Illness: if there is a doctors note that specifies long term ailment (meaning longer than 3 days)
 - Death in the Family: Usually 3 days, however, often the number of days relates to how “close” in blood relation you were to the person. EG: parent or sibling 5 days, grandparents 3 days, other stuff 1 day... note: friends often not included
-- Emergency: Car crash, etc. dont bet on it—notify immediately
+- Emergency: Car crash, etc. don't bet on it—notify immediately
 - Mental Health: look up forms especially for exams!
 
 These can lead to extensions but are different things:

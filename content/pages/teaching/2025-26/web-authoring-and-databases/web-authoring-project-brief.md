@@ -84,7 +84,7 @@ You will submit a link to a GitHub repository containing all website files and c
 
 ## Detailed Requirements
 
-### Planning Documentation ([planning.md](http://planning.md))
+### Planning Documentation (`planning.md`)
 
 Your planning documentation must include:
 
@@ -121,7 +121,7 @@ Your planning documentation must include:
 - Brief explanation of why you chose these tools
 - Any code generators or frameworks considered
 
-### Website Documentation ([readme.md](http://readme.md))
+### Website Documentation (`readme.md`)
 
 Your readme must include:
 
@@ -134,7 +134,7 @@ Your readme must include:
 - Credits and attributions for resources used
 - Brief reflection on what you learned
 
-### Maintenance Documentation ([maintenance.md](http://maintenance.md))
+### Maintenance Documentation (`maintenance.md`)
 
 Your maintenance documentation must include:
 
@@ -253,7 +253,7 @@ Table 12
 - Repository name should be descriptive (e.g., “web-authoring-project-2025” or “wa-final-project”)
 - All required files must be present and properly organized
 - Website should be deployed via GitHub Pages or equivalent hosting
-- Include deployment URL in your [readme.md](http://readme.md)
+- Include deployment URL in your `readme.md`
 
 ### **Pre-Submission Checklist:**
 
@@ -267,7 +267,7 @@ Table 12
 
 ## Resources
 
-You may consult tutorials, reference materials, and documentation while developing your website. However, all code you submit must be written by you. If you adapt code from a tutorial or other source, document this in your [planning.md](http://planning.md) with proper attribution.
+You may consult tutorials, reference materials, and documentation while developing your website. However, all code you submit must be written by you. If you adapt code from a tutorial or other source, document this in your `planning.md` with proper attribution.
 
 Recommended resources include MDN Web Docs, CSS-Tricks, and W3Schools for technical reference. For design inspiration, study professional websites in your chosen topic area, but do not copy their designs directly.
 
@@ -278,7 +278,7 @@ All work submitted must be your own. While collaboration and discussion with cla
 If you use code snippets from tutorials or documentation, this is acceptable provided you:
 
 1. Understand the code completely and can explain how it works
-2. Document the source in your [planning.md](http://planning.md) file
+2. Document the source in your `planning.md` file
 3. Adapt the code to your specific needs rather than copying it verbatim
 
 [Under Construction: Resources](teaching/2025-26/web-authoring-and-databases/web-authoring-project-brief/resources/)

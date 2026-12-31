@@ -471,7 +471,7 @@ April: Exam Review and Final Assignment submissions
 
 Today we are going to go through the Maths Australia Placement Test:
 
-The goal is to see where you fall, where your gaps are and where you struggle. If you dont know the answer to a question, feel free to put I don’t know, if you get through a test, go ahead and go to the next one. If you get through lots of them, great! If you are struggling with the first one, also great! We will get you where you need to be for this course and we will make sure that everyone goes at their own pace, while keeping the class together when discussing important ideas and connections between areas of math and computer science.
+The goal is to see where you fall, where your gaps are and where you struggle. If you don't know the answer to a question, feel free to put I don’t know, if you get through a test, go ahead and go to the next one. If you get through lots of them, great! If you are struggling with the first one, also great! We will get you where you need to be for this course and we will make sure that everyone goes at their own pace, while keeping the class together when discussing important ideas and connections between areas of math and computer science.
 
 NOTE: You do not need a calculator for the first 3 tests (not sure about the 4th-6th)
 

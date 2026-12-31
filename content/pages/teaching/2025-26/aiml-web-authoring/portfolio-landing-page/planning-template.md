@@ -4,7 +4,7 @@ title: Assignment 1 Planning Template
 up: teaching/2025-26/aiml-web-authoring/portfolio-landing-page
 order: 19
 ---
-## [planning.md](http://planning.md) Template
+## `planning.md` Template
 
 ### Portfolio Landing Page Planning Document
 

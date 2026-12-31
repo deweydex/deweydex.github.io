@@ -491,7 +491,7 @@ Portfolio Structure:
 - \[Section/content]
 - \[Continue listing planned readme sections]
 
-#### [maintenance.md](http://maintenance.md)
+#### `maintenance.md`
 
 **What maintenance recommendations will you make?**
 

@@ -4,7 +4,7 @@ title: Assignment 1 Readme Template
 up: teaching/2025-26/aiml-web-authoring/portfolio-landing-page
 order: 20
 ---
-## [readme.md](http://readme.md) Template
+## `readme.md` Template
 
 ### Portfolio Landing Page Documentation
 
