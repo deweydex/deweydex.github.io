@@ -24,14 +24,14 @@ Replace the placeholder text with your own detailed responses. The more thought 
 
 ### 1. Portfolio Purpose and Audience
 
-#### What is the purpose of your portfolio landing page?
+#### What Is the Purpose of Your Portfolio Landing Page?
 
 *Think about: What do you want visitors to understand when they land on your page? What impression should they have?*
 
 **Your answer:**  
 \[Write 2-3 sentences explaining the purpose of your portfolio]
 
-#### Who is your target audience?
+#### Who Is Your Target Audience?
 
 *Think about: Who will visit your portfolio? Teachers? Other students? Future employers? How does knowing your audience affect your design choices?*
 
@@ -42,7 +42,7 @@ Replace the placeholder text with your own detailed responses. The more thought 
 
 ### 2. Content Planning
 
-#### What will you include on your landing page?
+#### What Will You Include on Your Landing Page?
 
 *Required elements: Introduction to yourself, overview of your four ML projects, navigation to project pages*
 
@@ -132,11 +132,11 @@ Replace the placeholder text with your own detailed responses. The more thought 
 
 ### 4. Navigation Structure
 
-#### Where will navigation appear on your page?
+#### Where Will Navigation Appear on Your Page?
 
 \[Describe the location and appearance of your navigation]
 
-#### What links will your navigation include?
+#### What Links Will Your Navigation Include?
 
 1. \[Link text] → \[Destination]
 2. \[Link text] → \[Destination]
@@ -145,11 +145,11 @@ Replace the placeholder text with your own detailed responses. The more thought 
 
 *Note: Links to project pages can initially be placeholders (neuron.html, language.html, etc.) even though those pages don’t exist yet*
 
-#### How will you indicate to users where they are?
+#### How Will You Indicate to Users Where They Are?
 
 \[Will you highlight the current page? Use different styling for the active link?]
 
-#### Why did you choose this navigation structure?
+#### Why Did You Choose This Navigation Structure?
 
 *Think about: Is it easy to understand? Can users quickly find what they need? Does the organization make sense?*
 
@@ -159,7 +159,7 @@ Replace the placeholder text with your own detailed responses. The more thought 
 
 ### 5. Wireframes
 
-#### Wireframe sketches
+#### Wireframe Sketches
 
 *Required: Include wireframe(s) showing your planned layout. This can be hand-drawn and photographed, created in* [draw.io](http://draw.io), or made with any wireframing tool.
 
@@ -169,7 +169,7 @@ Replace the placeholder text with your own detailed responses. The more thought 
 **Mobile wireframe (if different from desktop):**  
 \[Insert image or describe: “See wireframe-mobile.png”]
 
-#### Wireframe annotations
+#### Wireframe Annotations
 
 **Header area:**  
 \[What elements are in the header and how are they arranged?]
@@ -193,7 +193,7 @@ Replace the placeholder text with your own detailed responses. The more thought 
 
 ### 6. Technologies and Tools
 
-#### Development tools you plan to use
+#### Development Tools You Plan to Use
 
 **Text editor:** \[VS Code, Sublime Text, etc.]
 
@@ -207,7 +207,7 @@ Replace the placeholder text with your own detailed responses. The more thought 
 
 **Other tools:** \[Any other tools you’ll use?]
 
-#### Why did you choose these tools?
+#### Why Did You Choose These Tools?
 
 \[Briefly explain your tool choices - 2-3 sentences]
 
@@ -217,7 +217,7 @@ Replace the placeholder text with your own detailed responses. The more thought 
 
 *Required: List and explain at least 4 HTML elements you’ll use effectively*
 
-#### Element 1: [Element name, e.g., `<header>`]
+#### Element 1: [Element Name, e.g., `<header>`]
 
 **Purpose:** \[What does this element do?]
 
@@ -225,7 +225,7 @@ Replace the placeholder text with your own detailed responses. The more thought 
 
 **Why it’s appropriate:** \[Why is this the right semantic element for this purpose?]
 
-#### Element 2: \[Element name]
+#### Element 2: \[Element Name]
 
 **Purpose:** \[What does this element do?]
 
@@ -233,7 +233,7 @@ Replace the placeholder text with your own detailed responses. The more thought 
 
 **Why it’s appropriate:** \[Why is this the right semantic element for this purpose?]
 
-#### Element 3: \[Element name]
+#### Element 3: \[Element Name]
 
 **Purpose:** \[What does this element do?]
 
@@ -241,7 +241,7 @@ Replace the placeholder text with your own detailed responses. The more thought 
 
 **Why it’s appropriate:** \[Why is this the right semantic element for this purpose?]
 
-#### Element 4: \[Element name]
+#### Element 4: \[Element Name]
 
 **Purpose:** \[What does this element do?]
 
@@ -249,7 +249,7 @@ Replace the placeholder text with your own detailed responses. The more thought 
 
 **Why it’s appropriate:** \[Why is this the right semantic element for this purpose?]
 
-#### Additional elements (if explaining more than 4):
+#### Additional Elements (If Explaining More Than 4):
 
 \[Continue the pattern above for any additional elements]
 
@@ -259,7 +259,7 @@ Replace the placeholder text with your own detailed responses. The more thought 
 
 *Required: List and explain at least 4 CSS properties or techniques you plan to implement*
 
-#### Property/Technique 1: \[e.g., “Flexbox for navigation layout”]
+#### Property/Technique 1: \[e.g., “Flexbox for Navigation Layout”]
 
 **What it does:** \[Explain the property or technique]
 
@@ -267,7 +267,7 @@ Replace the placeholder text with your own detailed responses. The more thought 
 
 **Why you chose it:** \[What makes this the right approach for your needs?]
 
-#### Property/Technique 2: \[Property or technique name]
+#### Property/Technique 2: \[Property or Technique Name]
 
 **What it does:** \[Explain the property or technique]
 
@@ -275,7 +275,7 @@ Replace the placeholder text with your own detailed responses. The more thought 
 
 **Why you chose it:** \[What makes this the right approach for your needs?]
 
-#### Property/Technique 3: \[Property or technique name]
+#### Property/Technique 3: \[Property or Technique Name]
 
 **What it does:** \[Explain the property or technique]
 
@@ -283,7 +283,7 @@ Replace the placeholder text with your own detailed responses. The more thought 
 
 **Why you chose it:** \[What makes this the right approach for your needs?]
 
-#### Property/Technique 4: \[Property or technique name]
+#### Property/Technique 4: \[Property or Technique Name]
 
 **What it does:** \[Explain the property or technique]
 
@@ -291,7 +291,7 @@ Replace the placeholder text with your own detailed responses. The more thought 
 
 **Why you chose it:** \[What makes this the right approach for your needs?]
 
-#### Additional properties/techniques (if explaining more than 4):
+#### Additional Properties/Techniques (If Explaining More Than 4):
 
 \[Continue the pattern above for any additional properties or techniques]
 
@@ -327,7 +327,7 @@ Replace the placeholder text with your own detailed responses. The more thought 
 - [Citation 1: e.g., “W3C. (2024). CSS Specifications. <https://www.w3.org/Style/CSS/specs.en.html>”]
 - \[Citation 2]
 
-#### Why does this evolution matter for your portfolio?
+#### Why Does This Evolution Matter for Your Portfolio?
 
 *Think about: How do modern HTML/CSS capabilities make your portfolio better than it could have been with older versions?*
 
@@ -337,7 +337,7 @@ Replace the placeholder text with your own detailed responses. The more thought 
 
 ### 10. Implementation Plan
 
-#### What order will you build things in?
+#### What Order Will You Build Things In?
 
 *Think about: Will you create HTML structure first, then add CSS? Will you build one section at a time? What’s your strategy?*
 
@@ -349,11 +349,11 @@ Replace the placeholder text with your own detailed responses. The more thought 
 
 **Step 4:** \[Continue with your planned steps…]
 
-#### When will you test and validate?
+#### When Will You Test and Validate?
 
 \[Describe when you’ll use W3C validators and test in browsers]
 
-#### What challenges do you anticipate?
+#### What Challenges Do You Anticipate?
 
 *Think about: What seems difficult? What are you unsure about? What might cause problems?*
 

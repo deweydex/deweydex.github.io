@@ -89,7 +89,7 @@ Copy of Table 42
 
 ### Grading Criteria
 
-#### Written Plan Components (10% total)
+#### Written Plan Components (10% Total)
 
 **Complete Calendar (2%):**
 
@@ -121,7 +121,7 @@ Copy of Table 42
 - **1 point:** Goals stated with minimal contingency planning
 - **0 points:** Unclear or missing
 
-#### Presentation Components (15% total)
+#### Presentation Components (15% Total)
 
 **Presentation Clarity (5%):**
 

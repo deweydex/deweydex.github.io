@@ -31,13 +31,13 @@ You will receive a case study worksheet with resources (budget documents, blog p
 
 A written analysis (600–1200 words) addressing:
 
-#### Part A: The Organisation (200–500 words)
+#### Part A: The Organisation (200–500 Words)
 
 1. **Mission and Structure** — What does this organisation do? How is it structured?
 2. **Recent Challenge** — What significant change or challenge has it faced?
 3. **Stakeholder Tensions** — Who has competing interests? (staff, volunteers, funders, users, public)
 
-#### Part B: Critical Analysis (200–500 words)
+#### Part B: Critical Analysis (200–500 Words)
 
 1. **Organisational Change (LO 6)** — How did the organisation handle change? What worked? What didn’t?
 2. **Conflict and Resolution (LO 7)** — What conflicts emerged? How were they addressed (or not)?

@@ -24,19 +24,19 @@ Complete this **after you’ve finished your complete portfolio**. This is more 
 
 ### 1. Complete Portfolio Overview
 
-#### What is your ML documentation portfolio?
+#### What Is Your ML Documentation Portfolio?
 
 *Describe the entire five-page website and its purpose*
 
 **Your answer:**  
 \[Write 3-4 sentences explaining your complete portfolio]
 
-#### How do the five pages work together?
+#### How Do the Five Pages Work Together?
 
 **Your answer:**  
 \[Explain how the pages are interconnected and how users navigate between them]
 
-#### What makes this portfolio effective?
+#### What Makes This Portfolio Effective?
 
 **Your answer:**  
 \[Describe what works well about your multi-page portfolio - 2-3 sentences]
@@ -116,7 +116,7 @@ Complete this **after you’ve finished your complete portfolio**. This is more 
 **Special features:**  
 \[Anything particularly effective on this page?]
 
-#### Portfolio Overview (overview\.html)
+#### Portfolio Overview (Overview\.html)
 
 **Purpose:**  
 \[What role does this overview page serve?]
@@ -276,7 +276,7 @@ Complete this **after you’ve finished your complete portfolio**. This is more 
 
 **Other tools:** \[Any other tools]
 
-#### Code Generators (if used)
+#### Code Generators (If Used)
 
 **Generators used:** \[List any, or “None”]
 

@@ -11,13 +11,13 @@ Click or tap the little triangle/arrow on the left to collapse/expand the conten
 
 [The Humble Banana](teaching/2025-26/research-and-study-skills/the-humble-banana/)
 
-#### Brief 2: News Media Sustainability Project: Due date Extended to April 17th
+#### Brief 2: News Media Sustainability Project: Due Date Extended to April 17th
 
 ::file{title="news_media_sustainability_brief.docx" path="downloads/teaching/2025-26/research-and-study-skills/news_media_sustainability_brief.docx"}
 
 ::file{title="News_Media_sustainability_investigation_worksheet.docx" path="downloads/teaching/2025-26/research-and-study-skills/News_Media_sustainability_investigation_worksheet.docx"}
 
-#### Brief 3: Reflection Portfolio: Due date April 17th
+#### Brief 3: Reflection Portfolio: Due Date April 17th
 
 ::file{title="Semester_Reflection_Portfolio_FINAL.docx" path="downloads/teaching/2025-26/research-and-study-skills/Semester_Reflection_Portfolio_FINAL.docx"}
 
@@ -31,7 +31,7 @@ Click or tap the little triangle/arrow on the left to collapse/expand the conten
 
 It has been a blast learning with you these past months! To finish off we will have time for some teams presentations and feedback during class. If you would like some one on one feedback outside of our normal class time, go ahead and book some time on teams with me—I am also (usually) available after or before your exams so feel free to book time with me then as well.
 
-## Spring Break until April 13!
+## Spring Break Until April 13!
 
 If you have any questions or concerns I will not be available for most of the break but I will do my best the Monday I get back to address any issues or inquiries that arise! :)
 
@@ -47,7 +47,7 @@ Here are all three briefs just for clarity, if you have not submitted the Banana
 
 [The Humble Banana](teaching/2025-26/research-and-study-skills/the-humble-banana/)
 
-#### Brief 2: News Media Sustainability Project: Due date Extended to April 17th
+#### Brief 2: News Media Sustainability Project: Due Date Extended to April 17th
 
 ::file{title="news_media_sustainability_brief.docx" path="downloads/teaching/2025-26/research-and-study-skills/news_media_sustainability_brief.docx"}
 
@@ -55,13 +55,13 @@ Here are all three briefs just for clarity, if you have not submitted the Banana
 
 ::file{title="Semester_Review_Worksheet_Landscape.docx" path="downloads/teaching/2025-26/research-and-study-skills/Semester_Review_Worksheet_Landscape.docx"}
 
-#### Brief 3: Reflection Portfolio: Due date April 17th
+#### Brief 3: Reflection Portfolio: Due Date April 17th
 
 ::file{title="Semester_Reflection_Portfolio_FINAL.docx" path="downloads/teaching/2025-26/research-and-study-skills/Semester_Reflection_Portfolio_FINAL.docx"}
 
 ## Week of March 16
 
-### No Class because of St. Patrick’s Day
+### No Class Because of St. Patrick’s Day
 
 #### Final Brief on Moodle, Due April 19th, if you need an extension please contact me by April 17th—as we are nearing the end of the grading period!
 
@@ -365,7 +365,7 @@ Framing Project
 - An Irish Equivalent: <https://www.webwise.ie/teachers/digital_literacy/>
 - Media Literacy more broadly<https://thecrashcourse.com/topic/medialiteracy/>
 
-#### A look at Sources and Evidence:
+#### A Look at Sources and Evidence:
 
 - <https://youtu.be/hxhbOvR2TGk>
 - Part of This Series: Have a look on your own time! :) <https://www.youtube.com/watch?v=L4aNmdL3Hr0&list=PL8dPuuaLjXtN07XYqqWSKpPrtNDiCHTzU>
@@ -383,7 +383,7 @@ On a new word doc please answer the following questions and go through the proce
 
 **Homework:** After you have answered those questions, please write a 150-250 word reflection on what was easy or difficult about this these questions and this task: what was unexpected? How did you verify your source? If you had to challenge or critique how you went about answering those questions, what would you say?
 
-### How we use and judge sources:
+### How We Use and Judge Sources:
 
 Video activity:
 
@@ -403,7 +403,7 @@ My name is Josh—together we will embark on an adventure in how we know what we
 
 If you have had a research and study skills class in the past, you might find that my interpretation is a bit different than your prior experiences.
 
-### What we will (broadly) cover:
+### What We Will (Broadly) Cover:
 
 - Understand how we know what we know: what research means and how we do it!
 - Understand sources and how to use them
@@ -411,13 +411,13 @@ If you have had a research and study skills class in the past, you might find th
 - Understand how to fool people with statistics (and maybe why lots of us don’t like the S word)
 - Understand different types of arguments and how they relate to sources
 
-### How you will be assessed this year:
+### How You Will Be Assessed This Year:
 
 40% Skills Demonstrations: in class
 
 60% Portfolio/Collection of Work: in and outside of class with 1:1 feedback
 
-### Next, let’s do something a bit quiet and relaxed on this Tuesday:
+### Next, Let’s Do Something a Bit Quiet and Relaxed on This Tuesday:
 
 Please fill out the following form. Note, the more you type, the better I can understand your situation and tailor assignments and feedback to your specific background, circumstances and goals.
 

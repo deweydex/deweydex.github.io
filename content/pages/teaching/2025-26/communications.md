@@ -148,13 +148,13 @@ Lets’s use the following prompts to discuss [this YouTube Video](https://www.y
 
 ## September 15
 
-### Welcome to communications!
+### Welcome to Communications!
 
 My name is Josh—together we will embark on an adventure in communications this year!
 
 If you have had communications in the past, you might find that my interpretation is a bit different than your prior experiences.
 
-### What we will (broadly) cover:
+### What We Will (Broadly) Cover:
 
 - Understanding Tone and Register
 - Some types of communication that might prove useful
@@ -162,13 +162,13 @@ If you have had communications in the past, you might find that my interpretatio
 - How we might relate to others in our professional lives to achieve our specific goals
 - What new tools are available that might make various forms of communication easier (and which might make things tricky or more difficult)
 
-### How you will be assessed this year:
+### How You Will Be Assessed This Year:
 
 50% Skills Demonstrations: in class
 
 50% Collection of Work: in and outside of class with 1:1 feedback
 
-### Next, let’s do something a bit quiet and relaxed on this Monday Morning:
+### Next, Let’s Do Something a Bit Quiet and Relaxed on This Monday Morning:
 
 Please fill out the following form. Note, the more you type, the better I can understand your situation and tailor assignments and feedback to your specific background, circumstances and goals.
 

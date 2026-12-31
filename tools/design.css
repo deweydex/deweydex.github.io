@@ -65,6 +65,9 @@ mark.hit{background:var(--straw);color:#261D31;border-radius:4px}
 main hr,[data-page=home] main>div>section+section::before{content:"";display:block;width:1rem;height:1rem;border:0;border-radius:50%;margin:2.8rem 0 2.6rem .15rem;padding:0;
   background:var(--hue);box-shadow:1.55rem 0 0 -.17rem var(--hue),2.85rem 0 0 -.33rem var(--hue)}
 [data-page=home] main>div>section+section{border-top:0;margin-top:3.2rem;padding-top:0}
+/* the cards follow straight on from the top: no heading, so no separator */
+[data-page=home] main>div>section#cards{margin-top:2.2rem}[data-page=home] main>div>section#cards::before{display:none}
+#cards .kids{margin-top:0}
 
 /* the front page: the octopus is the picture, in front of a round lens of sky */
 [data-page=home] main #top h1::before{display:none}
@@ -72,10 +75,14 @@ main hr,[data-page=home] main>div>section+section::before{content:"";display:blo
 :root[data-theme=dark][data-page=home] main #top h1{color:var(--tangerine)}
 .hero-octo{position:relative;isolation:isolate;margin:1.6rem auto 0;width:min(82%,22rem)}
 .hero-octo::before{content:"";position:absolute;z-index:-1;left:50%;top:44%;width:86%;aspect-ratio:1;border-radius:50%;transform:translate(-50%,-50%);background:var(--lens);box-shadow:inset 0 0 0 .35rem color-mix(in srgb,var(--hue) 70%,transparent)}
-@media(min-width:62rem){
-  [data-page=home] main #top{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.9fr);column-gap:3.5rem;align-items:center;
-    width:min(60rem,100vw - 4rem);margin-left:calc(50% - min(30rem,50vw - 2rem))}
+/* side by side where there is room, inside the same column as the rest of the page so the edges line up */
+@media(min-width:52rem){
+  [data-page=home] main #top{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);column-gap:1.5rem;align-items:center}
   [data-page=home] main #top>*{grid-column:1}
+  /* the front page is wider than a reading page; it still follows the width chosen under Appearance */
+  [data-page=home] main,[data-page=home] main.wrap,[data-page=home] main .wrap,[data-page=home] footer .wrap{max-width:calc(var(--measure) + 17rem)}
+  [data-page=home] .kids{grid-template-columns:repeat(2,minmax(0,1fr))}
+  [data-page=home] main #top h1{font-size:clamp(2.6rem,1rem + 3vw,4rem);white-space:nowrap}
   [data-page=home] main #top>.hero-octo{grid-column:2;grid-row:1/span 6;width:100%;margin:1.5rem 0 0}
 }
 /* by Contact the octopus waves from the top of the first card */
@@ -195,3 +202,11 @@ footer .mark{display:block;width:3.4rem;flex:none}
   header.top .look-btn{position:fixed;top:.6rem;right:1rem;z-index:40;box-shadow:0 6px 18px -8px rgb(0 0 0/.45)}
   section,main :is(h2,h3,h4)[id]{scroll-margin-top:3.6rem}
 }
+
+/* the front page has no menu bar: its cards and buttons lead everywhere. Appearance stays top right. */
+[data-page=home] header.top{position:fixed;top:0;right:0;left:auto;background:none;border:0;z-index:40}
+[data-page=home] header.top .wrap{display:block;width:auto;padding:.6rem 1rem}
+[data-page=home] header.top :is(.brand,nav){display:none}
+[data-page=home] header.top .look-btn{box-shadow:0 6px 18px -8px rgb(0 0 0/.45)}
+[data-page=home] main #top{scroll-margin-top:0}
+main h1 .sub{display:block;font-size:.5em;line-height:1.3;margin-top:.25em;color:var(--muted)}

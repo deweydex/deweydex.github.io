@@ -1,6 +1,6 @@
 ---
 slug: teaching/ai-for-business/prompt-guides
-title: Prompt guides
+title: Prompt Guides
 summary: Working out what a chatbot needs from us, with a cover letter as the example.
 up: teaching/ai-for-business
 order: 1

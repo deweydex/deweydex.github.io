@@ -32,9 +32,9 @@ Before answering the questions below, explore these resources:
 
 ---
 
-### Analysis Questions (800-1000 words total)
+### Analysis Questions (800-1000 Words Total)
 
-#### 1. Understanding the Organization (150-200 words)
+#### 1. Understanding the Organization (150-200 Words)
 
 - What does Mozilla do? Who do they serve?
 - How is Mozilla organized? (Look at their website - what teams or divisions do they have?)
@@ -44,7 +44,7 @@ Before answering the questions below, explore these resources:
 
 ---
 
-#### 2. Organizational Challenge (200-250 words)
+#### 2. Organizational Challenge (200-250 Words)
 
 - What major challenge or change has Mozilla faced recently?
 - How did Mozilla leadership communicate this change?
@@ -55,7 +55,7 @@ Before answering the questions below, explore these resources:
 
 ---
 
-#### 3. Decision-Making and Resources (200-250 words)
+#### 3. Decision-Making and Resources (200-250 Words)
 
 - What difficult decisions has Mozilla had to make between its mission and financial sustainability?
 - How does Mozilla allocate its budget and resources? (What do they spend money on?)
@@ -65,7 +65,7 @@ Before answering the questions below, explore these resources:
 
 ---
 
-#### 4. Management and Structure (150-200 words)
+#### 4. Management and Structure (150-200 Words)
 
 - How does Mozilla balance different priorities (browser development, privacy advocacy, open source work)?
 - What challenges does Mozilla face in managing teams during organizational change?
@@ -75,7 +75,7 @@ Before answering the questions below, explore these resources:
 
 ---
 
-#### 5. Personal Reflection (100-150 words)
+#### 5. Personal Reflection (100-150 Words)
 
 - What surprised you about how Mozilla operates?
 - How does this case study connect to your own career interests or development?

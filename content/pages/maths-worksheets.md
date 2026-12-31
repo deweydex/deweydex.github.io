@@ -1,13 +1,13 @@
 ---
 slug: maths-worksheets
-title: Maths worksheets
+title: Maths Worksheets
 summary: Eighteen worksheets that run from fractions to probability, each as a PDF to print and a TeX file to change.
 ---
 I wrote these worksheets for learners who have a complicated history with mathematics and who now want to use it in programming and machine learning. Each one asks many short questions, then asks the learner to explain what they noticed. The questions grow from routine practice into puzzles and real uses, so a teacher can stop at the point that suits the class.
 
 A PDF is the version to print. A TeX file is the source, and TeX is a typesetting language for mathematics that you can open in any LaTeX editor, such as Overleaf, and change to fit your own class. Answer keys are not on this page. If you teach with these worksheets and want one, write to me from the contact section on the front page.
 
-### Fractions and algebra
+### Fractions and Algebra
 
 ::sheet{title="Worksheet 1: Fractions" pdf="downloads/maths/01_fractions_standard.pdf" tex="downloads/maths/01_fractions_standard.tex" outline="Adding, multiplying and dividing numerical and algebraic fractions, then simplifying fractions inside fractions. It ends with questions about how a fraction behaves and a few multi-step problems."}
 
@@ -15,7 +15,7 @@ A PDF is the version to print. A TeX file is the source, and TeX is a typesettin
 
 ::sheet{title="Worksheet 1B: Fractions in the wild" pdf="downloads/maths/01b_fractions_wild.pdf" tex="downloads/maths/01b_fractions_wild.tex" outline="Fractions as they appear in special relativity, Bayes' theorem, entropy, machine learning, exponential growth and geometric series. It suits learners who ask why they need fractions at all."}
 
-### Lines, vectors and quadratics
+### Lines, Vectors and Quadratics
 
 ::sheet{title="Worksheet 2A: Lines, coordinates and vectors" pdf="downloads/maths/02a_lines_coordinates_vectors.pdf" tex="downloads/maths/02a_lines_coordinates_vectors.tex" outline="Points on a plane, vectors, slope, equations of lines and systems of linear equations."}
 
@@ -27,7 +27,7 @@ A PDF is the version to print. A TeX file is the source, and TeX is a typesettin
 
 ::sheet{title="Worksheet 3D: Graphing quadratics" pdf="downloads/maths/03d_graphing.pdf" tex="downloads/maths/03d_graphing.tex" outline="The parabola, how stretches and shifts change it, vertex form and standard form, and what roots and the discriminant look like on a graph. A short GeoGebra reference closes the sheet."}
 
-### Derivatives and integrals
+### Derivatives and Integrals
 
 ::sheet{title="Worksheet 4A: Derivatives and integrals as inverse operations" pdf="downloads/maths/04a_derivatives_integrals_inverse.pdf" tex="downloads/maths/04a_derivatives_integrals_inverse.tex" outline="The power rule in both directions, why an integral carries a &#x22;+C&#x22;, and how the two operations undo each other. It ends with a preview of the Fundamental Theorem of Calculus."}
 
@@ -49,11 +49,11 @@ A PDF is the version to print. A TeX file is the source, and TeX is a typesettin
 
 ::sheet{title="Worksheet 5E: Laws of sines and cosines" pdf="downloads/maths/05e_laws_sines_cosines.pdf" tex="downloads/maths/05e_laws_sines_cosines.tex" outline="Solving triangles that have no right angle, finding their area, and applying the laws to practical problems."}
 
-### Statistics and probability
+### Statistics and Probability
 
 ::sheet{title="Worksheet 6A: Statistics and probability" pdf="downloads/maths/06a_statistics_probability.pdf" tex="downloads/maths/06a_statistics_probability.tex" outline="Mean, median and mode, range, variance and standard deviation, basic probability and counting principles. It ends with questions drawn from machine learning."}
 
-### Worksheet 2B as a notebook
+### Worksheet 2B as a Notebook
 
 Worksheet 2B is a notebook, not a printed sheet. It lets a learner explore messy data and straight-line trends as running code. It comes in two forms, one for Jupyter and one for marimo, which are two kinds of notebook that run Python in a browser.
 

@@ -6,7 +6,7 @@ up: teaching
 order: 6
 colour: tangerine
 ---
-## Thinking Through our First Prompts:
+## Thinking Through Our First Prompts:
 
 We are attempting to *introduce* Procedural Friction to our prompting over the coming weeks!
 
@@ -28,7 +28,7 @@ Over the course of this year, we will explore a series of concepts, tools and be
 
 This is where our class summaries, reflection questions and other assignments will be posted, and you are welcome to email me with any questions or if you would like feedback on your assignments beyond what we discuss in class. After our initial explorations and building a solid digital foundation, some of the material of this course can be found on LinkedIn Learning (link and classroom forthcoming).  Looking forward to learning with you!
 
-### Introductions: Who am I and Who are You?
+### Introductions: Who Am I and Who Are You?
 
 On a sheet of paper please write the following in bullet point form:
 
@@ -65,7 +65,7 @@ I am surprised at how quickly the educational applications of AI have been rolle
 
 #### Example Translation
 
-### Some Questions for us to Consider
+### Some Questions for Us to Consider
 
 1. How do we determine a tool is fit to purpose?
 2. What data questions might we ask of Machine Learning Applications?
@@ -76,9 +76,9 @@ I am surprised at how quickly the educational applications of AI have been rolle
 7. How can an AI/ML application save me time or effort? Where should we be skeptical of time-saving promises?
 8. How can we gain the computer literacy needed to be able to use these tools?
 
-### Questions for me?
+### Questions for Me?
 
-### For next week:
+### For Next Week:
 
 ### Establishing Baselines:
 
@@ -114,8 +114,8 @@ The text discusses how AI and ML are used in everyday apps, urging users to expl
 | Tools use AI/ML in various ways to assist in task completion |
 | Optional account creation on platforms for professional goals |
 
-#### Tool 5: Simpler Language (with some emotional difficulties)
+#### Tool 5: Simpler Language (With Some Emotional Difficulties)
 
 Before we talk about how Artificial Intelligence (AI) and Machine Learning (ML) work, let's check out some tools together. Many apps we use every day actually use AI and ML without us knowing. When we look at an app, we can think about three things: when to use it, what problems can come up, and how to use it safely. As we explore these apps, we can ask: what does the app do and how? What information does it gather, and how is it used? The tools below use AI/ML in different ways to help you with tasks. You might already have accounts on some of these sites, and while making an account for this course is optional, it could be helpful for your job.
 
-#### Tool 6: Elaborate (Whoa boy):
+#### Tool 6: Elaborate (Whoa Boy):

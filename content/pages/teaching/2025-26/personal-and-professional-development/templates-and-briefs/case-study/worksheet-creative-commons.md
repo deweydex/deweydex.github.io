@@ -32,9 +32,9 @@ Before answering the questions below, explore these resources:
 
 ---
 
-### Analysis Questions (800-1000 words total)
+### Analysis Questions (800-1000 Words Total)
 
-#### 1. Understanding the Organization (150-200 words)
+#### 1. Understanding the Organization (150-200 Words)
 
 - What does Creative Commons do? What are CC licenses?
 - How is Creative Commons organized globally? (Network, affiliates, headquarters)
@@ -44,7 +44,7 @@ Before answering the questions below, explore these resources:
 
 ---
 
-#### 2. Organizational Challenge (200-250 words)
+#### 2. Organizational Challenge (200-250 Words)
 
 - How has AI-generated content challenged Creative Commons’ traditional approach?
 - What questions arise when AI trains on CC-licensed content?
@@ -55,7 +55,7 @@ Before answering the questions below, explore these resources:
 
 ---
 
-#### 3. Decision-Making and Resources (200-250 words)
+#### 3. Decision-Making and Resources (200-250 Words)
 
 - How does Creative Commons decide when to update licenses or create new ones?
 - How does Creative Commons balance legal precision with user accessibility?
@@ -65,7 +65,7 @@ Before answering the questions below, explore these resources:
 
 ---
 
-#### 4. Management and Structure (150-200 words)
+#### 4. Management and Structure (150-200 Words)
 
 - How does Creative Commons coordinate work across different countries and legal systems?
 - What challenges arise in advocating for open culture in different cultural contexts?
@@ -75,7 +75,7 @@ Before answering the questions below, explore these resources:
 
 ---
 
-#### 5. Personal Reflection (100-150 words)
+#### 5. Personal Reflection (100-150 Words)
 
 - What surprised you about Creative Commons and open licensing?
 - How does Creative Commons work relate to your field or career interests?

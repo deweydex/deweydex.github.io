@@ -1,6 +1,6 @@
 ---
 slug: teaching/independent-learning-plan
-title: Independent learning plan
+title: Independent Learning Plan
 summary: Start with learning how to plan, and learning will follow.
 up: teaching
 listed: false

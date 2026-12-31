@@ -5,7 +5,7 @@ summary: Dundrum
 up: teaching/2024-25
 order: 68
 ---
-## Group work questions:
+## Group Work Questions:
 
 What did I struggle with and ask for help about? Where did I give help?
 

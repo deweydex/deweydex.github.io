@@ -560,31 +560,37 @@ def shell(title, summary, inner, prefix, src="", page="page", hue="tangerine", h
 <main class="wrap">{inner}</main>
 <footer><div class="wrap">{mark}<div>{SITE['footer']}</div></div></footer><a class="to-top" href="#top" aria-label="Back to top" hidden>&uarr;</a><script>{js}{LOOK_JS}{FOLD_JS}{TOP_JS}</script>{kjs}</body></html>"""
 
-# "Current stuff" is drawn as tiles: each ### heading, linked to where it leads, and the text
+# The front page's cards are drawn as tiles: each ### heading, linked to where it leads, and the text
 # under it. They stay ordinary Markdown, so they can be rewritten in the editor.
-def tiles(text):
+def heading(title):
+    """A page title ending ", CV ..." puts that part smaller, on its own line under the name."""
+    name, cv, rest = title.partition(", CV")
+    return esc(name) + (f" <span class='sub'>CV{esc(rest)}</span>" if cv else "")
+
+def tiles(text, hues=("tangerine", "sky", "lilac", "straw", "sage", "rose")):
+    text, *after = re.split(r"(?m)^---\s*$", text, maxsplit=1)  # what follows a --- goes under the tiles
     intro, *rest = re.split(r"(?m)^### +(.+?) *$", text)
     out = []
     for i, (head, words) in enumerate(zip(rest[::2], rest[1::2])):
         link = re.fullmatch(r"\[(.+)\]\((\S+)\)", head)
         if not link: fail(f"content/index.md: the tile heading '{head}' needs a link, like ### [Teaching](teaching/).")
         title, url = link.groups()
-        hue = ["tangerine", "sky", "lilac", "straw", "sage", "rose"][i % 6]
+        hue = hues[i % len(hues)]
         out.append(f"<li data-hue='{hue}'><a href='{esc(url)}'>{esc(title)}</a><div class='n'>{render(words)}</div></li>")
-    return render(intro) + (f"<ul class='kids'>{''.join(out)}</ul>" if out else "")
+    return render(intro) + (f"<ul class='kids'>{''.join(out)}</ul>" if out else "") + render("".join(after))
 
 meta, body = parse(CONTENT / "index.md")
 CURRENT[0] = "content/index.md"
 def slugify(t): return re.sub(r"[^a-z0-9]+", "-", t.lower()).strip("-")
 parts = re.split(r"(?m)^## +(.+?) *$", body)   # [intro, title, text, title, text, ...]
-home_intro = render(parts[0])
-secs = []
-# a section's colour comes from its menu entry; the tiles' section is not in the menu
-NAV_HUE = {"current-stuff": "straw", **{n["id"]: n["colour"] for n in SITE["nav"] if "id" in n and n.get("colour")}}
+home_intro = ""
+secs = [f"<section id='cards'>{tiles(parts[0])}</section>"]  # what comes before the first ## is the row of cards
+# a section's colour comes from its menu entry
+NAV_HUE = {n["id"]: n["colour"] for n in SITE["nav"] if "id" in n and n.get("colour")}
 for title, text in zip(parts[1::2], parts[2::2]):
     sid = slugify(title); hue = f" data-hue='{NAV_HUE[sid]}'" if sid in NAV_HUE else ""
     wave = f"<figure class='wave-octo octo-pic'>{octo('wave', False)}</figure>" if sid == "contact" else ""
-    secs.append(f"<section id='{sid}'{hue}><h2>{esc(title)}</h2>{wave}{tiles(text) if sid == 'current-stuff' else render(text)}</section>")
+    secs.append(f"<section id='{sid}'{hue}><h2>{esc(title)}</h2>{wave}{tiles(text, ('rose',)) if sid == 'contact' else render(text)}</section>")
 for n in SITE["nav"]:
     if "href" in n: continue
     if n["id"] not in {slugify(t) for t in parts[1::2]}: fail(f"The navigation links to #{n['id']}, but index.md has no ## heading that becomes it.")
@@ -770,7 +776,7 @@ for slug, (f, rel, m, b) in ALL.items():
     else: body_html = above + rule + below
     toc = "" if rule else toc_nav(body_html, side_only=bool(find_html))
     inner = (f"<section id='top' data-src='content/pages/{rel}'><p class='crumb'>{crumb}</p>"
-             f"<h1>{esc(m['title'])}</h1><p class='lede'>{esc(m.get('summary',''))}</p>{kids_html}{toc}{find_html}{prefixed(body_html, prefix)}</section>"
+             f"<h1>{heading(m['title'])}</h1><p class='lede'>{esc(m.get('summary',''))}</p>{kids_html}{toc}{find_html}{prefixed(body_html, prefix)}</section>"
              + (f"<script>{FIND_JS}</script>" if find_html else "") + (f"<script>{TOC_JS}</script>" if toc else ""))
     d = PUBLIC / slug; d.mkdir(parents=True, exist_ok=True)
     (d / "index.html").write_text(shell(m["title"] + " | " + SITE['name'], m.get('summary',''), inner, prefix, f"content/pages/{rel}", kind, hue_of(slug), here), encoding="utf-8")

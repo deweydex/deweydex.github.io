@@ -32,9 +32,9 @@ Before answering the questions below, explore these resources:
 
 ---
 
-### Analysis Questions (800-1000 words total)
+### Analysis Questions (800-1000 Words Total)
 
-#### 1. Understanding the Organization (150-200 words)
+#### 1. Understanding the Organization (150-200 Words)
 
 - What does EFF do? What types of issues do they work on?
 - How is EFF organized? (Legal team, technologists, policy experts, etc.)
@@ -44,7 +44,7 @@ Before answering the questions below, explore these resources:
 
 ---
 
-#### 2. Organizational Challenge (200-250 words)
+#### 2. Organizational Challenge (200-250 Words)
 
 - What is a recent issue or campaign EFF has worked on?
 - How did EFF decide to get involved in this issue?
@@ -55,7 +55,7 @@ Before answering the questions below, explore these resources:
 
 ---
 
-#### 3. Decision-Making and Resources (200-250 words)
+#### 3. Decision-Making and Resources (200-250 Words)
 
 - How does EFF decide which issues to prioritize?
 - How does EFF balance different strategies (litigation, policy advocacy, public education, technology)?
@@ -65,7 +65,7 @@ Before answering the questions below, explore these resources:
 
 ---
 
-#### 4. Management and Structure (150-200 words)
+#### 4. Management and Structure (150-200 Words)
 
 - How does EFF manage work across different domains (legal, technical, policy)?
 - What challenges arise in responding quickly to emerging digital rights issues?
@@ -75,7 +75,7 @@ Before answering the questions below, explore these resources:
 
 ---
 
-#### 5. Personal Reflection (100-150 words)
+#### 5. Personal Reflection (100-150 Words)
 
 - What surprised you about EFF’s work or approach?
 - What did you learn about advocacy organizations and how they operate?

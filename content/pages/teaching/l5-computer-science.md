@@ -106,7 +106,7 @@ We are going to do this discussion on the board—and with a couple python exerc
 
 ## November 4
 
-### Part 1: How the pieces of a website connect
+### Part 1: How the Pieces of a Website Connect
 
 To start, we will spend the first two hours on how the pieces of a website connect to each other. Let’s work through these in order and make sure we are all on the same page.
 
@@ -119,7 +119,7 @@ Once most of us have a repository and have tried these first exercises, we will 
 
 #### If you are bored and want something cool to click around in: have a look at [From a click to a database row and back](https://deweydex.github.io/E2E/)
 
-### Part 2: A form, and what can go wrong
+### Part 2: A Form, and What Can Go Wrong
 
 In the second two hours we will build a form together.
 
@@ -213,7 +213,7 @@ Some Resources:
 - GitHub Pages
 - [Dewlab](https://deweydex.github.io/dewlab) Experiment (Also find on my GitHub)
 
-### What we will discuss today:
+### What We Will Discuss Today:
 
 Have a look at this tutorial (even without doing anything on it, what do you notice? What is different about this web page from what you are used to?)
 
@@ -224,7 +224,7 @@ Have a look at this tutorial (even without doing anything on it, what do you not
     - Try this out online: [https://edtr.md/app](https://edtr.md/app)
 - How did I find those tutorials? How do we know when a tutorial is good or bad or will not work for us?
 
-### Tutorials: How to navigate a messy internet
+### Tutorials: How to Navigate a Messy Internet
 
 - See if you can find 3-5 different HTML/CSS tutorials online that we have not discussed above and compare and contrast them.
 - In a new markdown file see if you can explore the following questions…

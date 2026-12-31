@@ -1,6 +1,6 @@
 ---
 slug: teaching/web-development-l6/brief-wordpress
-title: "Draft brief: show us around your WordPress site"
+title: "Draft Brief: Show Us Around Your WordPress Site"
 summary: Skills Demonstration 2, 15%. A draft for discussion in class.
 up: teaching/web-development-l6
 order: 2
@@ -43,13 +43,13 @@ By completing this brief, you show that you can:
 
 - **LO 6:** Use at least one industry standard tool or CMS to develop websites
 
-### How to record
+### How to Record
 
 Record your screen and your voice for **8-16 minutes** using teams or an equivalent screen recording software. For teams, start a meeting on your own, share your screen, and press Record. You can also use the Snipping Tool on Windows, QuickTime or screen-recorder on a Mac, or any other software with equivalent functionality. Please remember to upload your file to your onedrive and share the link to this file (not the file itself) with me using the class moodle page.
 
-### What to show:
+### What to Show:
 
-### (I suggest this order, but you can do things in a different order too)
+### (I Suggest This Order, but You Can Do Things in a Different Order Too)
 
 1. **Your site.** Open the live site. Say what it is for and who it is for.
 2. **Your account.** Show where you log in and the dashboard where you edit the site.
@@ -58,7 +58,7 @@ Record your screen and your voice for **8-16 minutes** using teams or an equival
 5. **Your posts.** Add a new post while you record. Give it a category, and show where posts appear on the site. You should have at least two posts in the end.
 6. **One last thought.** Say one thing you would add or change if you had more time and why.
 
-### What you hand in
+### What You Hand In
 
 A checklist sheet (provided on Moodle) with the following:
 
@@ -67,7 +67,7 @@ A checklist sheet (provided on Moodle) with the following:
 - any supporting documentation or notes that you think show evidence of your work and learning
 - any other evidence we have agreed together in place of the items above
 
-### How it is marked
+### How It Is Marked
 
 **A working site: 5 marks**
 

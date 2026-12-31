@@ -50,9 +50,9 @@ Why start with a funny section on who is involved in a school? As stated, this i
 
 <https://www.youtube.com/watch?v=LPZh9BOjkQs>
 
-#### Playing around with A Neural Network:
+#### Playing Around with a Neural Network:
 
-#### A more Technical Visual Treatment of Neural Networks and LLMs:
+#### A More Technical Visual Treatment of Neural Networks and LLMs:
 
 <https://www.3blue1brown.com/topics/neural-networks>
 

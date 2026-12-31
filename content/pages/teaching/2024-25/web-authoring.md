@@ -30,7 +30,7 @@ Sqlite practice
 
 [Independent Learning Plan](teaching/independent-learning-plan/)
 
-## Please look at Moodle for up to date information!
+## Please Look at Moodle for Up to Date Information!
 
 ## Assignment Brief:
 

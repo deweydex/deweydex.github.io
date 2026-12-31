@@ -12,7 +12,7 @@ order: 32
 
 ---
 
-### Question 1: Understanding the Organization (150-200 words)
+### Question 1: Understanding the Organization (150-200 Words)
 
 \[Write your response here. Address:
 
@@ -24,7 +24,7 @@ order: 32
 
 ---
 
-### Question 2: Organizational Challenge (200-250 words)
+### Question 2: Organizational Challenge (200-250 Words)
 
 \[Write your response here. Address:
 
@@ -37,7 +37,7 @@ order: 32
 
 ---
 
-### Question 3: Decision-Making and Resources (200-250 words)
+### Question 3: Decision-Making and Resources (200-250 Words)
 
 \[Write your response here. Address:
 
@@ -49,7 +49,7 @@ order: 32
 
 ---
 
-### Question 4: Management and Structure (150-200 words)
+### Question 4: Management and Structure (150-200 Words)
 
 \[Write your response here. Address:
 
@@ -61,7 +61,7 @@ order: 32
 
 ---
 
-### Question 5: Personal Reflection (100-150 words)
+### Question 5: Personal Reflection (100-150 Words)
 
 \[Write your response here. Address:
 

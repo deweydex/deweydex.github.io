@@ -34,7 +34,7 @@ Some experiments that led to todays tutorials (there are issues, and I used some
 
 ::file{title="Tutorial_C_Colour_Classifier.ipynb" path="downloads/teaching/2025-26/ai-workshops/technical/day-2-and-3/Tutorial_C_Colour_Classifier.ipynb"}
 
-## Things to watch and read:
+## Things to Watch and Read:
 
 - Fantastic[Resource from](https://www.3blue1brown.com/?topic=neural-networks) 3Blue1Brown’s Grant Sanderson ([equivalent YouTube playlist)](https://www.youtube.com/watch?v=aircAruvnKk&list=PLZHQObOWTQDNU6R1_67000Dx_ZCJB-3pi)
 - Also fantastic from [Welch Labs](https://www.youtube.com/watch?v=bxe2T-V8XRs&list=PLiaHhY2iBX9hdHaRr6b7XevZtgZRa1PoU)

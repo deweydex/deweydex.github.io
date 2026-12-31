@@ -6,7 +6,7 @@ up: teaching
 order: 5
 colour: rose
 ---
-## Briefs (Also On Moodle)
+## Briefs (Also on Moodle)
 
 ::file{title="News media brief 2" path="downloads/teaching/research-and-study-skills/news_media_brief_2.docx"}
 
@@ -89,7 +89,7 @@ Touching on our sheets from last time, let’s discuss what we have written and 
 
 ## Week of Sept. 28
 
-### How we use and judge sources:
+### How We Use and Judge Sources:
 
 Video activity:
 
@@ -133,7 +133,7 @@ Let’s watch the introduction to this video and see if we can learn something a
 - An Irish Equivalent: [https://www.webwise.ie/teachers/digital_literacy/](https://www.webwise.ie/teachers/digital_literacy/)
 - Media Literacy more broadly[https://thecrashcourse.com/topic/medialiteracy/](https://thecrashcourse.com/topic/medialiteracy/)
 
-#### A look at Sources and Evidence:
+#### A Look at Sources and Evidence:
 
 - <https://youtu.be/hxhbOvR2TGk>
 - Part of This Series: Have a look on your own time! :) <https://www.youtube.com/watch?v=L4aNmdL3Hr0&list=PL8dPuuaLjXtN07XYqqWSKpPrtNDiCHTzU>
@@ -152,7 +152,7 @@ My name is Josh—together we will embark on an adventure in how we know what we
 
 If you have had a research and study skills class in the past, you might find that my interpretation is a bit different than your prior experiences.
 
-### What we will (broadly) cover:
+### What We Will (Broadly) Cover:
 
 - Understand how we know what we know: what research means and how we do it!
 - Understand sources and how to use them
@@ -160,13 +160,13 @@ If you have had a research and study skills class in the past, you might find th
 - Understand how to fool people with statistics (and maybe why lots of us don’t like the S word)
 - Understand different types of arguments and how they relate to sources
 
-### How you will be assessed this year:
+### How You Will Be Assessed This Year:
 
 40% Skills Demonstrations: in class
 
 60% Portfolio/Collection of Work: in and outside of class with 1:1 feedback
 
-### Next, let’s do something a bit quiet and relaxed on this Tuesday:
+### Next, Let’s Do Something a Bit Quiet and Relaxed on This Tuesday:
 
 Please fill out the following form. Note, the more you type, the better I can understand your situation and tailor assignments and feedback to your specific background, circumstances and goals.
 

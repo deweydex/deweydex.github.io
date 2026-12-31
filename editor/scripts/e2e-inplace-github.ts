@@ -50,7 +50,7 @@ const base = `http://localhost:${server.port}/`;
 await page.goto(base + "ai-literacy/?edit");
 await page.locator(".inplace-editor .ProseMirror").waitFor();
 ok(page.url().includes("/ai-literacy/"), "stays on the page's own address");
-ok((await page.locator(".inplace-editor .ProseMirror").innerText()).includes("Workshops without code"), "the editor holds the page's source from GitHub");
+ok((await page.locator(".inplace-editor .ProseMirror").innerText()).includes("Workshops Without Code"), "the editor holds the page's source from GitHub");
 await page.locator(".inplace-editor .ProseMirror h3").first().click();
 await page.keyboard.type("X");
 await page.getByRole("button", { name: "Save", exact: true }).first().click();
@@ -94,7 +94,7 @@ if (existsSync(join(REPO, "public/files.json"))) {
   const same = files.get("content/downloads/ai-literacy/the-grownups-must-be-crazy.html")!;
   await page.setInputFiles(".modal input[type=file]", { name: "grownups-copy.html", mimeType: "text/html", buffer: same });
   await page.getByText("This exact file is already on the site").waitFor();
-  ok((await page.locator(".fd-dup").innerText()).includes("AI literacy"), "an identical upload is caught, and the page using it named");
+  ok((await page.locator(".fd-dup").innerText()).includes("AI Literacy"), "an identical upload is caught, and the page using it named");
   await page.screenshot({ path: "/tmp/rt/fd-duplicate.png" });
   await page.getByRole("button", { name: "Link to the one on the site" }).click();
   await page.getByRole("button", { name: "Add to the page" }).click();

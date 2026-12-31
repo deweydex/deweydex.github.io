@@ -2,15 +2,11 @@
 title: Joshua Aaron
 summary: I am an insatiable learner based in Ireland, though I come from lots of places. If you are looking for my teaching material, my thoughts on education, or a way to reach me for work, you have come to the right place.
 ---
-## Current stuff
-
-Most of my projects start with something that might help my students or colleagues, or a tool I can't find for my own teaching. Some grow general enough to share, and I hope other teachers and learners find them useful.
-
 ### [Teaching](teaching/)
 
 Classrooms, questions and the occasional glorious tangent: computer science, mathematics and beyond.
 
-### [Current projects](projects/#current-projects)
+### [Current Projects](projects/#current-projects)
 
 Works in progress, mostly born from gaps spotted in class.
 
@@ -36,8 +32,14 @@ Most of my earlier teaching materials belong to the organisations I made them fo
 
 ## Contact
 
-To reach me about a class, write to my college address, [joshuaaaron@dcfe.ie](mailto:joshuaaaron@dcfe.ie), or send me a message on Teams. For anything else, use the form.
+### [About a Class](mailto:joshuaaaron@dcfe.ie)
 
-::link{title="Write to me through a form" url="https://tally.so/r/Z9jMYa" note="Opens a short form that reaches me by email"}
+Email joshuaaaron@dcfe.ie or send a message on Teams.
+
+### [Anything Else](https://tally.so/r/Z9jMYa)
+
+A short form for projects, workshops and other questions.
+
+---
 
 If you are asking about a project, please include a rough timeline and budget as well as whatever description you feel comfortable sharing. If you represent a public school or a nonprofit and worry about cost, please write anyway. I am confident that we can find an arrangement that suits your context.

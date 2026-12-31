@@ -1,14 +1,14 @@
 ---
 slug: teaching/2025-26/ai-workshops/technical
-title: Technical AI Workshops For Teachers
+title: Technical AI Workshops for Teachers
 up: teaching/2025-26/ai-workshops
 order: 51
 ---
 Associated Github Repo:
 
-## From ML to AI For Teachers
+## From ML to AI for Teachers
 
-## What you will need:
+## What You Will Need:
 
 If you prefer to work on your own laptop, please have python and jupyter installed (though I recommend pycharm as it's free and you get fancy teacher licences!) otherwise we will use google collab on the school computers for convenience (you are also welcome to download Edupyter which does not require admin permissions and has python, some useful libraries as well as Jupyterlab which you can use if you don’t want to use collab.
 

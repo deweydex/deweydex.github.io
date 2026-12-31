@@ -17,13 +17,13 @@ MIT Mini-Practice Exam:  (We will go through Monday April 20)[MathsForIT\_5N1839
 
 ::file{title="MathsForIT_5N18396_FormulaSheet_V1.pdf" path="downloads/teaching/2025-26/mathematics/MathsForIT_5N18396_FormulaSheet_V1.pdf"}
 
-#### MIT Mock Exam 1: (We will go through Wednesday April 23)
+#### MIT Mock Exam 1: (We Will Go Through Wednesday April 23)
 
 ::file{title="MathsForIT_MockExam_V1.pdf" path="downloads/teaching/2025-26/mathematics/MathsForIT_MockExam_V1.pdf"}
 
 ::file{title="MathsForIT_MockExam_V1_Solutions.pdf" path="downloads/teaching/2025-26/mathematics/MathsForIT_MockExam_V1_Solutions.pdf"}
 
-#### MIT Mock Exam 2: (We will go through Thursday April 24)
+#### MIT Mock Exam 2: (We Will Go Through Thursday April 24)
 
 ::file{title="MathsForIT_MockExam_V2.pdf" path="downloads/teaching/2025-26/mathematics/MathsForIT_MockExam_V2.pdf"}
 
@@ -101,7 +101,7 @@ These 5 notebooks were based on two existing notebooks to see what kind of varia
 
 ## Week of March 16
 
-### No class Tuesday the 17th!
+### No Class Tuesday the 17th!
 
 ### Trigonometry week! Wednesday Thursday and Friday are all about trigonometry to prep for our exam! :) 
 
@@ -117,7 +117,7 @@ Material can be found here, but these are pretty traditional, we will do more fu
 
 ::file{title="worksheet_05e_laws_sines_cosines.pdf" path="downloads/teaching/2025-26/mathematics/worksheet_05e_laws_sines_cosines.pdf"}
 
-### A not quite finished Neural Network from Scratch notebook:
+### A Not Quite Finished Neural Network from Scratch Notebook:
 
 ::file{title="neural_network_backpropagation_from_scratch.ipynb" path="downloads/teaching/2025-26/mathematics/neural_network_backpropagation_from_scratch.ipynb"}
 
@@ -127,7 +127,7 @@ Practice Exam (see how far we can get in an hour): Note, no Trigonometry and ver
 
 ::file{title="MathsForIT_5N18396_PracticeExam_v4.pdf" path="downloads/teaching/2025-26/mathematics/MathsForIT_5N18396_PracticeExam_v4.pdf"}
 
-### New Tutorials To Study before Skills Demo from March 25-27
+### New Tutorials to Study Before Skills Demo from March 25-27
 
 First tutorial (what we covered on Friday): 
 
@@ -159,7 +159,7 @@ Second Tutorial is for learning on your own:
 
 ## Week of February 8
 
-### Today’s Adventure: [Colab Notebook--create your own train loop!](https://colab.research.google.com/drive/1hr-GDe3yw8EqAkVn7EgKsEFuBdulRtZi?usp=sharing)
+### Today’s Adventure: [Colab Notebook--Create Your Own Train Loop!](https://colab.research.google.com/drive/1hr-GDe3yw8EqAkVn7EgKsEFuBdulRtZi?usp=sharing)
 
 ::file{title="Neural_Networks_Reference_Guide.ipynb" path="downloads/teaching/2025-26/mathematics/Neural_Networks_Reference_Guide.ipynb"}
 
@@ -179,7 +179,7 @@ Today we will discuss three key ideas about rates of change through sequences an
 
 ## Week of January 19
 
-### For Friday: Please create both the polyaddition() and tostring() function for our polynomial representations! :) \
+### For Friday: Please Create Both the polyaddition() and tostring() Function for Our Polynomial Representations! :) \
 
 **Classy Python Tutorials:** These will help us along the way to object oriented programming!
 
@@ -266,11 +266,11 @@ In terms of material: we will discuss histograms and how they relate to frequenc
 
 Alongside all this we will finish going through “Question 3” involving our patterns of letters. We will look at how to create a histogram with the number of each type of letter based on what language it is. 
 
-#### Here is where you can work on your histograms:
+#### Here Is Where You Can Work on Your Histograms:
 
 [https://colab.research.google.com/drive/1BOrH2LY3K5ycjyWP4hxLiW0P72gVenbG?usp=sharing](https://colab.research.google.com/drive/1BOrH2LY3K5ycjyWP4hxLiW0P72gVenbG?usp=sharing)
 
-### Here is a practice notebook for the skills demo next week:
+### Here Is a Practice Notebook for the Skills Demo Next Week:
 
 please verify for any errors! 
 
@@ -371,7 +371,7 @@ Here is what we discussed today! Have fun creating the functions for both dot pr
 
 ## Tuesday October 7th:
 
-### Plan for today
+### Plan for Today
 
 Today we will be continuing to look at vectors and matrices, in particular we will start by going through what we touched on last week (vector/matrix addition, subtraction, our “weird multiplication” of vectors).
 
@@ -404,7 +404,7 @@ Some stuff [we went through on tuesday](https://colab.research.google.com/drive/
     4. Are you comfortable creating your own practice problems? Instead of just using ones given to you (see your exploration sheet for exponents for what I mean).
     - As always: If several people would like practice on the same thing, I will gladly carve out time and make some material covering it in a way that more relates to where we are going! :)
 
-#### Shifting how we think about Maths:
+#### Shifting How We Think About Maths:
 
 Josh waxes rhapsodic (says pretty words) about:
 
@@ -413,13 +413,13 @@ Josh waxes rhapsodic (says pretty words) about:
 - Tuples, Lists, Matrices (Numbers in Lines and Boxes)
 - Composition and Types of Functions and Representations (Recursion, Probability, Distributions)
 
-### Where we are headed:
+### Where We Are Headed:
 
 - A toy neural network to play around with: [https://playground.tensorflow.org/](https://playground.tensorflow.org/)
 - A full implementation of a neural net in python [https://machinelearningmastery.com/implement-backpropagation-algorithm-scratch-python/#](https://machinelearningmastery.com/implement-backpropagation-algorithm-scratch-python/#)
 - [https://www.kaggle.com/learn/intro-to-machine-learning](https://www.kaggle.com/learn/intro-to-machine-learning)
 
-#### Practice (at home or if you feel you are comfortable with the material):
+#### Practice (At Home or if You Feel You Are Comfortable with the Material):
 
 Using Pseudocode in a Jupyter Notebook let’s aim toward describing a method for computing addition (or, in order of difficulty, subtraction, multiplication, division) as you learned in grade school. We assume that each number is broken into a number of digits. 
 
@@ -447,7 +447,7 @@ Have a look at the following worksheet, I hope to have a printed version for you
 
 Today we will discuss Khan Academy, the plan for the year, as well as this worksheet.
 
-### Plan for this year
+### Plan for This Year
 
 September: Review of foundations: Fractions, exponents, logarithms, graphing, algebra
 
@@ -467,7 +467,7 @@ April: Exam Review and Final Assignment submissions
 
 ## Wednesday Sept 17
 
-### Your current level in Maths
+### Your Current Level in Maths
 
 Today we are going to go through the Maths Australia Placement Test:
 
@@ -481,7 +481,7 @@ The source for that link was [here (just in case it doesn’t work for you)](htt
 
 If you do not like how that test is structured and would like a more general test, check out this one from Monroe College
 
-### After you complete your assessment:
+### After You Complete Your Assessment:
 
 When you are done, go ahead and sign up for Khan Academy using this link:
 

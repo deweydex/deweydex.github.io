@@ -1,6 +1,6 @@
 ---
 slug: media-and-critical-literacy
-title: Media and critical literacy
+title: Media and Critical Literacy
 summary: How to read a source, a news story or an argument with care, and how to say what you found.
 ---
 Literacy here means more than reading words. It means asking who made a piece of media, who it is for, what it leaves out, and how the way it is framed changes what its facts mean. I teach these questions in courses on research and study skills and on communication, where students practise them on real stories, real sources and their own writing.

@@ -1,6 +1,6 @@
 ---
 slug: teaching/web-development-l6/brief-build-and-publish
-title: "Draft brief: build and publish a small website"
+title: "Draft Brief: Build and Publish a Small Website"
 summary: Skills Demonstration 1, 35%. A draft for discussion in class.
 up: teaching/web-development-l6
 order: 1
@@ -48,13 +48,13 @@ By completing this brief, you show that you can:
 - **LO 15:** Implement web design techniques such as wire-framing for conceptual layouts
 - **LO 16:** Host, maintain and update a variety of website content
 
-### What you do
+### What You Do
 
-#### 1. Plan it
+#### 1. Plan It
 
 Make a quick sketch of each page, called a **wireframe**. A wireframe shows where things go, with boxes in place of real content. Paper is fine, and a photo of it is fine. Provide a color scheme and any other planning decisions.
 
-#### 2. Build it
+#### 2. Build It
 
 Write the pages in HTML and style them with one CSS file. Your site needs:
 
@@ -66,11 +66,11 @@ Write the pages in HTML and style them with one CSS file. Your site needs:
 - file names in lower case with no spaces
 - comments in your HTML and CSS that explain the main parts
 
-#### 3. Publish it
+#### 3. Publish It
 
 Put the site online. GitHub Pages is free and is what we use in class, but any host is fine.
 
-#### 4. Test it
+#### 4. Test It
 
 Run each page through the W3C validator and through WAVE or an equivalent accessibility checker. Open the site in two different browsers and on a phone. Fix what you can, and note anything you could not fix.
 
@@ -84,7 +84,7 @@ Run each page through the W3C validator and through WAVE or an equivalent access
 
 Chrome also has **Lighthouse** built in. Open your page, press F12, and choose the Lighthouse tab. It gives the same kind of report as PageSpeed Insights.
 
-### What you hand in
+### What You Hand In
 
 Hand in the checklist sheet (provided on Moodle), with:
 
@@ -94,7 +94,7 @@ Hand in the checklist sheet (provided on Moodle), with:
 - screenshots of your test results, where the checklist asks for them
 - any other evidence we have agreed together in place of the items above. **If any of your evidence is a video, hand it in as a OneDrive link, not the file itself.**
 
-### How it is marked
+### How It Is Marked
 
 **Design: 5 marks**
 

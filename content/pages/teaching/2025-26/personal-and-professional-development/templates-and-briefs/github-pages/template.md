@@ -13,7 +13,7 @@ order: 30
 
 ---
 
-### Section 1: Planning (100-125 words)
+### Section 1: Planning (100-125 Words)
 
 **How did you decide what to include on your site?**
 
@@ -27,7 +27,7 @@ order: 30
 
 ---
 
-### Section 2: Process (100-125 words)
+### Section 2: Process (100-125 Words)
 
 **What challenges did you face while building your site?**
 
@@ -41,7 +41,7 @@ order: 30
 
 ---
 
-### Section 3: Feedback (100-125 words)
+### Section 3: Feedback (100-125 Words)
 
 **How did you incorporate feedback from others?**
 
@@ -56,7 +56,7 @@ order: 30
 
 ---
 
-### Section 4: Learning (100-125 words)
+### Section 4: Learning (100-125 Words)
 
 **What did you learn about yourself professionally through this process?**
 

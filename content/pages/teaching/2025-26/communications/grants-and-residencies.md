@@ -202,7 +202,7 @@ This is not assessed on:
 
 ---
 
-### Due Date: \[To be announced]
+### Due Date: \[To Be Announced]
 
 **Questions?** This research can be overwhelming. If you're stuck, bring your questions to class or office hours. Part of the learning here is realizing that grant-seeking is a skill that develops over time—you're not expected to have it all figured out in one assignment.
 

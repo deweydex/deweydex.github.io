@@ -6,7 +6,7 @@ order: 24
 ---
 ## Final Week of Class
 
-### Have a look at the review sheet at the following link:
+### Have a Look at the Review Sheet at the Following Link:
 
 ::file{title="AI Literacy Course Review & Final Reflection Guide V4.pdf" path="downloads/teaching/2025-26/ai-for-business/AI-Literacy-Course-Review-Final-Reflection-Guide-V4.pdf"}
 
@@ -18,7 +18,7 @@ In order to understand how LLMs and augmented LLM based tools like Gemini, Claud
 
 For this task you are asked to produce **3 unique prompts** that use the format described below. Once those are completed and you receive feedback on them we will compare the output of different models using the same prompt, and contrast how the models did in carrying out your instructions. Only by using structured prompts (and going through the process of structuring our thoughts)
 
-#### What to include in each Prompt:
+#### What to Include in Each Prompt:
 
 **Goal**: What you would like the tool to do, create, find, accomplish, address, or answer. This answer will appear in the form of a *response*. What you ask the model to do is highly relevant to how sensible and useful an answer it gives: if you ask something specific that requires very specific contextual information (and do not include that information) you might have some trouble getting the response you want, or, worse, you might get a *response* that isn’t suitable but not see the underlying issues with the *response*, and then use a document that is partially fabricated or does not meet your larger professional goals.
 
@@ -28,7 +28,7 @@ For this task you are asked to produce **3 unique prompts** that use the format 
 
 **Context**: What information or resources are necessary in order to do the task effectively and produce an effective *response?* Here we might think of providing information about the context you are writing in. (Note: please do not submit personal information, we don’t want to put in our address or phone or bank details here! That would be unsafe!) If you are looking to have the model write a cover letter, you might choose to provide information about the job, or include the text of the job description along with your CV (remember to remove your address and phone and email!), if you have an example cover letter that you want the model to sound like or mimic in terms of length or format, you might choose to include those with your query (most major models allow for the upload of files along with text of your prompt).
 
-#### Format of your prompts:
+#### Format of Your Prompts:
 
 I would like each of your prompts to be significantly different in all four of these categories.
 
@@ -78,7 +78,7 @@ Please have a look at those guides (or if there are none, please just state that
 4. Where are these guides found? Are they in a place that is easy for Users to find or are they generally meant for developers? ***(Note, if you are in an API guide, that is likely for developers, not typical end users.)*** What does your answer tell you about whether they want most users to read those guides?
 5. Based on your findings, how do these expect users to learn how to use their products? What was the most common result in your initial searches?
 
-### What we found in our searches:
+### What We Found in Our Searches:
 
 **Context:** what will the answer be used for, in what context (circumstances) are you asking? What are the necessary pieces of information necessary to complete the given task? How might your personal situation affect how the response should sound or appear.
 
@@ -94,7 +94,7 @@ Please have a look at those guides (or if there are none, please just state that
 
 ## Week 7: Break
 
-## Week 6: Prompt guides
+## Week 6: Prompt Guides
 
 - Compose 2 distinct multiline prompts for Gemini (or another LLM of your choice) toward creating either a personal statement for your LinkedIn or another professional, public facing text (Cover Letter, etc.). Be sure to include the **3 features** we discussed last time in your *multiline* prompts:
   - Remember, LLM’s are not search engines, getting good responses often means adding some additional sentences of explanation and preference to your instruction or query. (We want to avoid using one line prompts until you get a hang of how these things work, and when they don’t work, if you are not sure if these factors help, do an experiment in two different Gemini windows, one with the following and one without!).
@@ -136,7 +136,7 @@ In general, we will use the following structure and ideas for organizing our pro
 - **Format:** how should your response be structured? Are you looking for a bullet point list that you flush out? Are you looking for a list of questions that you might answer in your profile? Are you looking for a draft of a cover-letter from a job description or series of points that you are already looking at?
 - **Tone:** how do you want your response and to sound? Do you want a more upbeat, humorous message? Perhaps something more professional or even academic? What level of formality or diction would you like to use? How do you want your reader to feel after reading the response (or your edits to your response)
 
-## Week 4: Signing Up for Tools, Thinking about Prompts:
+## Week 4: Signing Up for Tools, Thinking About Prompts:
 
 #### Creating Accounts:
 
@@ -174,7 +174,7 @@ The following tools or applications utilize AI/ML in diverse ways to assist user
 - Investigation of AI/ML Tools
 - Critical Reflection: key questions and goals
 
-### Tools we will explore:
+### Tools We Will Explore:
 
 - Google Docs
 - Google Sheets
@@ -238,11 +238,11 @@ The text discusses how AI and ML are used in everyday apps, urging users to expl
 
 Copy of Copy of Copy of Summary of Key Points
 
-#### Tool 5: Simpler Language (with some emotional difficulties)
+#### Tool 5: Simpler Language (With Some Emotional Difficulties)
 
 Before we talk about how Artificial Intelligence (AI) and Machine Learning (ML) work, let's check out some tools together. Many apps we use every day actually use AI and ML without us knowing. When we look at an app, we can think about three things: when to use it, what problems can come up, and how to use it safely. As we explore these apps, we can ask: what does the app do and how? What information does it gather, and how is it used? The tools below use AI/ML in different ways to help you with tasks. You might already have accounts on some of these sites, and while making an account for this course is optional, it could be helpful for your job.
 
-#### Tool 6: Elaborate (Whoa boy):
+#### Tool 6: Elaborate (Whoa Boy):
 
 ## Week 1
 
@@ -256,7 +256,7 @@ This is where our class summaries, reflection questions and other assignments wi
 
 ### 1 Introduction
 
-### Introductions: Who am I and Who are You?
+### Introductions: Who Am I and Who Are You?
 
 On a sheet of paper please write the following in bullet point form:
 
@@ -295,7 +295,7 @@ I am surprised at how quickly the educational applications of AI have been rolle
 
 #### Example Translation
 
-### Some Questions for us to Consider
+### Some Questions for Us to Consider
 
 1. How do we determine a tool is fit to purpose?
 2. What data questions might we ask of Machine Learning Applications?
@@ -306,6 +306,6 @@ I am surprised at how quickly the educational applications of AI have been rolle
 7. How can an AI/ML application save me time or effort? Where should we be skeptical of time-saving promises?
 8. How can we gain the computer literacy needed to be able to use these tools?
 
-### Questions for me?
+### Questions for Me?
 
-### For next week:
+### For Next Week:
