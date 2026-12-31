@@ -21,9 +21,9 @@ The workshops for teachers, with code and without, are on the [AI literacy](ai-l
 
 - [Independent learning plan](teaching/independent-learning-plan/): how to set yourself a goal and plan the steps to reach it.
 - [Guides for learners](project-guides-and-reflections/): how to learn programming, mathematics and computer science.
-- [Norms and expectations](old/Teaching/norms-and-expectations/): how we make a small learning community together.
-- [Frequently asked questions](old/Teaching/faqs-frequently-asked-questions/)
-- [Resources and recommendations](old/Teaching/resources/): sites, books and channels I have found useful as a learner and a teacher.
+- [Norms and expectations](teaching/norms-and-expectations/): how we make a small learning community together.
+- [Frequently asked questions](teaching/faq/)
+- [Resources and recommendations](teaching/resources/): sites, books and channels I have found useful as a learner and a teacher.
 - [Projects for learners](projects/#projects-for-learners): longer series to work through on your own.
 
 ### Earlier years

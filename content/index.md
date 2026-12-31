@@ -36,7 +36,7 @@ Most of my earlier teaching materials belong to the organisations I made them fo
 
 ## Contact
 
-::link{title="Email me" url="mailto:jsaaron@jsaaron.com" note="jsaaron@jsaaron.com"}
+To reach me about a class, write to my college address, [joshuaaaron@dcfe.ie](mailto:joshuaaaron@dcfe.ie), or send me a message on Teams. For anything else, use the form.
 
 ::link{title="Write to me through a form" url="https://tally.so/r/Z9jMYa" note="Opens a short form that reaches me by email"}
 
