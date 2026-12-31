@@ -1,13 +1,17 @@
 ---
 slug: teaching
 title: Teaching
-summary: My classes for 2026–27 at Dublin College Dundrum, one page for each class.
+summary: My classes for 2026–27 at Dublin College Dundrum. Some pages cover more than one module.
 parent: top
 parent_title: Home
 ---
-Each class has its own page. The newest week is at the top, and a file from class sits under the week it was handed out. To find something from earlier in the year, scroll down, or search the page with Ctrl+F (Command+F on a Mac).
+On each class page, a file from class sits under the week it was handed out.
 
 To reach me about a class, write to my college address, [joshuaaaron@dcfe.ie](mailto:joshuaaaron@dcfe.ie), or send me a message on Teams.
+
+---
+
+Below the classes are the AI literacy workshops I run for teachers, a few guides that are useful in any class, and the materials from earlier years.
 
 ### AI workshops for teachers
 

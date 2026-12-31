@@ -1,6 +1,6 @@
 ---
 slug: cv
-title: Joshua S. Aaron, CV
+title: Joshua S. Aaron, CV / Résumé
 summary: Educator, researcher and AI pedagogy specialist, teaching computer science and mathematics in Dublin.
 parent: top
 parent_title: Home

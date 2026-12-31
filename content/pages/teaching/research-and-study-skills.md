@@ -1,7 +1,7 @@
 ---
 slug: teaching/research-and-study-skills
 title: Research and Study Skills
-summary: For Forensics, Criminology and Psychology. The newest week is at the top.
+summary: For Forensics, Criminology and Psychology.
 up: teaching
 order: 5
 colour: rose

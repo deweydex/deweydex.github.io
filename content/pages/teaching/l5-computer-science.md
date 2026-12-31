@@ -1,7 +1,7 @@
 ---
 slug: teaching/l5-computer-science
 title: L5 Computer Science
-summary: Our page for Database Methods and Web Authoring. The newest week is at the top.
+summary: Our page for Database Methods and Web Authoring.
 up: teaching
 order: 1
 colour: sky

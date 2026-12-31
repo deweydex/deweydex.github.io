@@ -204,7 +204,7 @@ a.card .k{font:600 .78rem var(--font-ui);letter-spacing:.08em;text-transform:upp
 .callout.info{border-left-color:#2b6cb0}.callout.info::before{content:"Information";color:#2b6cb0}
 .callout.warning{border-left-color:#b7791f}.callout.warning::before{content:"Warning";color:#b7791f}
 .callout>p:last-child{margin-bottom:0}
-a.dl-btn{background:var(--accent);color:var(--paper);min-height:2.75rem;padding:0 1.3rem}a.dl-btn::after{content:" \2197"}
+a.dl-btn{background:var(--accent);color:var(--paper);min-height:2.75rem;padding:0 1.3rem}a.dl-btn::after{content:" ↗"}
 details{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:.1rem 1rem;margin:1rem 0}summary{cursor:pointer;min-height:2.4rem;display:flex;align-items:center;font-weight:600}
 .pdf iframe{width:100%;height:32rem;border:1px solid var(--line);border-radius:6px;background:#fff}
 table{border-collapse:collapse;width:100%;display:block;overflow-x:auto}td,th{border:1px solid var(--line);padding:.4rem .7rem;text-align:left}
@@ -249,7 +249,7 @@ footer{border-top:1px solid var(--line);margin-top:4rem;padding:1.5rem 0;color:v
 .look :focus-visible,.look-btn:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 @media print{.look,.look-btn{display:none!important}}
 main :is(h2,h3,h4)[id]{scroll-margin-top:5rem}@media(max-width:34rem){main :is(h2,h3,h4)[id]{scroll-margin-top:1rem}}
-.toc details{margin:1rem 0 1.4rem}.toc summary{font:600 .95rem var(--font-ui);gap:.5rem}.toc summary::after{content:'+';color:var(--accent);font-size:1.15rem;margin-left:auto}.toc details[open] summary::after{content:'\2013'}html.toc-side .toc summary::after{content:none}
+.toc details{margin:1rem 0 1.4rem}.toc summary{font:600 .95rem var(--font-ui);gap:.5rem}.toc summary::after{content:'+';color:var(--accent);font-size:1.15rem;margin-left:auto}.toc details[open] summary::after{content:'−'}html.toc-side .toc summary::after{content:none}
 .toc ol,.toc-sheet ol{list-style:none;margin:.1rem 0 .7rem;padding:0;font:.9rem/1.35 var(--font-ui);letter-spacing:normal;word-spacing:normal}
 .toc ol ol,.toc-sheet ol ol{margin:0 0 0 .85rem}
 .toc ol a,.toc-sheet ol a{display:block;padding:.3rem .6rem;border-left:2px solid var(--line);color:var(--ink);text-decoration:none}
@@ -560,17 +560,31 @@ def shell(title, summary, inner, prefix, src="", page="page", hue="tangerine", h
 <main class="wrap">{inner}</main>
 <footer><div class="wrap">{mark}<div>{SITE['footer']}</div></div></footer><a class="to-top" href="#top" aria-label="Back to top" hidden>&uarr;</a><script>{js}{LOOK_JS}{FOLD_JS}{TOP_JS}</script>{kjs}</body></html>"""
 
+# "Current stuff" is drawn as tiles: each ### heading, linked to where it leads, and the text
+# under it. They stay ordinary Markdown, so they can be rewritten in the editor.
+def tiles(text):
+    intro, *rest = re.split(r"(?m)^### +(.+?) *$", text)
+    out = []
+    for i, (head, words) in enumerate(zip(rest[::2], rest[1::2])):
+        link = re.fullmatch(r"\[(.+)\]\((\S+)\)", head)
+        if not link: fail(f"content/index.md: the tile heading '{head}' needs a link, like ### [Teaching](teaching/).")
+        title, url = link.groups()
+        hue = ["tangerine", "sky", "lilac", "straw", "sage", "rose"][i % 6]
+        out.append(f"<li data-hue='{hue}'><a href='{esc(url)}'>{esc(title)}</a><div class='n'>{render(words)}</div></li>")
+    return render(intro) + (f"<ul class='kids'>{''.join(out)}</ul>" if out else "")
+
 meta, body = parse(CONTENT / "index.md")
 CURRENT[0] = "content/index.md"
 def slugify(t): return re.sub(r"[^a-z0-9]+", "-", t.lower()).strip("-")
 parts = re.split(r"(?m)^## +(.+?) *$", body)   # [intro, title, text, title, text, ...]
 home_intro = render(parts[0])
 secs = []
-NAV_HUE = {n["id"]: n["colour"] for n in SITE["nav"] if "id" in n and n.get("colour")}
+# a section's colour comes from its menu entry; the tiles' section is not in the menu
+NAV_HUE = {"current-stuff": "straw", **{n["id"]: n["colour"] for n in SITE["nav"] if "id" in n and n.get("colour")}}
 for title, text in zip(parts[1::2], parts[2::2]):
     sid = slugify(title); hue = f" data-hue='{NAV_HUE[sid]}'" if sid in NAV_HUE else ""
     wave = f"<figure class='wave-octo octo-pic'>{octo('wave', False)}</figure>" if sid == "contact" else ""
-    secs.append(f"<section id='{sid}'{hue}><h2>{esc(title)}</h2>{wave}{render(text)}</section>")
+    secs.append(f"<section id='{sid}'{hue}><h2>{esc(title)}</h2>{wave}{tiles(text) if sid == 'current-stuff' else render(text)}</section>")
 for n in SITE["nav"]:
     if "href" in n: continue
     if n["id"] not in {slugify(t) for t in parts[1::2]}: fail(f"The navigation links to #{n['id']}, but index.md has no ## heading that becomes it.")
@@ -749,7 +763,12 @@ for slug, (f, rel, m, b) in ALL.items():
     find_html = find_box(body_html, prefix) if is_class else ""
     kind = "class" if is_class else slug if slug in ("teaching", "projects", "cv") else "page"
     here = next((n["href"] for n in SITE["nav"] if n.get("href", "").rstrip("/") == slug.split("/")[0]), "")
-    toc = toc_nav(body_html, side_only=bool(find_html))
+    # On the Teaching page, text above a --- rule goes over the class tiles, and the
+    # rule then separates them from the rest, which is short enough to need no contents panel.
+    above, rule, below = body_html.partition("<hr />") if slug == "teaching" else ("", "", body_html)
+    if rule: kids_html, body_html = prefixed(above, prefix) + kids_html + "<hr />", below
+    else: body_html = above + rule + below
+    toc = "" if rule else toc_nav(body_html, side_only=bool(find_html))
     inner = (f"<section id='top' data-src='content/pages/{rel}'><p class='crumb'>{crumb}</p>"
              f"<h1>{esc(m['title'])}</h1><p class='lede'>{esc(m.get('summary',''))}</p>{kids_html}{toc}{find_html}{prefixed(body_html, prefix)}</section>"
              + (f"<script>{FIND_JS}</script>" if find_html else "") + (f"<script>{TOC_JS}</script>" if toc else ""))

@@ -1,7 +1,7 @@
 ---
 slug: teaching/computer-networks
 title: Computer Networks 2+2
-summary: Maths and programming done differently. The newest week is at the top.
+summary: Maths and programming done differently.
 up: teaching
 order: 4
 colour: straw
@@ -46,7 +46,7 @@ Homework: Please review loops and lists by Thursday!
 
 [Experiments and Exercises — dewlab](https://deweydex.github.io/dewlab/experiments-and-exercises.html)
 
-Look upon my works and dispair!
+Look upon my works and despair!
 
 This is a result of our LLM adventures today. The three notebooks and the plan behind them live in the everlearning repository. Open a file there and use the download button.
 

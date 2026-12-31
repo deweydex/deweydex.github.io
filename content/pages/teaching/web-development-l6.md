@@ -1,14 +1,14 @@
 ---
 slug: teaching/web-development-l6
 title: Web Development L6
-summary: Web Development 6N1277. The newest week is at the top.
+summary: Web Development 6N1277.
 up: teaching
 order: 2
 colour: lilac
 ---
 ## Tuesday December 15th:
 
-UPDATE: Due Date on webiste assignment extended to January 9th!
+UPDATE: Due Date on website assignment extended to January 9th!
 
 OPTIONAL: Feel free to come in for feedback on your website, otherwise you are welcome to just work on that at home and submit.
 

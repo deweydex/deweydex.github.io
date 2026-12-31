@@ -2,21 +2,29 @@
 title: Joshua Aaron
 summary: I am an insatiable learner based in Ireland, though I come from lots of places. If you are looking for my teaching material, my thoughts on education, or a way to reach me for work, you have come to the right place.
 ---
-I teach computer science, mathematics, critical literacy, and the foundations of machine learning and AI at further education level in Dublin. I also run AI literacy workshops for teachers and parents. Most of what I make starts as something I needed for a class, and then it grows into something that I hope proves useful for other teachers and learners.
+## Current stuff
 
-## What I am working on
+My projects often start as something I notice might help my students or colleagues (or is a tool I can't find for my own teaching): then they grow into something general enough that hopefully by posting them publicly they prove useful for other teachers and learners.
 
-This year I teach L5 Computer Science, Web Development L6, Computer Science and Machine Learning L5, Computer Networks 2+2, Research and Study Skills, and AI for Business. Each class has its own page under [Teaching](teaching/).
+### [Teaching](teaching/)
 
-Alongside the classes I am building tools for them, among them [dewlab](https://deweydex.github.io/dewlab), where students learn programming, mathematics, databases and web development in the browser, and [dewcode](https://dewcode.ie/), a notebook for learning to program. I also run AI literacy workshops for teachers and parents. All of these are described under [current projects](projects/#current-projects).
+Classrooms, questions and the occasional glorious tangent: computer science, mathematics and beyond.
 
-::link{title="My CV" url="cv/" note="Experience, education, talks and publications"}
+### [Current projects](projects/#current-projects)
 
-::link{title="My code on GitHub" url="https://github.com/deweydex" note="github.com/deweydex"}
+Works in progress, mostly born from gaps spotted in class.
+
+### [CV / Résumé](cv/)
+
+Places, posts, studies, talks and publications.
+
+### [Code on GitHub](https://github.com/deweydex)
+
+The workshop floor, sawdust included.
 
 ## About
 
-I love learning, and it is the thread throughout my life: there is immense joy to be found in breaking down the barriers between fields and exploring the work of amazing creative people. I teach computer science, mathematics, critical literacy, and the foundations of machine learning and AI in Dublin. I am most excited by work that combines the technical and the humanistic.
+My love of learning has been a common thread throughout my life's many adventures so far: there is immense joy to be found in breaking down the barriers between fields and exploring the work of amazing creative people. I teach computer science, mathematics, critical literacy, and the foundations of machine learning and AI at further education level in Dublin. I also run AI literacy workshops for adults and teachers. I am most excited by work that combines the technical and the humanistic.
 
 Learning, teaching, managing, and mentoring have taken me from Boston and Cincinnati beginnings through Montreal, Seattle, Los Angeles, Berlin and Toronto, and since 2024 I have lived in Dublin. I have the privilege of knowing and being inspired by a variety of amazing artists and craftspeople in areas such as [woodworking](https://mrmr.studio), [ceramics](https://www.yuniaaronart.com/), [painting](https://barschazki.com), [photography](https://dhaimages.com) and [writing](https://www.musaokwonga.com).
 

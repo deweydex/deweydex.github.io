@@ -1,7 +1,7 @@
 ---
 slug: teaching/compsci-and-ml-l5
 title: Computer Science and Machine Learning L5
-summary: Maths and web done differently. The newest week is at the top.
+summary: Maths and web done differently.
 up: teaching
 order: 3
 colour: sage
@@ -163,9 +163,9 @@ Power (Pareto) Distribution
 
 > *Let’s think through some things that were unexpected this year: what didn’t you expect to see, learn, do, or feel?*
 
-> *Are there changes you would make to how we are engaging in Maths class? Do you have any suggestions for how to imrove our classes together?*
+> *Are there changes you would make to how we are engaging in Mathis class? Do you have any suggestions for how to improve our classes together?*
 
-> *What are three questions you might have or you think a colleage might have for Josh?*
+> *What are three questions you might have or you think a colleague might have for Josh?*
 
 ## Friday November 4th:
 
@@ -371,7 +371,7 @@ For maths in general there are a few different routes on dewlab, but also the wo
 
 ### Another Form! YAYYYY! Please answer by Friday Afternoon at 3pm as we will have a guest next Wednesday!
 
-Vectors, Matrices and Indicies
+Vectors, Matrices and Indices
 
 Adding and Subtracting Vectors, Adding and Subtracting Matrices
 
@@ -517,6 +517,6 @@ Given two lists of the same length where each entry in the list is a number, how
 
 Challenge 2: Primary Sum
 
-Given two positive integers represented as lists of positive integers where each entry in the list is a digit 0-9 (or if you are feeling fancy 0 to some `base`) where each entry in the list we think of as its “place” within the number in base 10. How would you write down a process for geting a new list where the entries represent the two original numbers added up? (Bonus, what happens if one of the two is negative, singled by the first integer on the left being negative?)
+Given two positive integers represented as lists of positive integers where each entry in the list is a digit 0-9 (or if you are feeling fancy 0 to some `base`) where each entry in the list we think of as its “place” within the number in base 10. How would you write down a process for getting a new list where the entries represent the two original numbers added up? (Bonus, what happens if one of the two is negative, singled by the first integer on the left being negative?)
 
 **Optional Coding Challenge:** If you would like to use a Jupyter Notebook (and write code) you are welcome to try the above questions as a series of exercises (this may relate to a future assessment). **Note:** this uses aspects of python you haven’t learned yet, so the idea is first to describe these in English. (If you want to try code, go head of course, but only after writing in English.)

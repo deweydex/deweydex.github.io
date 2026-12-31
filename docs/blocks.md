@@ -133,7 +133,7 @@ Closed on first view. It uses the browser's own details element, so it needs no 
 slug: maths-worksheets          # the address of the page
 title: Maths worksheets
 summary: One sentence under the title and in link previews.
-parent: what-i-am-working-on    # the section of the front page that the back link returns to
+parent: about                   # optional: a front-page section for the back link; without it, back goes to Projects
 colour: sage                    # optional: tangerine, sky, lilac, sage, straw or rose
 draft: true                     # optional, keeps the page off the site
 ---
