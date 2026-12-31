@@ -14,7 +14,7 @@ Classrooms, questions and the occasional glorious tangent: computer science, mat
 
 Works in progress, mostly born from gaps spotted in class.
 
-### [CV](cv/)
+### [CV / Résumé](cv/)
 
 Places, posts, studies, talks and publications.
 
