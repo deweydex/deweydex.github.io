@@ -94,7 +94,7 @@ main hr,[data-page=home] main>div>section+section::before{content:"";display:blo
 .head-octo{position:relative;z-index:1;height:0;width:7.6rem;margin:0 .6rem 0 auto}
 .head-octo svg{position:absolute;left:0;bottom:0}
 .wave-octo svg{bottom:-1.3rem}
-@media(max-width:22rem){.head-octo.head-octo{width:6rem}}
+@media(max-width:22rem){.head-octo.head-octo,.find-octo{width:6rem}}
 
 /* folds: a long page closes into its weeks or projects; the toggle is a round sucker that fills when open */
 details.fold{background:none;border:0;border-bottom:1px solid var(--line);border-radius:0;padding:0;margin:0}
@@ -127,8 +127,8 @@ details.fold[open] .fold-teaser{display:none}
 .kids a:focus-visible{outline:0}
 
 /* search on a class page: the octopus sits on the box, and looks surprised when nothing matches */
-.find{position:relative;background:var(--card);border:1.5px solid var(--line);border-radius:24px;margin-top:6.6rem;padding:1rem 1.2rem}
-.find-octo{position:absolute;right:1.2rem;bottom:calc(100% - 6px);width:8.2rem;pointer-events:none}
+.find{position:relative;background:var(--card);border:1.5px solid var(--line);border-radius:24px;margin-top:7.5rem;padding:1rem 1.2rem}
+.find-octo{position:absolute;right:1.2rem;bottom:calc(100% - 6px);width:7.6rem;pointer-events:none}
 .find-octo.is-surprise{display:none}
 .find.none .find-octo.is-thinking{display:none}.find.none .find-octo.is-surprise{display:block}
 .find label{color:var(--muted);font-family:var(--font-ui)}
@@ -189,7 +189,7 @@ footer .mark{display:block;width:3.4rem;flex:none}
   .look-btn{grid-column:2;grid-row:1;font-size:0;gap:0;padding:.35rem .65rem}.look-btn [aria-hidden]{font-size:1.05rem}
   .brand .mark{width:2.4rem}.brand{font-size:1.12rem;white-space:nowrap;gap:.45rem}
   .file .acts{grid-column:1/-1}
-  .find{margin-top:5.4rem}.find-octo{width:6.6rem}
+  .find{margin-top:7.2rem}
 }
 @media(prefers-reduced-motion:reduce){details.fold>summary::before,details.fold>summary::after,.kids li,a.card{transition:none}}
 @media print{.hero-octo,.head-octo,.find-octo{display:none}}

@@ -16,7 +16,7 @@ colour: rose
 
 ::file{title="News media guide 4" path="downloads/teaching/research-and-study-skills/news_media_guide_4.docx"}
 
-## December 10
+## Thursday, December 10
 
 Today we will discuss researching articles and finding ones that relate to your chosen claims: the goal is that we begin to understand where citations occur in a paper, how we can follow them, sometimes to real research papers, and hopefully how we see that the claim is connected to factual (or at least well sourced) information.
 
@@ -28,11 +28,11 @@ For this it might be helpful to use the following sheet which we will use both t
 
 ::file{title="News media guide 4" path="downloads/teaching/research-and-study-skills/news_media_guide_4.docx"}
 
-## December 3
+## Thursday, December 3
 
 Today we went through our world in data and selected two datasets based on two claims that we chose. Next week we will discuss our claims and the process of finding articles that support or refute them.
 
-## November 26
+## Thursday, November 26
 
 For Next Week:
 
@@ -43,7 +43,7 @@ For Next Week:
 
 ::file{title="Breaking Down a Brief" path="downloads/teaching/research-and-study-skills/breaking-down-a-brief.docx"}
 
-## November 19
+## Thursday, November 19
 
 How to Read a Brief:
 
@@ -53,7 +53,7 @@ How to Read a Brief:
 
 ::file{title="Breaking Down a Brief Example B Screencast" path="downloads/teaching/research-and-study-skills/breaking_down_a_brief_example_b_screencast.docx"}
 
-## November 12
+## Thursday, November 12
 
 Verification, Sourcing, and Tools:
 
@@ -65,19 +65,19 @@ Verification, Sourcing, and Tools:
 
 ::file{title="AI V2 02 Searching and Generating" path="downloads/teaching/research-and-study-skills/ai_v2_02_searching_and_generating.docx"}
 
-## November 5
+## Thursday, November 5
 
 Review of Search and AI Tool Comparison
 
-## October 29
+## Thursday, October 29
 
 Term Break
 
-## October 22
+## Thursday, October 22
 
 Class Canceled Due to Teacher Illness
 
-## October 15
+## Thursday, October 15
 
 Touching on our sheets from last time, let’s discuss what we have written and discovered as well as some directions we will take about how to find searches using search engines and generative AI tools (AI chatbots like ChatGPT, Claude, Gemini, etc.)
 

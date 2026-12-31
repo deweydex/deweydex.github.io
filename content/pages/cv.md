@@ -5,13 +5,13 @@ summary: Educator, researcher and AI pedagogy specialist, teaching computer scie
 parent: top
 parent_title: Home
 ---
-<jsaaron@jsaaron.com> · [github.com/deweydex](https://github.com/deweydex) · he/they
+[Contact form](https://tally.so/r/Z9jMYa) · [github.com/deweydex](https://github.com/deweydex) · he/they
 
 ::file{title="CV as a Word document" path="downloads/cv/Joshua_Aaron_CV.docx"}
 
 ## Profile
 
-I am an educator, researcher, and AI pedagogy specialist with just over a decade of professional experience across further education, secondary teaching, workforce development, educational content and academic research in Ireland, Canada, Germany, and the United States. My practice is grounded in critical pedagogy, subject integration and individualized learning that meets learners where they are.
+I am an educator, researcher, and AI pedagogy specialist with just over a decade of professional experience across further education, secondary teaching, workforce development, educational content and academic research in Ireland, Canada, Germany, and the United States. My practice is grounded in critical pedagogy, subject integration and individualised learning that meets learners where they are.
 
 My educational programmes are built from the ground up, designing outcomes, integrating subjects, and shaping materials to specific learners while maintaining assessment integrity. My MSc research addressed a question now pressing on every institution engaging with AI: not whether the tools function technically, but whether they actually teach, and whether their teaching is pedagogically sound.
 

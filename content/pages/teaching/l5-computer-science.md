@@ -26,11 +26,11 @@ Your integrated Web Authoring and Database project will be due by the end of exa
 
 Josh
 
-## December 9
+## Wednesday, December 9
 
 Today we will walk through the stuff we have learned so far in both web authoring and database methods before we get into the weeds of our SQL assignment.
 
-## December 2
+## Wednesday, December 2
 
 Today we practise SQL for the in-class assessment on December 9. The following file holds three practice pages at three levels. Each page opens in your browser:
 
@@ -59,7 +59,7 @@ The SQL Reference on the right of each page shows the syntax you need.
 
 We will also review the Web Authoring assessment today. This is the basic portfolio site, worth 30% of the module, and the brief is [WA Assignment Portfolio 2627](downloads/teaching/l5-computer-science/wa_assignment_portfolio_2627.docx). It is now due January 6th, the end of the break. Your starting point is the [portfolio_wad](https://github.com/deweydex/portfolio_wad) repository. Next week please bring questions about the brief, about your planning.md and about your repository.
 
-## November 25
+## Wednesday, November 25
 
 Today we will spend some time going through a new combined brief of the two projects for Web Authoring and Database Methods after going back and doing a bit of a review of SQL.
 
@@ -79,7 +79,7 @@ Here is a draft of our integrated assessment for the latter half of the year, du
 
 ::file{title="Integrated Project Brief DRAFT" path="downloads/teaching/l5-computer-science/integrated_project_brief_draft.docx"}
 
-## November 18
+## Wednesday, November 18
 
 Our Web Authoring Assignment Brief: Now Due January 6th, the End of the Break!
 
@@ -91,7 +91,7 @@ Here is the history of the web that we discussed in class! [The Web Rebuilds Its
 
 If you have any questions or comments or find anything else that would be useful to put in there, let me know and we can add to the story!
 
-## November 11
+## Wednesday, November 11
 
 To start we will finish the stuff that we discussed last week: basically going as far as we can in our portfolio starter as we can, as well as tried out our forms, thought through the associated tutorial around sending a form.
 
@@ -104,7 +104,7 @@ Then during part 1: we will try to invent file systems and the very important bu
 
 We are going to do this discussion on the board—and with a couple python exercises… but feel free to have a look at [this experimental interactive](https://deweydex.github.io/E2E/files/) for more, its not great and we should see this as more of an experiment in what LLMs can do with more complex prompting—we will talk about how the tools work a bit next week.
 
-## November 4
+## Wednesday, November 4
 
 ### Part 1: How the Pieces of a Website Connect
 
@@ -131,7 +131,7 @@ You may notice that the bottom of the contact form tutorial points to project_wa
 
 Our first briefs arrive two weeks from tomorrow, on Wednesday 18 November.
 
-## October 21
+## Wednesday, October 21
 
 ### Databases:
 
@@ -162,11 +162,11 @@ Assignment (30%) for Web Authoring: Out Mid-Nov, Due Mid January
 
 ### Feedback and Commitments:
 
-## October 14
+## Wednesday, October 14
 
 Industrial Action—STRIKE!
 
-## October 7
+## Wednesday, October 7
 
 Today we will continue our conversation about timetables and making multiple tables, but to do that we will start with the following tutorial:
 
@@ -182,7 +182,7 @@ Can you make a series of tables in the notebook at the link below? How are they 
 
 #### Before The End Of Class: Please Go Through Your Induction Material and Complete all the Quizzes!
 
-## September 30
+## Wednesday, September 30
 
 Today: Talking about timetables! (Intro to Databases and why they are not just big spreadsheets)
 
@@ -207,7 +207,7 @@ Some Resources:
 
 [Databases and SQL | The Odin Project](https://www.theodinproject.com/lessons/node-path-databases-databases-and-sql)
 
-## Wednesday September 23
+## Wednesday, September 23
 
 - Let’s Make Github Accounts: My GitHub: [GitHub.com/deweydex](https://GitHub.com/deweydex)
 - GitHub Pages
