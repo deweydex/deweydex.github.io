@@ -1,4 +1,6 @@
 name: Joshua Aaron
+# The site's own address, used for the picture a pasted link shows.
+url: https://deweydex.github.io/
 footer: "<p>Joshua Aaron, Dublin. Teaching material is shared under <a href='https://creativecommons.org/licenses/by-nc-sa/4.0/'>CC BY-NC-SA 4.0</a> unless a page says otherwise.</p>"
 # Each part of the site has a colour, one of tangerine, sky, lilac, sage, straw and rose.
 nav:

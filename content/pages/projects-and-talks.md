@@ -2,8 +2,8 @@
 slug: projects-and-talks
 title: Projects and Talks
 summary: The teaching platforms I have built, with the training, talks and publications that go with them.
-parent: cv
-parent_title: CV
+up: cv
+listed: false
 ---
 ## Selected Projects
 

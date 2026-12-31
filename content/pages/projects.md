@@ -1,10 +1,48 @@
 ---
 slug: projects
-title: Projects for learners
-summary: Longer series that a learner can work through alone or with a class, from Markov chains and secret messages to the history of the web.
+title: Projects
+summary: What I am building now, and longer series that a learner can work through alone or with a class.
 parent: top
 parent_title: Home
 ---
+## Current projects
+
+Each of these began as something I needed for a class and could not find. Every tool I tried was missing something different, so I built my own, and each one grew from there. Everything runs in a web browser and the code is public.
+
+### dewlab
+
+[dewlab](https://deweydex.github.io/dewlab) is where my students learn programming, mathematics, databases and web development. I wanted them to work through a module without downloading anything or juggling files. It is also an experiment in how to write technical content in a humanistic way, inspired by John Dewey's idea that people learn by doing something and then reflecting on it. Each lesson puts an explanation beside code that runs on the page. [dewsharp](https://deweydex.github.io/dewsharp) does the same for C#. ([Code on GitHub](https://github.com/deweydex/dewlab))
+
+### dewcode
+
+[dewcode](https://dewcode.ie/) is a notebook for learning to program. Students write Python, SQL, JavaScript or a small web page in cells, run each one and see what it gives underneath, with their own notes in between. There is nothing to install and no account to make, and the work stays on the student's own computer. Notebooks open and save as Jupyter files, so work can move to Jupyter, Colab or VS Code and back. It is still being built. ([Code on GitHub](https://github.com/deweydex/dewcode))
+
+### dewmath
+
+[dewmath](https://deweydex.github.io/dewmath) is a diagnostic maths test for the start of a class. It shows where the gaps are, and it also helps me judge whether a learner's language level means they need extra support, because a wrong answer can come from the mathematics or from the wording. A student can answer "I don't know" or "I don't understand" and say how confident they are, and the class report shows which misunderstandings are common. ([Code on GitHub](https://github.com/deweydex/dewmath))
+
+### AI literacy workshops
+
+These workshops are for teachers and parents. I wanted to dispel myths and misinformation, and to do more than teach someone to use a tool. The resources help students and teachers stay critical and sceptical of AI tools, and they build new habits of mind based on a shared understanding of the limits of the tools, the hype around them and their context. [Read about the workshops](ai-literacy/).
+
+### dewnote
+
+[dewnote](https://deweydex.github.io/dewnote) is a simple editor in the cloud for dewlab. I was frustrated with Word and found ordinary text editors too clunky. Nothing needs to be downloaded to a computer. It is still being built. ([Code on GitHub](https://github.com/deweydex/dewnote))
+
+### dewmark
+
+[dewmark](https://deweydex.github.io/dewmark) runs exams in a web browser. It began inside dewlab. A teacher writes an exam as one file, students sit it on an ordinary computer with no server, and the teacher marks the answers on their own machine and exports graded papers and a marks spreadsheet. Nothing a student writes is sent anywhere. ([Code on GitHub](https://github.com/deweydex/dewmark))
+
+### Tutorials for the web and databases
+
+These smaller sites supplement dewlab in my classes. They let students explore HTML, CSS and SQL in a browser and give them a friendly place to start. They are also a good way in for teachers who want to use some of my material. [See each one, with links to the live sites](web-and-database-tutorials/).
+
+### Also
+
+[Maths worksheets](maths-worksheets/), [everlearning](https://github.com/deweydex/everlearning), where my teaching material is sorted before it finds a home, a [retirement planner](https://deweydex.github.io/planningtools), a [session on coding with an AI assistant](https://deweydex.github.io/2plus1Coding), [media and critical literacy](media-and-critical-literacy/), and [project guides and reflections](project-guides-and-reflections/).
+
+## Projects for learners
+
 Each of these is a series rather than a single lesson. Most are Jupyter notebooks, which mix explanation with Python code you can run. To run one without installing anything, use its "Open in Colab" link, which opens the notebook in Google's free online version of Jupyter. You need a Google account for that. The written articles open on GitHub, where you can read them in the browser.
 
 The material lives in [everlearning](https://github.com/deweydex/everlearning), the repository where I sort teaching material before it finds a home. Teachers are welcome to take any of it.

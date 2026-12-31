@@ -217,7 +217,7 @@ Bit improvised because we had some administrative issues in the morning:
 
 ## October 1st
 
-Have a look at this sheet [The sheet for 1 October (Python)](downloads/teaching/computer-networks/first-sheet-2026-10-01.py) and see if you can upload it to dewlab  [Notebook — dewmini](https://deweydex.github.io/dewlab/compose/dewmini.html)
+Have a look at this sheet [The sheet for 1 October (Python)](downloads/teaching/computer-networks/first-sheet-2026-10-01.py) and see if you can upload it to dewlab  [dewlab Notebook](https://deweydex.github.io/dewlab/compose/notebook.html)
 
 and see if you can solve that based on what we did last week!
 
@@ -229,7 +229,7 @@ We worked on our Exponents worksheet! :)
 
 ## September 24
 
-let’s go here and see how we get on making our first program: [Notebook — dewmini](https://deweydex.github.io/dewlab/compose/dewmini.html)
+let’s go here and see how we get on making our first program: [dewlab Notebook](https://deweydex.github.io/dewlab/compose/notebook.html)
 
 ## September 21 - A Different Type of Maths Class
 

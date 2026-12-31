@@ -17,7 +17,7 @@ This material is specific to the AIML Web Authoring Class, you will be evaluated
 
 [AIML Tutorials Step by Step](https://github.com/deweydex/AIML_WA)
 
-How the template looks (just fork and or download the whole repository).  **<https://deweydex.github.io/AIML_WA/>**
+To use the template, fork or download the whole repository.
 
 (More tutorials should you get the itch!)[Learn HTML, CSS, GitHub, and More! - Build Your First Website](https://deweydex.github.io/WADB_Tutorials/)
 
