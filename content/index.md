@@ -4,7 +4,7 @@ summary: I am an insatiable learner based in Ireland, though I come from lots of
 ---
 ## Current stuff
 
-My projects often start as something I notice might help my students or colleagues (or is a tool I can't find for my own teaching): then they grow into something general enough that hopefully by posting them publicly they prove useful for other teachers and learners.
+Most of my projects start with something that might help my students or colleagues, or a tool I can't find for my own teaching. Some grow general enough to share, and I hope other teachers and learners find them useful.
 
 ### [Teaching](teaching/)
 
