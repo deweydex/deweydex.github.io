@@ -64,7 +64,11 @@ mark.hit{background:var(--straw);color:#261D31;border-radius:4px}
 /* a break between parts of a page, and between the sections of the front page: a row of suckers, smaller each time */
 main hr,[data-page=home] main>div>section+section::before{content:"";display:block;width:1rem;height:1rem;border:0;border-radius:50%;margin:2.8rem 0 2.6rem .15rem;padding:0;
   background:var(--hue);box-shadow:1.55rem 0 0 -.17rem var(--hue),2.85rem 0 0 -.33rem var(--hue)}
-[data-page=home] main>div>section+section{border-top:0;margin-top:3.2rem;padding-top:0}
+[data-page=home] main>div>section+section{border-top:0;margin-top:2rem;padding-top:0}
+[data-page=home] main>div>section+section::before{margin:2rem 0 1.4rem .15rem}
+#cards .kids,#contact .kids{margin-bottom:0}
+[data-page=home] main>div>section+section h2{margin-top:0}
+#contact .kids{margin-top:1rem}
 /* the cards follow straight on from the top: no heading, so no separator */
 [data-page=home] main>div>section#cards{margin-top:2.2rem}[data-page=home] main>div>section#cards::before{display:none}
 #cards .kids{margin-top:0}
@@ -85,8 +89,15 @@ main hr,[data-page=home] main>div>section+section::before{content:"";display:blo
   [data-page=home] main #top h1{font-size:clamp(2.6rem,1rem + 3vw,4rem);white-space:nowrap}
   [data-page=home] main #top>.hero-octo{grid-column:2;grid-row:1/span 6;width:100%;margin:1.5rem 0 0}
 }
-/* by Contact the octopus waves from the top of the first card */
-.wave-octo{position:relative;z-index:1;width:10.5rem;margin:-7.2rem .6rem -1.05rem auto}
+/* an octopus beside a front-page heading. The figure takes no height, so it never pushes the text down;
+   the drawing hangs upwards from it, and by Contact its keyboard rests on the first card. */
+.head-octo{position:relative;z-index:1;height:0;width:10.5rem;margin:0 .6rem 0 auto}
+.head-octo svg{position:absolute;left:0;bottom:0}
+.wave-octo svg{bottom:-1.3rem}
+.thinking-octo{width:7.6rem}
+/* smaller where it would otherwise reach the text: mid-width screens and the narrowest phones */
+@media(max-width:60rem){.head-octo.wave-octo{width:8.2rem}}
+@media(max-width:22rem){.head-octo.head-octo{width:6rem}}
 
 /* folds: a long page closes into its weeks or projects; the toggle is a round sucker that fills when open */
 details.fold{background:none;border:0;border-bottom:1px solid var(--line);border-radius:0;padding:0;margin:0}
@@ -182,10 +193,10 @@ footer .mark{display:block;width:3.4rem;flex:none}
   .brand .mark{width:2.4rem}.brand{font-size:1.12rem;white-space:nowrap;gap:.45rem}
   .file .acts{grid-column:1/-1}
   .find{margin-top:5.4rem}.find-octo{width:6.6rem}
-  .wave-octo{width:7.6rem;margin-top:-5.4rem}
+  .head-octo{width:7.6rem}
 }
 @media(prefers-reduced-motion:reduce){details.fold>summary::before,details.fold>summary::after,.kids li,a.card{transition:none}}
-@media print{.hero-octo,.wave-octo,.find-octo{display:none}}
+@media print{.hero-octo,.head-octo,.find-octo{display:none}}
 /* the front page's sections, listed at its top */
 .on-page ul{display:flex;flex-wrap:wrap;gap:.5rem;list-style:none;margin:.4rem 0 1rem;padding:0}
 .on-page li{margin:0}.on-page li::before{display:none}

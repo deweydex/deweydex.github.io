@@ -589,8 +589,9 @@ secs = [f"<section id='cards'>{tiles(parts[0])}</section>"]  # what comes before
 NAV_HUE = {n["id"]: n["colour"] for n in SITE["nav"] if "id" in n and n.get("colour")}
 for title, text in zip(parts[1::2], parts[2::2]):
     sid = slugify(title); hue = f" data-hue='{NAV_HUE[sid]}'" if sid in NAV_HUE else ""
-    wave = f"<figure class='wave-octo octo-pic'>{octo('wave', False)}</figure>" if sid == "contact" else ""
-    secs.append(f"<section id='{sid}'{hue}><h2>{esc(title)}</h2>{wave}{tiles(text, ('rose',)) if sid == 'contact' else render(text)}</section>")
+    pose = {"about": "thinking", "contact": "wave"}.get(sid)  # an octopus beside the heading
+    pal = f"<figure class='head-octo {pose}-octo octo-pic'>{octo(pose, False)}</figure>" if pose else ""
+    secs.append(f"<section id='{sid}'{hue}><h2>{esc(title)}</h2>{pal}{tiles(text, ('rose',)) if sid == 'contact' else render(text)}</section>")
 for n in SITE["nav"]:
     if "href" in n: continue
     if n["id"] not in {slugify(t) for t in parts[1::2]}: fail(f"The navigation links to #{n['id']}, but index.md has no ## heading that becomes it.")
