@@ -189,3 +189,4 @@ footer .mark{display:block;width:3.4rem;flex:none}
 .toc-pill{right:4.75rem}
 @media print{.to-top{display:none}}
 .kids div.n p{margin:0}
+@media(max-width:40rem){.on-page ul{gap:.35rem}.on-page a{padding:0 .75rem}}
