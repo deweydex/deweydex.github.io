@@ -562,6 +562,11 @@ def shell(title, summary, inner, prefix, src="", page="page", hue="tangerine", h
 
 # The front page's cards are drawn as tiles: each ### heading, linked to where it leads, and the text
 # under it. They stay ordinary Markdown, so they can be rewritten in the editor.
+def heading(title):
+    """A page title ending ", CV ..." puts that part smaller, on its own line under the name."""
+    name, cv, rest = title.partition(", CV")
+    return esc(name) + (f" <span class='sub'>CV{esc(rest)}</span>" if cv else "")
+
 def tiles(text, hues=("tangerine", "sky", "lilac", "straw", "sage", "rose")):
     text, *after = re.split(r"(?m)^---\s*$", text, maxsplit=1)  # what follows a --- goes under the tiles
     intro, *rest = re.split(r"(?m)^### +(.+?) *$", text)
@@ -771,7 +776,7 @@ for slug, (f, rel, m, b) in ALL.items():
     else: body_html = above + rule + below
     toc = "" if rule else toc_nav(body_html, side_only=bool(find_html))
     inner = (f"<section id='top' data-src='content/pages/{rel}'><p class='crumb'>{crumb}</p>"
-             f"<h1>{esc(m['title'])}</h1><p class='lede'>{esc(m.get('summary',''))}</p>{kids_html}{toc}{find_html}{prefixed(body_html, prefix)}</section>"
+             f"<h1>{heading(m['title'])}</h1><p class='lede'>{esc(m.get('summary',''))}</p>{kids_html}{toc}{find_html}{prefixed(body_html, prefix)}</section>"
              + (f"<script>{FIND_JS}</script>" if find_html else "") + (f"<script>{TOC_JS}</script>" if toc else ""))
     d = PUBLIC / slug; d.mkdir(parents=True, exist_ok=True)
     (d / "index.html").write_text(shell(m["title"] + " | " + SITE['name'], m.get('summary',''), inner, prefix, f"content/pages/{rel}", kind, hue_of(slug), here), encoding="utf-8")
