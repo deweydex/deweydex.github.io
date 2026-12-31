@@ -23,21 +23,21 @@ This is more comprehensive than Assignment 1 planning because you’re creating 
 
 ### 1. Complete Portfolio Overview
 
-#### What is the purpose of your complete portfolio website?
+#### What Is the Purpose of Your Complete Portfolio Website?
 
 *Think about: How do these five pages work together? What’s the user journey? What should visitors understand after exploring your site?*
 
 **Your answer:**  
 \[Write 3-4 sentences explaining your complete portfolio’s purpose]
 
-#### Who is your target audience?
+#### Who Is Your Target Audience?
 
 *Think about: Teachers? Other students learning ML? Future employers? Technical vs non-technical readers?*
 
 **Your answer:**  
 \[Describe your audience and how this affects your documentation approach]
 
-#### What are your site objectives?
+#### What Are Your Site Objectives?
 
 *Think about: Beyond completing the assignment, what do you want to achieve? Clear technical explanations? Professional presentation? Portfolio for future use?*
 
@@ -214,7 +214,7 @@ Portfolio Structure:
 **Special considerations:**  
 \[Any unique challenges or features for this page?]
 
-#### Overview Page (overview\.html)
+#### Overview Page (Overview\.html)
 
 **Purpose of overview page:**  
 \[What role does this page serve in your portfolio?]

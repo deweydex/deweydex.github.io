@@ -25,14 +25,14 @@ Complete this file **after you’ve finished your portfolio**, or update it as y
 
 ### 1. Portfolio Overview
 
-#### What is your portfolio and what does it do?
+#### What Is Your Portfolio and What Does It Do?
 
 *Describe your portfolio in 2-3 sentences as if explaining to someone who hasn’t seen it*
 
 **Your answer:**  
 \[Explain what your portfolio is and its purpose]
 
-#### What makes your portfolio effective?
+#### What Makes Your Portfolio Effective?
 
 *Think about: What design choices make it work well? What are you particularly proud of?*
 
@@ -92,7 +92,7 @@ Complete this file **after you’ve finished your portfolio**, or update it as y
 
 ### 3. Special Features
 
-#### What special features did you implement?
+#### What Special Features Did You Implement?
 
 *Think about: Interactive elements, animations, particularly effective use of CSS, creative solutions to design challenges*
 
@@ -150,7 +150,7 @@ Complete this file **after you’ve finished your portfolio**, or update it as y
 
 ### 5. Viewing the Site
 
-#### How to view locally
+#### How to View Locally
 
 **Step 1:** Clone the repository
 
@@ -279,7 +279,7 @@ repository-name/
 
 ### 8. Challenges and Solutions
 
-#### What challenges did you encounter?
+#### What Challenges Did You Encounter?
 
 **Challenge 1:**
 
@@ -305,31 +305,31 @@ repository-name/
 
 ### 9. Learning Reflection
 
-#### What did you learn about HTML?
+#### What Did You Learn About HTML?
 
 *Think about: What HTML concepts became clearer? What surprised you? What will you do differently next time?*
 
 \[Write 2-3 paragraphs reflecting on your HTML learning]
 
-#### What did you learn about CSS?
+#### What Did You Learn About CSS?
 
 *Think about: What CSS techniques did you master? What was challenging? What creative solutions did you discover?*
 
 \[Write 2-3 paragraphs reflecting on your CSS learning]
 
-#### What did you learn about web development workflow?
+#### What Did You Learn About Web Development Workflow?
 
 *Think about: Planning, version control, testing, deployment - what process insights did you gain?*
 
 \[Write 2-3 paragraphs reflecting on workflow and process]
 
-#### What would you do differently next time?
+#### What Would You Do Differently Next Time?
 
 *Think about: What would you change about your approach? What would you plan better? What techniques would you use?*
 
 \[Write 1-2 paragraphs on what you’d improve]
 
-#### How does this portfolio represent your learning?
+#### How Does This Portfolio Represent Your Learning?
 
 *Think about: What does this portfolio demonstrate about your capabilities? How does it show your growth?*
 
@@ -339,7 +339,7 @@ repository-name/
 
 ### 10. Future Enhancements
 
-#### If you continued working on this portfolio, what would you add or improve?
+#### If You Continued Working on This Portfolio, What Would You Add or Improve?
 
 **Content additions:**
 

@@ -85,7 +85,7 @@ Asks the user for a password:
 
 Today I would like for us to think about what we did last Monday, where we saw how high we can count just using our hands, we will think through how we write numbers (by convention) and how computers write numbers (and why). This will lead us to Binary Numbers as well as numbers in any base…
 
-### Let’s think through what we want to do:
+### Let’s Think Through What We Want to Do:
 
 ### Let’s get two binary (1 or 0) digits from the user, and we want to print what happens when we add them! (as a bonus we can get 3 digits from the user and see what happens when we add them!) have fun with your if and elif and else statements! :)
 
@@ -122,7 +122,7 @@ elif usernumber1 == usernumber2 == usernumber3 == "1":
 
 Let’s start with a couple little programs:
 
-### Can you make a program that does the following?
+### Can You Make a Program That Does the Following?
 
 1. Asks the user for a number
 2. prints out a message saying what the user input
@@ -143,7 +143,7 @@ Let’s start with a couple little programs:
 - figure out a set of rules that tell you whether the number is a “good” number, and tell the user if it is…
 - if it isn’t tell them their number is “not good” in as colorful a way as you would like
 
-### At Home Practice: Can you make a program that does that following?
+### At Home Practice: Can You Make a Program That Does That Following?
 
 1. Asks the user for a password:
 2. if the password is shorter than a certain number of characters, tell the user the password is too short
@@ -172,7 +172,7 @@ our practice today:
 
 ::file{title="What have we learned so far? (notebook)" path="downloads/teaching/computer-networks/what-have-we-learned-so-far.ipynb"}
 
-## For Over the break: Reflection Due The Monday We Get back
+## For over the Break: Reflection Due the Monday We Get Back
 
 I would like you to write a reflection about both what you have done to learn programming so far and what has worked and what has not worked: what has made you feel frustrated, or tired, or that things aren’t working. If time has been an issue, go ahead and talk about that! The idea here is to reflect upon the first weeks of class and see why maybe my classes (maths and programming) have been more of a challenge than most. If I am doing something that is working for you (besides the bad jokes) and if I am doing something that annoys the absolute bajeezus out of you, this is the time to (nicely!) let me know. Most importantly: if you are feeling discouraged and that you need more material, or you need different types of practice, or need me to sit down with you one on one, this is the time to write that. I will not grade this reflection but it would mean a great deal to be able to understand what is going on in your head. If you are not comfortable writing in English or just articulating yourself via writing: you can record a voice message, you can type in whatever other language and I can translate it (some of them I might already speak!). In general the idea is to have this be a two way street of communication so we can figure out how best to support you in your learning.
 
@@ -261,7 +261,7 @@ This is where stuff will live for a bit ( [jsaaron.com](https://jsaaron.com) &gt
 4. A different kind of Class: How we learn together
 5. Getting to Know You As A Human Being Form
 
-### Some Resources To Explore:
+### Some Resources to Explore:
 
 [Khan Academy Intro to Python](https://www.khanacademy.org/computing/intro-to-python-fundamentals)
 
@@ -275,6 +275,6 @@ some stuff from me:
 
 This is a bit of an experiment that I am building— it is not clear how much we will use this year as everything is pretty fresh, but we will use material like it and you are more than welcome to explore and give feedback!
 
-### What you can expect for next week
+### What You Can Expect for Next Week
 
 Issues with Email or Moodle? Send an email (potentially from your personal email) to Terry!

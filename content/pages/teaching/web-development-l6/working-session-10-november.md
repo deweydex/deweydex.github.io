@@ -1,27 +1,27 @@
 ---
 slug: teaching/web-development-l6/working-session-10-november
-title: "Tuesday 10 November: working session"
+title: "Tuesday 10 November: Working Session"
 summary: The plan for the class, and a note for the cover teacher.
 up: teaching/web-development-l6
 order: 3
 ---
-## For the class
+## For the Class
 
 I am away today, and another teacher is with you. Today is a working session. Choose one of the three options below and spend the class on it. You can switch if you finish or get stuck.
 
-### Option 1: Record your WordPress walkthrough
+### Option 1: Record Your WordPress Walkthrough
 
 Follow the draft brief, Show us around your WordPress site: [Draft brief: show us around your WordPress site](teaching/web-development-l6/brief-wordpress/)
 
 The brief may change a little after our discussion, but a recording made today still counts as good practice, and most of it will carry over. Use headphones with a microphone, or find a quieter spot if the teacher says that is fine.
 
-### Option 2: Start planning your website
+### Option 2: Start Planning Your Website
 
 Follow the draft brief, Build and publish a small website: [Draft brief: build and publish a small website](teaching/web-development-l6/brief-build-and-publish/)
 
 A good start today is to choose your subject, sketch a wireframe for each page, and pick two or three colours. If you have time after that, set up your repository on GitHub.
 
-### Option 3: Keep going with HTML and CSS
+### Option 3: Keep Going with HTML and CSS
 
 Pick up the tutorials where you left off last week. The full list is in the Tuesday November 3rd notes on the main Web Development L6 page.
 
@@ -29,7 +29,7 @@ Pick up the tutorials where you left off last week. The full list is in the Tues
 - If you have the basics, start with [CSS rules and stylesheets](https://deweydex.github.io/dewlab/tutorials/a-rule-and-where-it-lives.html).
 - If you already know HTML and CSS, start with [Lining boxes up in a row with Flexbox](https://deweydex.github.io/dewlab/tutorials/flexbox-first-steps.html).
 
-### Before you leave
+### Before You Leave
 
 Send me a short message on Teams. Say which option you worked on and where you got stuck, if you did. Two or three lines is plenty, and it helps me plan next week.
 

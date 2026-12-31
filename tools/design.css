@@ -65,6 +65,9 @@ mark.hit{background:var(--straw);color:#261D31;border-radius:4px}
 main hr,[data-page=home] main>div>section+section::before{content:"";display:block;width:1rem;height:1rem;border:0;border-radius:50%;margin:2.8rem 0 2.6rem .15rem;padding:0;
   background:var(--hue);box-shadow:1.55rem 0 0 -.17rem var(--hue),2.85rem 0 0 -.33rem var(--hue)}
 [data-page=home] main>div>section+section{border-top:0;margin-top:3.2rem;padding-top:0}
+/* the cards follow straight on from the top: no heading, so no separator */
+[data-page=home] main>div>section#cards{margin-top:2.2rem}[data-page=home] main>div>section#cards::before{display:none}
+#cards .kids{margin-top:0}
 
 /* the front page: the octopus is the picture, in front of a round lens of sky */
 [data-page=home] main #top h1::before{display:none}

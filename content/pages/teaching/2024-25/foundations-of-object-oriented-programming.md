@@ -5,13 +5,13 @@ summary: Blackrock
 up: teaching/2024-25
 order: 69
 ---
-## Mock Exam 1 (with extra practice in last section):
+## Mock Exam 1 (With Extra Practice in Last Section):
 
 ::file{title="Foop Mock Exam Csharp With Answers.ipynb" path="downloads/teaching/2024-25/foundations-of-object-oriented-programming/Foop-Mock-Exam-Csharp-With-Answers.ipynb"}
 
 ::file{title="Foop Mock Exam CSharp Empty.ipynb" path="downloads/teaching/2024-25/foundations-of-object-oriented-programming/Foop-Mock-Exam-CSharp-Empty.ipynb"}
 
-## Mock Exam 2 (semi-empty)
+## Mock Exam 2 (Semi-Empty)
 
 ::file{title="fantasy-notebook.ipynb" path="downloads/teaching/2024-25/foundations-of-object-oriented-programming/fantasy-notebook.ipynb"}
 
@@ -25,7 +25,7 @@ Please download the following and submit online if you would like to receive any
 
 [OOP Notebooks](teaching/2024-25/foundations-of-object-oriented-programming/oop-notebooks/)
 
-## Skills Demo 1 (Should be Same as Moodle):
+## Skills Demo 1 (Should Be Same as Moodle):
 
 ::file{title="FOOP Skills Demo 1 Brief Csharp.ipynb" path="downloads/teaching/2024-25/foundations-of-object-oriented-programming/FOOP-Skills-Demo-1-Brief-Csharp.ipynb"}
 

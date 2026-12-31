@@ -92,7 +92,7 @@ Copy of Table 43
 
 ### Grading Criteria by Question
 
-#### Question 1: Understanding the Organization (4% total)
+#### Question 1: Understanding the Organization (4% Total)
 
 **Collection (3%):**
 
@@ -106,7 +106,7 @@ Copy of Table 43
 - **1 point:** Shows understanding of organizational structure concepts
 - **0 points:** No evidence of organizational thinking
 
-#### Question 2: Organizational Challenge (7% total)
+#### Question 2: Organizational Challenge (7% Total)
 
 **Collection (4%):**
 
@@ -122,7 +122,7 @@ Copy of Table 43
 - **1 point:** Some application of concepts
 - **0 points:** No evidence of conceptual thinking
 
-#### Question 3: Decision-Making and Resources (7% total)
+#### Question 3: Decision-Making and Resources (7% Total)
 
 **Collection (4%):**
 
@@ -138,7 +138,7 @@ Copy of Table 43
 - **1 point:** Some strategic thinking
 - **0 points:** No evidence of strategic thinking
 
-#### Question 4: Management and Structure (4% total)
+#### Question 4: Management and Structure (4% Total)
 
 **Collection (2%):**
 
@@ -152,7 +152,7 @@ Copy of Table 43
 - **1 point:** Shows basic understanding
 - **0 points:** No evidence of management thinking
 
-#### Question 5: Personal Reflection (3% total)
+#### Question 5: Personal Reflection (3% Total)
 
 **Collection (2%):**
 

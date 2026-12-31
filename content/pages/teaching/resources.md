@@ -53,7 +53,7 @@ listed: false
 - **[Colab Notebook — Coding Probability Functions](https://colab.research.google.com/drive/1z1tLteudEYmUBeQPa04xqmxIgPs85qWu?usp=sharing)** — Week 1 notebook covering algorithmic runtime, Big-O notation, and probability functions. *From: Maths for IT*
 - **[Colab Notebook — Search and Recursion](https://colab.research.google.com/drive/1aNCH63UW8Lp3lzEsX30VrNhQBkP7K8q6?usp=sharing)** — Week 3 notebook on search algorithms and recursion. *From: Maths for IT*
 
-## Web development
+## Web Development
 
 ### HTML & CSS — Reference
 
@@ -94,7 +94,7 @@ listed: false
 - **[Learn TypeScript — Scrimba](https://v2.scrimba.com/learn-typescript-c03c)** — Interactive TypeScript course; good if you're moving from JavaScript toward typed, structured code. *From: Web Authoring (DCFE)*
 - **[Learn TypeScript — Codecademy](https://www.codecademy.com/learn/learn-typescript)** — Codecademy's TypeScript course; alternative to Scrimba. *From: Web Authoring (DCFE)*
 
-## AI and machine learning
+## AI and Machine Learning
 
 ### Video Series
 
@@ -121,7 +121,7 @@ listed: false
 - **[Google Blog — AI Literacy Tools 2025](https://blog.google/outreach-initiatives/education/google-ai-literacy-tools-2025/)** — Google's roundup of AI literacy tools for educators. *From: Non-Technical AI Workshops for Teachers*
 - **[Learning From Examples — What Academics Get Wrong](https://www.learningfromexamples.com/p/what-academics-get-wrong)** — Article on common misconceptions in academic approaches to learning; referenced in the AI workshops. *From: Non-Technical AI Workshops for Teachers*
 
-## Communications and arts
+## Communications and Arts
 
 ### Artist Talks & Video Examples
 

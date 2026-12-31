@@ -25,7 +25,7 @@ order: 52
   - Soapbox about integrating Maths and Programming
 - 70-90 mins: Notebooks and Tutorials (as much as we get to)
 
-#### Lunch (30-60 mins depending on how we are feeling)
+#### Lunch (30-60 Mins Depending on How We Are Feeling)
 
 - Machine Learning Toward AI Session 2
 - 0-45 mins: Notebooks and Tutorials (as much as we get to)
@@ -34,7 +34,7 @@ order: 52
   - Distance and Loss: from Lists to Mean Squared Error
 - 90-as long as you want to go: Working on “Learning a Line”, Prep for Tomorrow!
 
-## Terry and my Skills Demos from this year:
+## Terry and My Skills Demos from This Year:
 
 Skills Demo 1:
 

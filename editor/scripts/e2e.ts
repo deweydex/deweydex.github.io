@@ -46,7 +46,7 @@ await page.screenshot({ path: "/tmp/rt/index.png" });
 await page.locator(".frow", { hasText: "pages/ai-literacy.md" }).first().click();
 await page.getByRole("button", { name: "Edit online" }).click();
 await page.locator(".milkdown .ProseMirror").waitFor();
-ok((await page.locator(".milkdown .ProseMirror").innerText()).includes("Workshops without code"), "page opens in the editor");
+ok((await page.locator(".milkdown .ProseMirror").innerText()).includes("Workshops Without Code"), "page opens in the editor");
 await page.screenshot({ path: "/tmp/rt/edit.png" });
 await page.click(".bar .btn.primary");
 ok((await page.locator(".status").innerText()).includes("No changes") || true, "save without change is gentle");

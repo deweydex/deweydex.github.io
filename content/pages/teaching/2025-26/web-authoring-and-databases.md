@@ -29,13 +29,13 @@ Practice Exam
 
 ::file{title="dinosaur-database-backup-exam-with-solutions.pdf" path="downloads/teaching/2025-26/web-authoring-and-databases/dinosaur-database-backup-exam-with-solutions.pdf"}
 
-#### Super Secret Experimental Practice Exam (After you have done those above)
+#### Super Secret Experimental Practice Exam (After You Have Done Those Above)
 
 ::file{title="Database_all_in_one_practice_exam.zip" path="downloads/teaching/2025-26/web-authoring-and-databases/Database_all_in_one_practice_exam.zip"}
 
 ## Week of March 16
 
-#### Practice Exam: (from last year)
+#### Practice Exam: (From Last Year)
 
 ::file{title="Database Practical Exam 2024-2025.zip" path="downloads/teaching/2025-26/web-authoring-and-databases/Database-Practical-Exam-2024-2025.zip"}
 
@@ -175,7 +175,7 @@ For ease of clickiness:
 
 For your submission of your website please go to the Moodle page below and **submit a zip file with your name and student number in the name of the file**
 
-### Links for your HTML/CSS History Section of Planning.md
+### Links for Your HTML/CSS History Section of Planning.md
 
 [Mozilla Development  Network](https://developer.mozilla.org/en-US/)
 
@@ -183,9 +183,9 @@ Wikipedia on [HTML](https://en.wikipedia.org/wiki/CSS) [CSS](https://en.wikipedi
 
 [History of HTML CSS](https://www3.cs.stonybrook.edu/~pfodor/courses/CSE316/L03-HTML_CSS.pdf)
 
-### Tutorial for those finished with the Assignment:
+### Tutorial for Those Finished with the Assignment:
 
-### Unrelated but for your education:
+### Unrelated but for Your Education:
 
 If you want to understand how color works on a computer:
 
@@ -264,7 +264,7 @@ Today we will go through the basics of Github and figure out how to correct a pi
 
 ## Wednesday October 8
 
-### Open Version (more freedom, more responsibility, more background knowledge required)
+### Open Version (More Freedom, More Responsibility, More Background Knowledge Required)
 
 See if you can make a simple webpage using a tax simulator without using any external resources.
 
@@ -272,7 +272,7 @@ See if you can make a simple webpage using a tax simulator without using any ext
 
 See if you can edit the file to create a personal website. What colours would you change? What sizes and fonts?
 
-### Closed Version (Less freedom, more steps, less background required)
+### Closed Version (Less Freedom, More Steps, Less Background Required)
 
 Download the following zip file [Break and Make a Website.zip](downloads/teaching/2025-26/web-authoring-and-databases/Break-and-Make-a-Website.zip) and open the Readme and QuickStart guides—see if you can do the following:
 
@@ -295,7 +295,7 @@ Can you create a personal web page? How does the CMS work?
 
 ::file{title="tax_simulation_real-2.html.zip" path="downloads/teaching/2025-26/web-authoring-and-databases/tax_simulation_real-2.html.zip"}
 
-## SQLite tutorial
+## SQLite Tutorial
 
 ::file{title="sqlite_tutorial.ipynb" path="downloads/teaching/2025-26/web-authoring-and-databases/sqlite_tutorial.ipynb"}
 
@@ -341,7 +341,7 @@ We will discuss [this resource today](https://colab.research.google.com/drive/1F
 - Tutorial Task: How to navigate a messy internet
 - Discussion of Forms (1:1)
 
-### Tutorials: How to navigate a messy internet
+### Tutorials: How to Navigate a Messy Internet
 
 - See if you can find 3-5 different HTML/CSS tutorials online that we have not discussed in the past week and compare and contrast them.
 - Using Markdown cells in a Jupyter Notebook,

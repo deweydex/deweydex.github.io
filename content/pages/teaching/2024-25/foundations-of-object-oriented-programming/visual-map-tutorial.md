@@ -180,15 +180,15 @@ python map_app.py
 
 ### Common Questions
 
-#### What makes this code “object-oriented”?
+#### What Makes This Code “Object-Oriented”?
 
 The code is organized around objects (GameMap, Marker, MapApp) rather than just functions. Each object encapsulates related data and behavior together.
 
-#### Why use multiple classes instead of one big class?
+#### Why Use Multiple Classes Instead of One Big Class?
 
 By separating functionality into distinct classes, we create more maintainable and reusable code. Each class has a clear responsibility, making the code easier to understand and extend.
 
-#### How does this improve code reuse?
+#### How Does This Improve Code Reuse?
 
 You could easily reuse the GameMap or Marker classes in other projects. For example, the Marker could be used in any application that needs a movable element.
 

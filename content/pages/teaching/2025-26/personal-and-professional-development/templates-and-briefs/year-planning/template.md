@@ -137,7 +137,7 @@ Copy of Table 35
 
 ### Part 6: Contingency Plans
 
-#### What If Things Do Not Go As Planned?
+#### What if Things Do Not Go as Planned?
 
 **Scenario 1: I fall behind in \[Module Name]**
 

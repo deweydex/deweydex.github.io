@@ -1,11 +1,11 @@
 ---
 slug: teaching/2025-26/ai-workshops/non-technical/llms-in-context
-title: 1 Understanding LLMs In Context
+title: 1 Understanding LLMs in Context
 summary: A 30-Minute Exploration for Educators
 up: teaching/2025-26/ai-workshops/non-technical
 order: 57
 ---
-### Section 1: What Is a Large Language Model? (10 minutes)
+### Section 1: What Is a Large Language Model? (10 Minutes)
 
 A Large Language Model (LLM) is a type of artificial intelligence trained on vast amounts of text to predict what words come next in a sequence. Think of it less as a *knowing entity* and more as a sophisticated *pattern completion system*. When you provide a prompt, the model generates text by continuously predicting the most statistically likely next token (word or word-piece) based on patterns learned during training.
 
@@ -32,7 +32,7 @@ Understanding how LLMs work should make us appropriately skeptical of their outp
 
 ---
 
-### Section 2: LLMs vs. Search Engines (10 minutes)
+### Section 2: LLMs vs. Search Engines (10 Minutes)
 
 Understanding the difference between LLMs and search engines is crucial for developing appropriate critical evaluation strategies. The distinction shapes what kinds of errors we should expect and what verification methods make sense.
 
@@ -59,7 +59,7 @@ With search engines, critical evaluation focuses on source credibility: Who publ
 
 ---
 
-### Section 3: Retrieval-Augmented Generation (RAG) (10 minutes)
+### Section 3: Retrieval-Augmented Generation (RAG) (10 Minutes)
 
 To address some limitations of pure LLMs, many commercial systems now use Retrieval-Augmented Generation (RAG). This architecture combines the generative capabilities of LLMs with actual information retrieval. Understanding RAG helps us calibrate our suspicion—it solves some problems but creates new ones.
 

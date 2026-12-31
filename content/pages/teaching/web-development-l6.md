@@ -56,7 +56,7 @@ Have a look at moodle for more!
 
 Over the next few months we look at how the web got to where it is, told three ways. The first history watches from the browser: HTML, CSS and scripts. The second history describes what is behind the page: the servers that answer and the databases that remember. The third history describes what is underneath the page: the networks and protocols that carry everything. Each history comes as slides, as notes you can read on their own, and as a page that rebuilds itself in the look of each era as you scroll. Everything is gathered on one page: [Three histories of the web](https://deweydex.github.io/E2E/history/), which also has [every date from all three on one timeline](https://deweydex.github.io/E2E/history/timeline.html).
 
-### **Please have a look at the front end web stuff for next week!**
+### **Please Have a Look at the Front End Web Stuff for Next Week!**
 
 **How the web learned to respond** (the browser’s story)
 
@@ -82,7 +82,7 @@ I am away today, and another teacher is with you. Today is a working session on 
 
 Today has two parts. First we read two draft briefs together and talk about them. Then you work through some HTML and CSS at the level that suits you.
 
-### Two draft briefs for us to discuss
+### Two Draft Briefs for Us to Discuss
 
 These briefs are drafts, and your input can change them before they are final. Read them before we talk, and note anything that seems unclear, too much, or unfair.
 
@@ -96,7 +96,7 @@ A few questions for our discussion:
 - Is there another way you would like to show any part of it?
 - When should each brief be due?
 
-### HTML and CSS from the start
+### HTML and CSS from the Start
 
 Start with the first group and keep going as far as you can. You do not need to finish all three groups today. If you already know HTML and CSS, start with the third group.
 
@@ -173,7 +173,7 @@ Who am I?!?!
 
 I’m Josh! This will be our webpage for a while so feel free to bookmark it! (No Moodle for Now!)
 
-### What we Will Work on Today
+### What We Will Work on Today
 
 (For those who were in L5 see how much you remember!
 
@@ -193,7 +193,7 @@ I’m Josh! This will be our webpage for a while so feel free to bookmark it! (N
 - Try this out online: [https://edtr.md/app](https://edtr.md/app)
 - How did I find those tutorials? How do we know when a tutorial is good or bad or will not work for us?
 
-### HTML/CSS Tutorials and games
+### HTML/CSS Tutorials and Games
 
 - [Flexbox Froggy](https://flexboxfroggy.com)
 - [Grid Garden](https://cssgridgarden.com)

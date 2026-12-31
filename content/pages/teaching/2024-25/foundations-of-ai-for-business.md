@@ -15,7 +15,7 @@ This is where our class summaries, reflection questions and other assignments wi
 
 ## 1 Introduction
 
-### Introductions: Who am I and Who are You?
+### Introductions: Who Am I and Who Are You?
 
 On a sheet of paper please write the following in bullet point form:
 
@@ -122,7 +122,7 @@ Die Geschwindigkeit der KI in der Bildung
 Wir werden diese Wandlung erforschen,  
 Während wir diesen Kurs gemeinsam bestreiten.
 
-### Some Questions for us to Consider
+### Some Questions for Us to Consider
 
 1. How do we determine a tool is fit to purpose?
 2. What data questions might we ask of Machine Learning Applications?
@@ -133,7 +133,7 @@ Während wir diesen Kurs gemeinsam bestreiten.
 7. How can an AI/ML application save me time or effort? Where should we be skeptical of time-saving promises?
 8. How can we gain the computer literacy needed to be able to use these tools?
 
-### Questions for me?
+### Questions for Me?
 
 ## 2 Exploring Basic Tools
 
@@ -164,11 +164,11 @@ The text discusses how AI and ML are used in everyday apps, urging users to expl
 
 Copy of Summary of Key Points
 
-#### Tool 5: Simpler Language (with some emotional difficulties)
+#### Tool 5: Simpler Language (With Some Emotional Difficulties)
 
 Before we talk about how Artificial Intelligence (AI) and Machine Learning (ML) work, let's check out some tools together. Many apps we use every day actually use AI and ML without us knowing. When we look at an app, we can think about three things: when to use it, what problems can come up, and how to use it safely. As we explore these apps, we can ask: what does the app do and how? What information does it gather, and how is it used? The tools below use AI/ML in different ways to help you with tasks. You might already have accounts on some of these sites, and while making an account for this course is optional, it could be helpful for your job.
 
-#### Tool 6: Elaborate (Whoa boy):
+#### Tool 6: Elaborate (Whoa Boy):
 
 ## 3: Elaboration on AI and ML Tools
 
@@ -189,7 +189,7 @@ The following tools or applications utilize AI/ML in diverse ways to assist user
 - Investigation of AI/ML Tools
 - Critical Reflection: key questions and goals
 
-### Tools we will explore:
+### Tools We Will Explore:
 
 - Google Docs
 - Google Sheets
@@ -265,7 +265,7 @@ We will use a form to start creating our learning plan, and every few weeks we w
     - Autocomplete Demo
 - February: Explorations and Presentations
 
-## 6: Accounts (Continued) LinkedIn etc.
+## 6: Accounts (Continued) LinkedIn Etc.
 
 Today lets see if we can get a couple (very different feeling) things sorted:
 
@@ -273,14 +273,14 @@ Today lets see if we can get a couple (very different feeling) things sorted:
 2. Ensure that your LinkedIn profile is both up to date and reflects your goals using some of the tools we have discussed previously, are there any text-generators that you found particularly useful?
 3. While working on this, take a couple minutes to complete the following: For this week, create a plan for what type of online presence you would like to create and maintain, our independent learning plan sheet might be a good place to start. Next week we will see where AI-Tools can help you achieve those goals, and where we might need help from our fellow humans or where we need to put our nose to the grindstone, roll up our sleeves and any other metaphor for “sit down on our tuchus and do it” that comes to mind.
 
-## 7: Using AI Tools for our ILPs
+## 7: Using AI Tools for Our ILPs
 
 1. Let’s work on our independent learning plans, go through some of our goals and decide on what tools we would like to use to achieve that goal
 2. Let’s discuss what was challenging, rewarding, difficult or straightforward about this process so far: what has been different from other courses, what has been similar
 3. What questions or concerns might you have about the Independent Learning Plans?
 4. Let’s take time to go through these issues together and work on our ILP’s further.
 
-## 8-9: Using AI Tools for our LinkedIn Profiles
+## 8-9: Using AI Tools for Our LinkedIn Profiles
 
 Plan for Today:
 
@@ -333,7 +333,7 @@ Welcome back from break! For today we will be exploring LinkedIn Learning and co
 3. Toward the end of our session, let’s reflect on what we have done so far and what you would like to accomplish over the next few weeks individually. If you are up for it, have a look at the [Independent Learning Plan Template](teaching/independent-learning-plan/).
 4. Have a look at this video over the next week! Feel free to pause and ponder, rewatch parts that don’t make sense or note your questions for class! <https://www.youtube.com/watch?v=LPZh9BOjkQs>
 
-## 13: Using LinkedIn and AI for our Independent Learning Plans
+## 13: Using LinkedIn and AI for Our Independent Learning Plans
 
 Today’s Plan: please sign into LinkedIn Learning with your College Email and click on [this link](https://www.linkedin.com/learning-login/share?account=237718738&forceAccount=true&redirect=https%3A%2F%2Fwww%2Elinkedin%2Ecom%2Flearning%2Fpaths%2Fdublin-and-dun-laoghaire-etb-ddletb-foundations-of-ai-for-business%3FshareId=8dd6258c-dfdb-4395-a534-54c07171883b) to be able to join the learning plan discussed previously.
 

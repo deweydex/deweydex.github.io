@@ -1,6 +1,6 @@
 ---
 slug: teaching/norms-and-expectations
-title: Norms and expectations
+title: Norms and Expectations
 summary: How we make a small learning community together. Written for students, and open to colleagues.
 up: teaching
 listed: false

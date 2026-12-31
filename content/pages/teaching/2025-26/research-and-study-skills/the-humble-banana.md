@@ -9,11 +9,11 @@ order: 26
 
 ::file{title="Banana_Assignment_Brief_Research_and_Study_Skills_25-26_35-Percent.docx" path="downloads/teaching/2025-26/research-and-study-skills/the-humble-banana/Banana_Assignment_Brief_Research_and_Study_Skills_25-26_35-Percent.docx"}
 
-## Drafting Guide (Optional, but highly recommended!)
+## Drafting Guide (Optional, but Highly Recommended!)
 
 ::file{title="Drafting_Guide_final.docx" path="downloads/teaching/2025-26/research-and-study-skills/the-humble-banana/Drafting_Guide_final.docx"}
 
-## Source Verification Guide (Optional, but highly recommended)
+## Source Verification Guide (Optional, but Highly Recommended)
 
 ::file{title="Source_Evaluation_Guide.docx" path="downloads/teaching/2025-26/research-and-study-skills/the-humble-banana/Source_Evaluation_Guide.docx"}
 

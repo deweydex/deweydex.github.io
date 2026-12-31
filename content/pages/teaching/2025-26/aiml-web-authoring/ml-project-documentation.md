@@ -137,7 +137,7 @@ Each page documents one programming project and should include:
 - Testing and results
 - Reflection on learning
 
-#### Portfolio Overview Page (overview\.html)
+#### Portfolio Overview Page (Overview\.html)
 
 This page provides a comprehensive table of contents and project summary:
 

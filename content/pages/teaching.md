@@ -13,11 +13,11 @@ To reach me about a class, write to my college address, [joshuaaaron@dcfe.ie](ma
 
 Below the classes are the AI literacy workshops I run for teachers, a few guides that are useful in any class, and the materials from earlier years.
 
-### AI workshops for teachers
+### AI Workshops for Teachers
 
 The workshops for teachers, with code and without, are on the [AI literacy](ai-literacy/) page.
 
-### For any class
+### For Any Class
 
 - [Independent learning plan](teaching/independent-learning-plan/): how to set yourself a goal and plan the steps to reach it.
 - [Guides for learners](project-guides-and-reflections/): how to learn programming, mathematics and computer science.
@@ -26,7 +26,7 @@ The workshops for teachers, with code and without, are on the [AI literacy](ai-l
 - [Resources and recommendations](teaching/resources/): sites, books and channels I have found useful as a learner and a teacher.
 - [Projects for learners](projects/#projects-for-learners): longer series to work through on your own.
 
-### Earlier years
+### Earlier Years
 
 - [2025–26](teaching/2025-26/)
 - [2024–25](teaching/2024-25/)

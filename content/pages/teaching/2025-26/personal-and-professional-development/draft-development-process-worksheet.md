@@ -6,13 +6,13 @@ order: 43
 ---
 ## Development Process Worksheet
 
-### For your GitHub Pages Site
+### For Your GitHub Pages Site
 
 **Instructions:** Answer these questions to create your “Development Process” page. Your combined responses should be approximately **400 words total**. You’ll then add this as a page to your GitHub Pages site.
 
 ---
 
-### Section A: Planning & Approach (\~150 words)
+### Section A: Planning & Approach (\~150 Words)
 
 **1. What were your initial goals for this site?**
 
@@ -30,7 +30,7 @@ I chose not to include… because…
 
 ---
 
-### Section B: Feedback & Iteration (\~100 words)
+### Section B: Feedback & Iteration (\~100 Words)
 
 **4. What feedback did you receive (from instructor, peers, or yourself)?**
 
@@ -42,7 +42,7 @@ Based on this feedback, I changed…
 
 ---
 
-### Section C: Reflection & Growth (\~150 words)
+### Section C: Reflection & Growth (\~150 Words)
 
 **6. How does this site support your career goals?**
 

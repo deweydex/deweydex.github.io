@@ -32,9 +32,9 @@ Before answering the questions below, explore these resources:
 
 ---
 
-### Analysis Questions (800-1000 words total)
+### Analysis Questions (800-1000 Words Total)
 
-#### 1. Understanding the Organization (150-200 words)
+#### 1. Understanding the Organization (150-200 Words)
 
 - What does Wikimedia do? How is it different from Wikipedia?
 - How is Wikimedia organized? (Staff, volunteers, chapters, affiliates)
@@ -44,7 +44,7 @@ Before answering the questions below, explore these resources:
 
 ---
 
-#### 2. Organizational Challenge (200-250 words)
+#### 2. Organizational Challenge (200-250 Words)
 
 - What challenges does Wikimedia face in global representation and diversity?
 - How has Wikimedia tried to address these challenges?
@@ -55,7 +55,7 @@ Before answering the questions below, explore these resources:
 
 ---
 
-#### 3. Decision-Making and Resources (200-250 words)
+#### 3. Decision-Making and Resources (200-250 Words)
 
 - How does Wikimedia decide how to spend its donations?
 - What priorities compete for resources (technology, community support, legal, advocacy)?
@@ -65,7 +65,7 @@ Before answering the questions below, explore these resources:
 
 ---
 
-#### 4. Management and Structure (150-200 words)
+#### 4. Management and Structure (150-200 Words)
 
 - How does Wikimedia manage relationships between paid staff and volunteer contributors?
 - What challenges arise in coordinating work across different time zones and cultures?
@@ -75,7 +75,7 @@ Before answering the questions below, explore these resources:
 
 ---
 
-#### 5. Personal Reflection (100-150 words)
+#### 5. Personal Reflection (100-150 Words)
 
 - What surprised you about how Wikimedia operates?
 - What appeals to you or concerns you about mission-driven volunteer work?

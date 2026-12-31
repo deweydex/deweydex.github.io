@@ -37,7 +37,7 @@ await page.locator(".inplace-editor .ProseMirror").waitFor();
 ok(page.url().includes("/ai-literacy/"), "stays on the page's own address");
 ok(await page.locator("header.top").isVisible(), "the site's own header is still there");
 ok((await page.locator("#top > p.lede").count()) === 1 && !(await page.locator("#top > p.lede").isVisible()), "the rendered text is replaced by the editor");
-ok((await page.locator(".inplace-editor .ProseMirror").innerText()).includes("Workshops without code"), "the editor holds the page's source");
+ok((await page.locator(".inplace-editor .ProseMirror").innerText()).includes("Workshops Without Code"), "the editor holds the page's source");
 const ff = await page.locator(".inplace-editor .ProseMirror p").first().evaluate((e) => getComputedStyle(e).fontFamily);
 ok(/Georgia/.test(ff), "text uses the site's own font: " + ff);
 await page.screenshot({ path: "/tmp/rt/inplace.png" });

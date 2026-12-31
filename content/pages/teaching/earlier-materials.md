@@ -1,6 +1,6 @@
 ---
 slug: teaching/earlier-materials
-title: Earlier teaching materials
+title: Earlier Teaching Materials
 summary: Lessons, workshops and an exam from my earlier teaching, with the story behind each.
 up: teaching
 listed: false
@@ -9,11 +9,11 @@ listed: false
 
 My teaching and content (and management) styles are informed by progressive education movements in both a European and American context, though are also influenced heavily by some truly amazing pedagogs: I owe a great debt to the praxis-oriented methods of Paulo Freire, ideas around learner independence and self determination as described by Maria Montessori and John Dewey, along with more modern educational giants such as the creators of Big Picture School (Dennis Littky and Elliot Washor), the late but great Dr. Ken Robinson, and a few others who I will include in the resources and recommendations section. Below are a few examples of my work from my time teaching, unfortunately, the vast majority of the work I produced for organisations such as Nelson and Paper remains their property and I am not able to share them here. Here are a few exercises, learning material and workshops I have produced along with some context surrounding their creation or delivery. Since some of them are several years old now, they are not exactly a depiction of my current pedagogical preferences, but they offer a way to see how I used to teach, which certainly informs my current practice.
 
-## **[Measuring the World: an Introduction to Modeling and Scientific Notation (8-10th Grade)](https://drive.google.com/drive/folders/1dibQOpgwlpSpJU7l-uR6bGy7D0wUMHWe?usp=sharing)**
+## **[Measuring the World: An Introduction to Modeling and Scientific Notation (8-10th Grade)](https://drive.google.com/drive/folders/1dibQOpgwlpSpJU7l-uR6bGy7D0wUMHWe?usp=sharing)**
 
 This series was delivered to a fantastic 8th-grade bilingual Math class under the mentorship of David Brown. It served as part of teacher-practicum evaluation while at Nelson Mandela School during the Computer Science and Mathematics Education Masters Program at the Freie Universitaet zu Berlin. These kids had a blast, and while my evaluator initially thought there was no way to have 8th graders learn the material this way, by the end the students showed that often the biggest barriers are those placed in front of learners by teachers, without them the sky is the limit… or perhaps the stars?
 
-## **[Fun With Functions (11th-12th Grade)](https://drive.google.com/drive/folders/16Bz6coMwbUoDRcGf0YDKx-LD3TGtUxeT?usp=sharing)**
+## **[Fun with Functions (11th-12th Grade)](https://drive.google.com/drive/folders/16Bz6coMwbUoDRcGf0YDKx-LD3TGtUxeT?usp=sharing)**
 
 This multipart-series served as an Introduction through the lens of Information and Coding Theory administered to an 11th-grade and 12th-grade class as an experiment in norm-setting and reflection and how those might inform my teaching practice. Dr. Sainza Fernandez was an amazing mentor supporting my focus on what are often considered ancillary, less content-focused goals. I had previously not produced material relating to the practice of writing reflections and giving guidance to learners about how to actively play with the types of problems posed (more open-ended, exploratory questions). The results were mixed, it turns out a few months of me talking at them and getting discussions going did not undo the years of conditioning of the German school system toward closed problems and "right/wrong" binaries. There were just too many changes all at once, though some students did really latch on to these differences in approach. While the results were positive and learners produced some truly inspired coding schemes and seemed to digest the concepts well, these days I would treat the material quite differently: fewer words, more hands on experience and student-led and defined problems.
 

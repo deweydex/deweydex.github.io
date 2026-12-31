@@ -16,11 +16,11 @@ Now that you have raw material from your brainstorming, this outline will help y
 
 > **Audience:** Tutors, peers, other artists. These readers understand studio practice and want to know about your process and ideas for this particular body of work.
 
-#### What tone do you want to strike?
+#### What Tone Do You Want to Strike?
 
 Reflective · Curious · Honest · Warm · Playful · Serious · Exploratory · Direct · \_\_\_\_\_\_\_\_\_\_\_\_\_
 
-#### What will you include?
+#### What Will You Include?
 
 From your brainstorming, select what feels most important for this statement:
 
@@ -40,7 +40,7 @@ From your brainstorming, select what feels most important for this statement:
 
 ---
 
-#### How might you begin?
+#### How Might You Begin?
 
 **A rough opening line or idea (this can change):**
 
@@ -52,11 +52,11 @@ From your brainstorming, select what feels most important for this statement:
 
 > **Audience:** The public, potential clients, grant providers, collaborators. These readers may not know art terminology. They want to understand who you are and how to work with you.
 
-#### What tone do you want to strike?
+#### What Tone Do You Want to Strike?
 
 Approachable · Professional · Friendly · Confident · Inviting · Conversational · Clear · \_\_\_\_\_\_\_\_\_\_\_\_\_
 
-#### What will you include?
+#### What Will You Include?
 
 **Your journey or background (brief—where you started, where you are now):**
 
@@ -74,7 +74,7 @@ Approachable · Professional · Friendly · Confident · Inviting · Conversatio
 
 ---
 
-#### How will you invite connection?
+#### How Will You Invite Connection?
 
 **What do you want readers to do next? How will you close?**
 

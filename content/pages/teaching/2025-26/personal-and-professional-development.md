@@ -179,7 +179,7 @@ Very slow Markdown Tutorial:
 3. Goal(s) (these can—and likely will—change!): We will talk about these in the coming weeks
 4. Programming and human languages you’ve learned
 
-### Things to try today:
+### Things to Try Today:
 
 Make a link to a file, to a different repo?
 
@@ -211,7 +211,7 @@ Here we looked at Prompt Guides and how easy or difficult it was to find them an
 
 Here we discussed LLMs vs Search engines
 
-## After Reading Week We will discuss...
+## After Reading Week We Will Discuss...
 
 - ~~Job Applications for Technical Roles (and some tools to help with those)~~
 - ~~Interviews and Hiring Loops (prep, managing less than wonderful interviewers, making good impressions)~~
@@ -267,7 +267,7 @@ We will be looking at the following jupyter notebook today:
 
 You can also find it on colab here
 
-### Planning for the next few weeks:
+### Planning for the Next Few Weeks:
 
 - What do you want to get out of this course?
 - Some ideas from me...
@@ -307,7 +307,7 @@ My name is Josh—together we will embark on an adventure in learning a bit more
 
 If you have had a Personal and Professional development class in the past, you might find that my interpretation is a bit different than your prior experiences.
 
-### What we will (broadly) cover:
+### What We Will (Broadly) Cover:
 
 - Processes for understanding your goals are and how to understand how you can best achieve them
 - How systems and structures work and change (and how you relate to that change)
@@ -315,13 +315,13 @@ If you have had a Personal and Professional development class in the past, you m
 - How to gauge whether you have learned something sufficiently to move forward
 - Investigate and use a variety of tools to help you in this and other classes
 
-### How you will be assessed this year:
+### How You Will Be Assessed This Year:
 
 50% Skills Demonstrations: in class
 
 50% Portfolio/Collection of Work: in and outside of class with 1:1 feedback
 
-### Next, let’s do something a bit quiet and relaxed on this Tuesday:
+### Next, Let’s Do Something a Bit Quiet and Relaxed on This Tuesday:
 
 Please fill out the following form. Note, the more you type, the better I can understand your situation and tailor assignments and feedback to your specific background, circumstances and goals.
 

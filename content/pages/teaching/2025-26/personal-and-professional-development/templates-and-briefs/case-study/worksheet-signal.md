@@ -32,9 +32,9 @@ Before answering the questions below, explore these resources:
 
 ---
 
-### Analysis Questions (800-1000 words total)
+### Analysis Questions (800-1000 Words Total)
 
-#### 1. Understanding the Organization (150-200 words)
+#### 1. Understanding the Organization (150-200 Words)
 
 - What does Signal do? How is it different from WhatsApp or other messaging apps?
 - How is Signal organized and funded?
@@ -44,7 +44,7 @@ Before answering the questions below, explore these resources:
 
 ---
 
-#### 2. Organizational Challenge (200-250 words)
+#### 2. Organizational Challenge (200-250 Words)
 
 - What is Signal’s main sustainability challenge?
 - How does Signal balance privacy principles with the need to grow and sustain itself?
@@ -55,7 +55,7 @@ Before answering the questions below, explore these resources:
 
 ---
 
-#### 3. Decision-Making and Resources (200-250 words)
+#### 3. Decision-Making and Resources (200-250 Words)
 
 - How does Signal decide what features to build without user data or analytics?
 - What tradeoffs does Signal make between user experience and privacy?
@@ -65,7 +65,7 @@ Before answering the questions below, explore these resources:
 
 ---
 
-#### 4. Management and Structure (150-200 words)
+#### 4. Management and Structure (150-200 Words)
 
 - How does Signal’s commitment to privacy affect how they manage the organization?
 - What challenges arise in building technology without surveillance capitalism?
@@ -75,7 +75,7 @@ Before answering the questions below, explore these resources:
 
 ---
 
-#### 5. Personal Reflection (100-150 words)
+#### 5. Personal Reflection (100-150 Words)
 
 - What surprised you about how Signal operates?
 - Would you want to work for an organization like Signal? Why or why not?

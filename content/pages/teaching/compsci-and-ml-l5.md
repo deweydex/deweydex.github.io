@@ -191,7 +191,7 @@ Friday’s Class we will discuss the beginnings of statistics and how we move fr
 
 As part of this we will discuss grading for your assessments and how we DO NOT grade on a curve and why (and why maybe you will indeed see that in university).
 
-## Monday 23 November With Killian:
+## Monday 23 November with Killian:
 
 Some Exercises: [Experiments and Exercises — dewlab](https://deweydex.github.io/dewlab/experiments-and-exercises.html)
 
@@ -377,7 +377,7 @@ Adding and Subtracting Vectors, Adding and Subtracting Matrices
 
 Dimension — A Scary Word but Simple Idea
 
-### Going through the process of creating Maths:
+### Going Through the Process of Creating Maths:
 
 1. Try out some examples — start with simple ones, but then see if you can find some tricky edge cases to play around with…
 2. See if you can pick out patterns and group those examples together— can you write, in words, what the pattern is that you notice?
@@ -483,7 +483,7 @@ Diagnostic in Room 17! No need to prepare and no need for a calculator—pen or 
     - Tuples, Lists, Matrices (Numbers in Lines and Boxes)
     - Composition and Types of Functions and Representations (Recursion, Probability, Distributions)
 
-### Mathematical Challenges: (for fun)
+### Mathematical Challenges: (For Fun)
 
 - Project Euler
 - Euclidea
@@ -494,12 +494,12 @@ Diagnostic in Room 17! No need to prepare and no need for a calculator—pen or 
 - Wolfram Alpha
 - Desmos
 
-### Where we are headed:
+### Where We Are Headed:
 
 - A full implementation of a neural net in python [https://machinelearningmastery.com/implement-backpropagation-algorithm-scratch-python/#](https://machinelearningmastery.com/implement-backpropagation-algorithm-scratch-python/#)
 - [https://www.kaggle.com/learn/intro-to-machine-learning](https://www.kaggle.com/learn/intro-to-machine-learning)
 
-### Bonus Practice (at home or if you feel you are comfortable with the material):
+### Bonus Practice (At Home or if You Feel You Are Comfortable with the Material):
 
 Using Pseudocode in a Jupyter Notebook let’s aim toward describing a method for computing addition (or, in order of difficulty, subtraction, multiplication, division) as you learned in grade school. We assume that each number is broken into a number of digits.
 

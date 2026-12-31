@@ -30,7 +30,7 @@ A functional website at `yourusername.github.io` that includes:
 - Professional, clean design
 - Working code in your GitHub repository
 
-#### 2. Development Process Reflection (400-500 words)
+#### 2. Development Process Reflection (400-500 Words)
 
 A written reflection addressing:
 

@@ -55,7 +55,7 @@ Week 4: Probability Games and Visualizations
 
 ## January: Trigonometric Functions and Complex Numbers
 
-### Some General Resources (at various levels)
+### Some General Resources (At Various Levels)
 
 - <https://atmamani.github.io/projects/math/math-practical-odyssey-1/>
 - <https://www.freecodecamp.org/news/unit-circle-chart-and-trig-calculator/>
@@ -93,7 +93,7 @@ Week 4: Assignment Review and Trigonometry Review
 
 <https://www.freecodecamp.org/news/learn-college-calculus-in-free-course/>
 
-### Math through python:
+### Math Through Python:
 
 <https://www.freecodecamp.org/learn/college-algebra-with-python/#build-three-math-games-project><https://www.freecodecamp.org/news/freecodecamp-foundational-math-curriculum/>
 
