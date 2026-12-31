@@ -20,7 +20,7 @@ The workshops for teachers, with code and without, are on the [AI literacy](ai-l
 - [Norms and expectations](old/Teaching/norms-and-expectations/): how we make a small learning community together.
 - [Frequently asked questions](old/Teaching/faqs-frequently-asked-questions/)
 - [Resources and recommendations](old/Teaching/resources/): sites, books and channels I have found useful as a learner and a teacher.
-- [Projects for learners](projects/): longer series to work through on your own.
+- [Projects for learners](projects/#projects-for-learners): longer series to work through on your own.
 
 ### Earlier years
 

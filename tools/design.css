@@ -179,3 +179,12 @@ footer .mark{display:block;width:3.4rem;flex:none}
 }
 @media(prefers-reduced-motion:reduce){details.fold>summary::before,details.fold>summary::after,.kids li,a.card{transition:none}}
 @media print{.hero-octo,.wave-octo,.find-octo{display:none}}
+/* the front page's sections, listed at its top */
+.on-page ul{display:flex;flex-wrap:wrap;gap:.5rem;list-style:none;margin:.4rem 0 1rem;padding:0}
+.on-page li{margin:0}.on-page li::before{display:none}
+.on-page a{display:inline-flex;align-items:center;min-height:2.75rem;padding:0 1rem;border-radius:999px;background:var(--hue-bg);border:1.5px solid var(--hue);color:var(--ink);font:600 .9rem var(--font-ui);text-decoration:none}
+/* back to the top: a circle, bottom right; the Contents button moves left of it */
+.to-top{position:fixed;z-index:55;right:1rem;bottom:1rem;width:3rem;height:3rem;border-radius:50%;display:grid;place-items:center;background:var(--card);color:var(--ink);border:1.5px solid var(--rim);font:600 1.25rem/1 var(--font-ui);text-decoration:none;box-shadow:0 6px 18px -8px rgb(0 0 0/.45)}
+.to-top[hidden]{display:none}
+.toc-pill{right:4.75rem}
+@media print{.to-top{display:none}}

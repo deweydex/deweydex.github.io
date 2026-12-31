@@ -514,6 +514,11 @@ document.addEventListener('click',function(e){var a=e.target.closest&&e.target.c
 var fi=document.querySelector('[data-find] input');if(fi)fi.addEventListener('input',function(){var q=fi.value.trim();[].forEach.call(document.querySelectorAll('.fold-all'),function(b){b.hidden=!!q});
 folds.forEach(function(f){if(!q){f.d.hidden=false;f.d.open=f.def}else{var hit=!!f.d.querySelector('mark.hit');f.d.hidden=!hit;f.d.open=hit}})})})();"""
 
+# A round button, bottom right, once the reader has scrolled about a screen down.
+TOP_JS = """(function(){var b=document.querySelector('.to-top');if(!b||/[?&]edit(=|&|$)/.test(location.search))return;
+function show(){b.hidden=scrollY<innerHeight*.8}addEventListener('scroll',show,{passive:true});show();
+b.addEventListener('click',function(e){e.preventDefault();scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});history.replaceState(null,'',location.pathname+location.search)})})();"""
+
 def prefixed(html_text, prefix):
     if not prefix: return html_text
     # &# starts an email address that Python-Markdown wrote as character codes: never a path.
@@ -542,11 +547,18 @@ def shell(title, summary, inner, prefix, src="", page="page", hue="tangerine", h
             "var l=document.createElement('link');l.rel='stylesheet';l.href=u+'inplace.css';document.head.appendChild(l);"
             "var s=document.createElement('script');s.type='module';s.src=u+'inplace.js';document.head.appendChild(s)})();</script>") if src else ""
     mark = f"<span class='mark'>{octo('head', False)}</span>"
+    # the tab icon, and what a link to the page shows when it is pasted somewhere else
+    name = title.split(" | ")[0]
+    desc = summary or f"{name}, on {SITE['name']}'s site"
+    head_extra = (f"<link rel='icon' type='image/svg+xml' href='{prefix}assets/octopus/head.svg'>"
+                  f"<meta property='og:type' content='website'><meta property='og:title' content='{esc(name)}'>"
+                  f"<meta property='og:description' content='{esc(desc)}'>"
+                  f"<meta property='og:image' content='{esc(SITE['url'])}assets/share.png'><meta name='twitter:card' content='summary_large_image'>")
     return f"""<!doctype html><html lang="en" data-page="{page}" data-hue="{hue}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-{LOOK_HEAD}{edit}{robots}<title>{esc(title)}</title><meta name="description" content="{esc(summary)}"><style>{CSS}{look_css(prefix)}{DESIGN}</style>{kcss}</head>
+{LOOK_HEAD}{edit}{robots}<title>{esc(title)}</title><meta name="description" content="{esc(desc)}">{head_extra}<style>{CSS}{look_css(prefix)}{DESIGN}</style>{kcss}</head>
 <body><header class="top"><div class="wrap"><a class="brand" href="{prefix or ''}#top">{mark}{esc(SITE['name'])}</a><nav>{nav}</nav><button type="button" class="look-btn" aria-expanded="false" aria-controls="look" hidden><span aria-hidden="true">Aa</span>Appearance</button></div></header>{look_panel()}
 <main class="wrap">{inner}</main>
-<footer><div class="wrap">{mark}<div>{SITE['footer']}</div></div></footer><script>{js}{LOOK_JS}{FOLD_JS}</script>{kjs}</body></html>"""
+<footer><div class="wrap">{mark}<div>{SITE['footer']}</div></div></footer><a class="to-top" href="#top" aria-label="Back to top" hidden>&uarr;</a><script>{js}{LOOK_JS}{FOLD_JS}{TOP_JS}</script>{kjs}</body></html>"""
 
 meta, body = parse(CONTENT / "index.md")
 CURRENT[0] = "content/index.md"
@@ -562,7 +574,10 @@ for title, text in zip(parts[1::2], parts[2::2]):
 for n in SITE["nav"]:
     if "href" in n: continue
     if n["id"] not in {slugify(t) for t in parts[1::2]}: fail(f"The navigation links to #{n['id']}, but index.md has no ## heading that becomes it.")
-home = f"<div data-src='content/index.md'><section id='top'><figure class='hero-octo octo-pic' data-hue='sky'>{octo('basis')}</figure><h1>{esc(meta['title'])}</h1><p class='lede'>{esc(meta.get('summary',''))}</p>{home_intro}</section>{''.join(secs)}</div>"
+# the front page's own sections, listed at its top
+on_page = "".join(f"<li data-hue='{NAV_HUE.get(slugify(t), 'tangerine')}'><a href='#{slugify(t)}'>{esc(t)}</a></li>" for t in parts[1::2])
+on_page = f"<nav class='on-page' aria-label='On this page'><ul>{on_page}</ul></nav>"
+home = f"<div data-src='content/index.md'><section id='top'><figure class='hero-octo octo-pic' data-hue='sky'>{octo('basis')}</figure><h1>{esc(meta['title'])}</h1><p class='lede'>{esc(meta.get('summary',''))}</p>{on_page}{home_intro}</section>{''.join(secs)}</div>"
 
 for child in PUBLIC.iterdir():
     if child.name in {"old", "edit"}: continue
@@ -722,7 +737,8 @@ for slug, (f, rel, m, b) in ALL.items():
         if up not in ALL: fail(f"{CURRENT[0]} points up to {up}, but no page has that address.")
         crumb = f"<a href='{prefix}{esc(up)}/'>&larr; {esc(ALL[up][2]['title'])}</a>"
     else:
-        crumb = f"<a href='{prefix}#{esc(m.get('parent','what-i-am-working-on'))}'>&larr; {esc(m.get('parent_title','Current Stuff'))}</a>"
+        crumb = (f"<a href='{prefix}#{esc(m['parent'])}'>&larr; {esc(m.get('parent_title','Home'))}</a>" if m.get("parent")
+                 else f"<a href='{prefix}projects/'>&larr; Projects</a>")
     kids = children_of(slug)
     kids_html = ("<ul class='kids'>" + "".join(f"<li data-hue='{km.get('colour') if km.get('colour') in HUES else ['sky', 'lilac', 'sage', 'straw', 'rose', 'tangerine'][i % 6]}'><a href='{prefix}{esc(s)}/'>{esc(km['title'])}</a>"
                  + (f"<span class='n'>{esc(km.get('summary',''))}</span>" if km.get("summary") else "") + "</li>" for i, (s, km) in enumerate(kids)) + "</ul>") if kids else ""

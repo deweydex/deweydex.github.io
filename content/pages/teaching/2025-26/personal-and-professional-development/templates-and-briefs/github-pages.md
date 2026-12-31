@@ -53,7 +53,7 @@ Copy of Table 44
 
 #### Website Requirements
 
-- [ ] Site is live at [yourusername.github.io](http://yourusername.github.io)
+- [ ] Site is live at `yourusername.github.io`
 - [ ] Homepage introduces you professionally
 - [ ] CV is downloadable as PDF
 - [ ] “What I Am Working On” section is present and complete
