@@ -91,12 +91,9 @@ main hr,[data-page=home] main>div>section+section::before{content:"";display:blo
 }
 /* an octopus beside a front-page heading. The figure takes no height, so it never pushes the text down;
    the drawing hangs upwards from it, and by Contact its keyboard rests on the first card. */
-.head-octo{position:relative;z-index:1;height:0;width:10.5rem;margin:0 .6rem 0 auto}
+.head-octo{position:relative;z-index:1;height:0;width:7.6rem;margin:0 .6rem 0 auto}
 .head-octo svg{position:absolute;left:0;bottom:0}
 .wave-octo svg{bottom:-1.3rem}
-.thinking-octo{width:7.6rem}
-/* smaller where it would otherwise reach the text: mid-width screens and the narrowest phones */
-@media(max-width:60rem){.head-octo.wave-octo{width:8.2rem}}
 @media(max-width:22rem){.head-octo.head-octo{width:6rem}}
 
 /* folds: a long page closes into its weeks or projects; the toggle is a round sucker that fills when open */
@@ -193,7 +190,6 @@ footer .mark{display:block;width:3.4rem;flex:none}
   .brand .mark{width:2.4rem}.brand{font-size:1.12rem;white-space:nowrap;gap:.45rem}
   .file .acts{grid-column:1/-1}
   .find{margin-top:5.4rem}.find-octo{width:6.6rem}
-  .head-octo{width:7.6rem}
 }
 @media(prefers-reduced-motion:reduce){details.fold>summary::before,details.fold>summary::after,.kids li,a.card{transition:none}}
 @media print{.hero-octo,.head-octo,.find-octo{display:none}}
