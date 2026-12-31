@@ -76,7 +76,10 @@ main hr,[data-page=home] main>div>section+section::before{content:"";display:blo
 @media(min-width:52rem){
   [data-page=home] main #top{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);column-gap:1.5rem;align-items:center}
   [data-page=home] main #top>*{grid-column:1}
-  [data-page=home] main #top h1{font-size:clamp(2.6rem,1rem + 4vw,4rem)}
+  /* the front page is wider than a reading page; it still follows the width chosen under Appearance */
+  [data-page=home] main,[data-page=home] main.wrap,[data-page=home] main .wrap,[data-page=home] footer .wrap{max-width:calc(var(--measure) + 17rem)}
+  [data-page=home] .kids{grid-template-columns:repeat(2,minmax(0,1fr))}
+  [data-page=home] main #top h1{font-size:clamp(2.6rem,1rem + 3vw,4rem);white-space:nowrap}
   [data-page=home] main #top>.hero-octo{grid-column:2;grid-row:1/span 6;width:100%;margin:1.5rem 0 0}
 }
 /* by Contact the octopus waves from the top of the first card */
