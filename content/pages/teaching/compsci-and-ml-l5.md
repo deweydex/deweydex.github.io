@@ -78,7 +78,7 @@ See you in January!
 
 Josh
 
-## Week of December 14th: Assessment Week
+## Week of December 14: Assessment Week
 
 In our makeup classes we went back to encoding, which took us from trees all the way to entropy.
 
@@ -87,7 +87,7 @@ In our makeup classes we went back to encoding, which took us from trees all the
 3. **Zipf's law and power laws:** A few things turn up very often, and most things turn up rarely. How many bits are we using for each?
 4. **Order versus disorder:** Why are some trees really easy to encode and others really hard? We needed a way to describe that difference, and that led us to **entropy**.
 
-## Tuesday December 8th:
+## Tuesday, December 8
 
 ### Warm Up:
 
@@ -167,7 +167,7 @@ Power (Pareto) Distribution
 
 > *What are three questions you might have or you think a colleague might have for Josh?*
 
-## Friday November 4th:
+## Friday, December 4
 
 Probability vs. Statistics
 
@@ -181,7 +181,7 @@ Long Tail and Distributions over Language
 
 Highly improbable **specific** events/outcomes: improbable things happen all the time!
 
-## Monday November 30th:
+## Monday, November 30
 
 Skills Demo in maths and programming from Monday through Wednesday! Please go to Terry’s Moodle to download and upload your assignment Each day!
 
@@ -191,11 +191,11 @@ Friday’s Class we will discuss the beginnings of statistics and how we move fr
 
 As part of this we will discuss grading for your assessments and how we DO NOT grade on a curve and why (and why maybe you will indeed see that in university).
 
-## Monday 23 November with Killian:
+## Monday, November 23 with Killian
 
 Some Exercises: [Experiments and Exercises — dewlab](https://deweydex.github.io/dewlab/experiments-and-exercises.html)
 
-## Wednesday November 18th:
+## Wednesday, November 18
 
 [Practices with Lists](https://deweydex.github.io/dewlab/tutorials/experiments-with-lists.html)
 
@@ -205,7 +205,7 @@ Some other practice for you in the same style:
 
 [Shorter Exercises (Like the lists and loops)](https://deweydex.github.io/dewlab/experiments-and-exercises.html)
 
-## Friday November 13th:
+## Friday, November 13
 
 Today we will discuss the following administrative topics:
 
@@ -216,7 +216,7 @@ Today we will discuss the following administrative topics:
 
 In terms of actual mathematics: we talked about probability (and combinations and sets) using three nested shapes (three squares and three circles)
 
-## Wednesday November 11th:
+## Wednesday, November 11
 
 What does probability see and what does it ignore?
 
@@ -269,7 +269,7 @@ What would you practise more, take less seriously, ask about sooner or make more
 14. What would you say to someone here who thinks they are not a maths or computing person?  
 Is there something you believed about your own abilities, or about what these subjects are, that you no longer believe?
 
-## Friday November 6th:
+## Friday, November 6
 
 To start, we will spend today on lines. Let’s look at how a slope describes a line, and how we can draw one, first on a graph and then on our canvas of numbers.
 
@@ -282,14 +282,14 @@ These are both approaches to understanding how we might answer the question: How
 
 Just an update: we will have more information about assessments from you in the coming weeks: our first assessment for programming and mathematics will be in two weeks, but never fear, there will be plenty of practice between now and then and you will have plenty of time for the skills demo! :)
 
-## Wednesday November 4th:
+## Wednesday, November 4
 
 Today we tackled two problems:
 
 1. Given an image with resolution of n pixels by m pixels (we started small with 1 by 2 and then 2 by 2 and then 4 by 4, eventually seeking an answer for 9 by 13) how many different black and white images are there? What happens when we have more than two colors?
 2. A typical digital clock has a 7 segment display for each number, this can be viewed as a 7 pixel black and white image for each number in a given time and since there are 4 numbers in (most) times, we have 28 pixels total. How many overall black and white images are there with 28 pixels? How many of those images are valid times? What percentage is that of the total number of images? Does that surprise you? If we were learning valid times from that amount of images, how would we “do” that? What challenges might arise
 
-## Friday October 23rd:
+## Friday, October 23
 
 Let’s go here! :)
 
@@ -313,7 +313,7 @@ def make_canvas(rows, columns):
     return canvas
 ```
 
-## Wednesday October 21st:
+## Wednesday, October 21
 
 Today, go ahead and have a look at the following notebook, you can either use [vscode](https://code.visualstudio.com/download?_exp_download=d53503e735) or dewlab’s notebook feature (above) to open a notebook. To start, let's make sure we are all on the same page and are able to open the notebook. Once you have a notebook open and are sure that python runs where you are—go ahead and get started! :) We will discuss the beginning together, and then go through some ideas that will lead us to some very cool stuff…
 
@@ -329,7 +329,7 @@ Bonus! These go beyond what we need for this class (though we will talk a bit ab
 
 ::file{title="Painting with Numbers 2 (notebook)" path="downloads/teaching/compsci-and-ml-l5/painting-with-numbers-2.ipynb"}
 
-## Friday October 16th:
+## Friday, October 16
 
 Graphs: Nodes and Edges
 
@@ -343,7 +343,7 @@ How graphs relate to matrices (box of numbers = adjacency matrix with weights)
 
 How this leads us to neural networks
 
-## Wednesday October 14th:
+## Wednesday, October 14
 
 COLLEGE CLOSED DUE TO STRIKE ACTION!
 
@@ -351,7 +351,7 @@ As we round out the month of October we want to slowly be integrating more progr
 
 If you are raring to go and feeling caught up… have a look at the matrices sections on dewlab: if you are new to loops, no worries at all, there are plenty of loop tutorials either on dewlab itself or [Matrices: adding, scaling and transposing a grid of numbers — dewlab](https://deweydex.github.io/dewlab/tutorials/grid-of-numbers.html)
 
-## Friday October 9th:
+## Friday, October 9
 
 Some Resources for you to think about that we will use throughout the year:
 
@@ -367,7 +367,7 @@ This is the programming that we discussed over the past weekish as Terry has bee
 
 For maths in general there are a few different routes on dewlab, but also the worksheets that we have discussed in class can be found here: [Maths worksheets](maths-worksheets/)
 
-## Wednesday October 7th
+## Wednesday, October 7
 
 ### Another Form! YAYYYY! Please answer by Friday Afternoon at 3pm as we will have a guest next Wednesday!
 
@@ -409,7 +409,7 @@ How do we find the length or *magnitude* (which we can creatively call `length`)
 
 **What we will think about over the next week:** given 1 through five and our origin of matrices as a system of equations… how do these relate to the rules by which we solve systems of equations?
 
-## Friday October 2nd
+## Friday, October 2
 
 A pause on web authoring for a couple weeks: feel free to check out dewlab and associated repos, we will pick Web Authoring back up in Mid October
 
@@ -433,7 +433,7 @@ places to look at that cover what we have discussed this week:
     - [Functions and their graphs — dewlab](https://deweydex.github.io/dewlab/tutorials/drawing-functions.html)
 - Khan Academy:[Math: Essentials | Math | Khan Academy](https://www.khanacademy.org/math/math-essentials)
 
-## Wednesday September 30th
+## Wednesday, September 30
 
 Observations — policies — actions
 
@@ -457,13 +457,13 @@ Intro to the guess and check loop
 
 Demo (failed, will try again Wednesday)
 
-## Friday September 25th
+## Friday, September 25
 
-## Wednesday September 23
+## Wednesday, September 23
 
 Diagnostic in Room 17! No need to prepare and no need for a calculator—pen or pencil might come in handy though!
 
-## Friday September 18th, 2026
+## Friday, September 18
 
 - [Our First Neural Network](https://playground.tensorflow.org/) How maths fits together
 - Discussion of our Modules

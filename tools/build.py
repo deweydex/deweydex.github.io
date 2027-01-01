@@ -809,7 +809,7 @@ for href in sorted(FILES):
     viewers += 1
 local_links_ok(home, "content/index.md")
 # GitHub Pages shows 404.html for any address it does not know, at any depth, so its links start at the site root.
-missing = (f"<section id='top'><figure class='lost-octo octo-pic'>{octo('surprise', False)}</figure><h1>This page is not here</h1>"
+missing = (f"<section id='top'><figure class='lost-octo octo-pic'>{octo('surprise', False)}</figure><h1>This Page Is Not Here</h1>"
            "<p class='lede'>It may have moved when the site did.</p>"
            "<p>If you followed a link to one of my class pages, this year's classes are under <a href='/teaching/'>Teaching</a>. "
            "Longer series to work through on your own are under <a href='/projects/'>Projects</a>, and everything else starts on the <a href='/'>front page</a>.</p></section>")

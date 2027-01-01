@@ -6,7 +6,7 @@ up: teaching
 order: 4
 colour: straw
 ---
-## December 7th:
+## Monday, December 7
 
 Warm-up for the first 45 minutes of today:
 
@@ -22,11 +22,11 @@ Today we discussed functions and how they connect with computing. We also looked
 
 ::file{title="Warm-up and functions, 7 December (notebook)" path="downloads/teaching/computer-networks/warm-up-and-functions-2026-12-07.ipynb"}
 
-## December 2nd:
+## Wednesday, December 2
 
 Here we set up our github profiles, all became collaborators on a github repository where we decided on file naming conventions and discussed how we are going to start planning our various applications.
 
-## November 30th:
+## Monday, November 30
 
 Thinking through functions: using functions in math and python: drawing things with functions…
 
@@ -38,11 +38,11 @@ Homework: Please review loops and lists by Thursday!
 
 [Experiments with loops: round and round — dewlab](https://deweydex.github.io/dewlab/tutorials/experiments-with-loops.html)
 
-## November 26th:
+## Thursday, November 26
 
 [Experiments with a command line: planning a small system of our own — dewlab](https://deweydex.github.io/dewlab/tutorials/experiments-with-a-command-line.html)
 
-## November 19th:
+## Thursday, November 19
 
 [Experiments and Exercises — dewlab](https://deweydex.github.io/dewlab/experiments-and-exercises.html)
 
@@ -55,7 +55,7 @@ This is a result of our LLM adventures today. The three notebooks and the plan b
 - [Notebook 3: Making decisions](https://github.com/deweydex/everlearning/blob/main/programming/sources/python-first-notebooks/03-making-decisions.ipynb)
 - [The plan behind the notebooks](https://github.com/deweydex/everlearning/blob/main/programming/sources/python-first-notebooks/plan-for-three-notebooks.md)
 
-## November 16th
+## Monday, November 16
 
 Today we are working through these three tutorials. See how far you get. If you are already comfortable with this material, feel free to move on to functions.
 
@@ -69,7 +69,7 @@ If those pages do not fit your style of learning and you are looking for somethi
 - [Repeating steps with loops](https://deweydex.github.io/dewlab/tutorials/repeating-yourself.html)
 - [Comprehensions, grids and aliasing](https://deweydex.github.io/dewlab/tutorials/comprehensions-and-grids.html)
 
-## November 9th
+## Monday, November 9
 
 First we will start off with looking at some of the programs that you have created over the weekend to solve your password problem:
 
@@ -114,7 +114,7 @@ elif usernumber1 == usernumber2 == usernumber3 == "1":
 
 ```
 
-## November 5th
+## Thursday, November 5
 
 ### Today we will do a bit of a programming refresher using the practice feature of our dewlab notebooks.
 
@@ -152,7 +152,7 @@ Let’s start with a couple little programs:
     2. [a second list of functions](https://www.w3schools.com/python/python_ref_string.asp)
     3. [a third list of functions](https://www.openpython.org/articles/python-string-methods-complete-guide)
 
-## November 2nd
+## Monday, November 2
 
 Today due to some internet issues we tried to figure out different ways of counting on one hand: the goal was to get more than 30 and it looks like we had some nice successes with some really creative strategies! From my side the important thing is that we learn how “placement” or “position” vs. “value” works, just how when we say 1234 we mean
 
@@ -162,7 +162,7 @@ Today due to some internet issues we tried to figure out different ways of count
 
 We talked about how something as simple as “third finger up means add 4” and “second finger up means add 2” etc can have us able to count to 31 on one hand! :)
 
-## October 22nd
+## Thursday, October 22
 
 For the break: please sign up for and review [Khan Academy Intro to Python](https://www.khanacademy.org/computing/intro-to-python-fundamentals) its free and fab!
 
@@ -176,21 +176,21 @@ our practice today:
 
 I would like you to write a reflection about both what you have done to learn programming so far and what has worked and what has not worked: what has made you feel frustrated, or tired, or that things aren’t working. If time has been an issue, go ahead and talk about that! The idea here is to reflect upon the first weeks of class and see why maybe my classes (maths and programming) have been more of a challenge than most. If I am doing something that is working for you (besides the bad jokes) and if I am doing something that annoys the absolute bajeezus out of you, this is the time to (nicely!) let me know. Most importantly: if you are feeling discouraged and that you need more material, or you need different types of practice, or need me to sit down with you one on one, this is the time to write that. I will not grade this reflection but it would mean a great deal to be able to understand what is going on in your head. If you are not comfortable writing in English or just articulating yourself via writing: you can record a voice message, you can type in whatever other language and I can translate it (some of them I might already speak!). In general the idea is to have this be a two way street of communication so we can figure out how best to support you in your learning.
 
-## October 19th
+## Monday, October 19
 
 Starting Loops and discussing how to make REALLY safe passwords with probability and counting arguments! (Fancy terms for multiplying big numbers)
 
-## October 15th
+## Thursday, October 15
 
 cementing if statements and variables with a username and password exercise
 
 ::file{title="Username and password exercise (Python)" path="downloads/teaching/computer-networks/username-and-password-2026-10-15.py"}
 
-## October 12th
+## Monday, October 12
 
 review of variables and if statements
 
-## October 8th
+## Thursday, October 8
 
 Bases (starting with Base 10)
 
@@ -208,14 +208,14 @@ Some dewlab resources associated with what we are covering with some references 
 
 [Number types, powers and logarithms — dewlab](https://deweydex.github.io/dewlab/tutorials/numbers-and-their-families.html)
 
-## October 4th
+## Monday, October 5
 
 Bit improvised because we had some administrative issues in the morning:
 
 1. Filling out your induction quizzes to get that 100% completion **on moodle!**
 2. Working through [if statements](https://deweydex.github.io/dewlab/tutorials/making-decisions.html) and [variables](https://deweydex.github.io/dewlab/tutorials/storing-and-computing.html) on **dewlab**
 
-## October 1st
+## Thursday, October 1
 
 Have a look at this sheet [The sheet for 1 October (Python)](downloads/teaching/computer-networks/first-sheet-2026-10-01.py) and see if you can upload it to dewlab  [dewlab Notebook](https://deweydex.github.io/dewlab/compose/notebook.html)
 
@@ -223,15 +223,15 @@ and see if you can solve that based on what we did last week!
 
 After that we will discuss variables and types! :)
 
-## September 28
+## Monday, September 28
 
 We worked on our Exponents worksheet! :)
 
-## September 24
+## Thursday, September 24
 
 let’s go here and see how we get on making our first program: [dewlab Notebook](https://deweydex.github.io/dewlab/compose/notebook.html)
 
-## September 21 - A Different Type of Maths Class
+## Monday, September 21: A Different Type of Maths Class
 
 1. Introduce topics we will cover, Assessments
     1. An Experiment for this year: [deweydex.github.io/dewlab](https://deweydex.github.io/dewlab)
@@ -243,7 +243,7 @@ let’s go here and see how we get on making our first program: [dewlab Notebook
     2. Have a look through  specifically the Integrated Maths and Programming track and write a few sentences about what you see, what you feel, and of course any bugs you find! (some helpful scaffolding questions follow):
     3.  (I swear there will be no more forms from me until December!) Note, this exercise is not graded: the goal is to see how you respond to a reflective task in a context where normally you might not be invited to reflect, and might try to “give me the right answer”
 
-## September 17 - First Day of Class!
+## Thursday, September 17: First Day of Class!
 
 ### Some Key Things Before Anybody Freaks Out:
 

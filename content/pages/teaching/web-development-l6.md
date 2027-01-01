@@ -6,7 +6,7 @@ up: teaching
 order: 2
 colour: lilac
 ---
-## Tuesday December 15th:
+## Tuesday, December 15
 
 UPDATE: Due Date on website assignment extended to January 9th!
 
@@ -14,7 +14,7 @@ OPTIONAL: Feel free to come in for feedback on your website, otherwise you are w
 
 NOTE: you are also welcome to book time with me during the Assessment week to go through your website assignment if you would like some help or feedback.
 
-## Tuesday December 8th
+## Tuesday, December 8
 
 Looking at Frameworks:
 
@@ -42,17 +42,17 @@ See if you can categorize these together and see how they are different or simil
 
 After that we can spend some time reviewing our websites if anyone has any questions or concerns.
 
-## Tuesday December 1st
+## Tuesday, December 1
 
 Optional Class to work on submission of Wordpress walkthrough
 
-## Tuesday November 24th
+## Tuesday, November 24
 
 Going through the server side of things and working on our two assessments (which have now been finalized).
 
 Have a look at moodle for more!
 
-## Tuesday November 17th
+## Tuesday, November 17
 
 Over the next few months we look at how the web got to where it is, told three ways. The first history watches from the browser: HTML, CSS and scripts. The second history describes what is behind the page: the servers that answer and the databases that remember. The third history describes what is underneath the page: the networks and protocols that carry everything. Each history comes as slides, as notes you can read on their own, and as a page that rebuilds itself in the look of each era as you scroll. Everything is gathered on one page: [Three histories of the web](https://deweydex.github.io/E2E/history/), which also has [every date from all three on one timeline](https://deweydex.github.io/E2E/history/timeline.html).
 
@@ -74,11 +74,11 @@ Over the next few months we look at how the web got to where it is, told three w
 
 **Down the wire** (the network’s story)  is still unfinished. We will get into that in a few weeks.
 
-## Tuesday November 10th
+## Tuesday, November 10
 
 I am away today, and another teacher is with you. Today is a working session on your briefs or the tutorials. The plan is here: [Tuesday 10 November: working session](teaching/web-development-l6/working-session-10-november/)
 
-## Tuesday November 3rd
+## Tuesday, November 3
 
 Today has two parts. First we read two draft briefs together and talk about them. Then you work through some HTML and CSS at the level that suits you.
 
@@ -127,7 +127,7 @@ Start with the first group and keep going as far as you can. You do not need to 
 - [A grid gallery that chooses its own columns](https://deweydex.github.io/dewlab/tutorials/a-grid-gallery.html)
 - [A contact form](https://deweydex.github.io/dewlab/tutorials/a-form.html)
 
-## Tuesday October 13th
+## Tuesday, October 13
 
 Continuing with Wordpress:
 
@@ -159,7 +159,7 @@ Comparison to Code:
 3. Responsive Design and Usability
 4. Typescript/Javascript
 
-## Tuesday October 6th
+## Tuesday, October 6
 
 Other Stuff we talked about today will be posted by Wednesday!
 
@@ -167,7 +167,7 @@ Other Stuff we talked about today will be posted by Wednesday!
 Click to Download: [Portfolio planning template](downloads/teaching/web-development-l6/portfolio_planning_template.docx)
 :::
 
-## Tuesday September 29th
+## Tuesday, September 29
 
 Who am I?!?!
 
